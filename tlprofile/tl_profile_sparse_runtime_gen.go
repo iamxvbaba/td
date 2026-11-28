@@ -29,6 +29,7 @@ const (
 	LayerProfile231       = Profile231
 	LayerProfile232       = Profile232
 	LayerProfile233       = Profile233
+	LayerProfile234       = Profile234
 	LayerProfileCanonical = ProfileCanonical
 )
 
@@ -479,6 +480,7 @@ const (
 	LayerSemanticTypeInlineQueryPeerTypeMegagroup                                      = SemanticTypeInlineQueryPeerTypeMegagroup
 	LayerSemanticTypeInlineQueryPeerTypePM                                             = SemanticTypeInlineQueryPeerTypePM
 	LayerSemanticTypeInlineQueryPeerTypeSameBotPM                                      = SemanticTypeInlineQueryPeerTypeSameBotPM
+	LayerSemanticTypeInputAiComposeStyle                                               = SemanticTypeInputAiComposeStyle
 	LayerSemanticTypeInputAiComposeToneDefault                                         = SemanticTypeInputAiComposeToneDefault
 	LayerSemanticTypeInputAiComposeToneID                                              = SemanticTypeInputAiComposeToneID
 	LayerSemanticTypeInputAiComposeToneSingleUse                                       = SemanticTypeInputAiComposeToneSingleUse
@@ -809,6 +811,7 @@ const (
 	LayerSemanticTypeMessage                                                           = SemanticTypeMessage
 	LayerSemanticTypeMessageActionBoostApply                                           = SemanticTypeMessageActionBoostApply
 	LayerSemanticTypeMessageActionBotAllowed                                           = SemanticTypeMessageActionBotAllowed
+	LayerSemanticTypeMessageActionBotInvite                                            = SemanticTypeMessageActionBotInvite
 	LayerSemanticTypeMessageActionChangeCommunity                                      = SemanticTypeMessageActionChangeCommunity
 	LayerSemanticTypeMessageActionChangeCreator                                        = SemanticTypeMessageActionChangeCreator
 	LayerSemanticTypeMessageActionChannelCreate                                        = SemanticTypeMessageActionChannelCreate
@@ -864,6 +867,7 @@ const (
 	LayerSemanticTypeMessageActionSetChatWallPaper                                     = SemanticTypeMessageActionSetChatWallPaper
 	LayerSemanticTypeMessageActionSetMessagesTTL                                       = SemanticTypeMessageActionSetMessagesTTL
 	LayerSemanticTypeMessageActionStarGift                                             = SemanticTypeMessageActionStarGift
+	LayerSemanticTypeMessageActionStarGiftOnchainOffer                                 = SemanticTypeMessageActionStarGiftOnchainOffer
 	LayerSemanticTypeMessageActionStarGiftPurchaseOffer                                = SemanticTypeMessageActionStarGiftPurchaseOffer
 	LayerSemanticTypeMessageActionStarGiftPurchaseOfferDeclined                        = SemanticTypeMessageActionStarGiftPurchaseOfferDeclined
 	LayerSemanticTypeMessageActionStarGiftUnique                                       = SemanticTypeMessageActionStarGiftUnique
@@ -1148,6 +1152,11 @@ const (
 	LayerSemanticTypePaymentsStarGiftCollections                                       = SemanticTypePaymentsStarGiftCollections
 	LayerSemanticTypePaymentsStarGiftCollectionsNotModified                            = SemanticTypePaymentsStarGiftCollectionsNotModified
 	LayerSemanticTypePaymentsStarGiftDepositPayload                                    = SemanticTypePaymentsStarGiftDepositPayload
+	LayerSemanticTypePaymentsStarGiftOnchainFixedSalePayload                           = SemanticTypePaymentsStarGiftOnchainFixedSalePayload
+	LayerSemanticTypePaymentsStarGiftOnchainOfferTx                                    = SemanticTypePaymentsStarGiftOnchainOfferTx
+	LayerSemanticTypePaymentsStarGiftOnchainOfferTxInitState                           = SemanticTypePaymentsStarGiftOnchainOfferTxInitState
+	LayerSemanticTypePaymentsStarGiftOnchainOfferTxMessage                             = SemanticTypePaymentsStarGiftOnchainOfferTxMessage
+	LayerSemanticTypePaymentsStarGiftOnchainSalePayload                                = SemanticTypePaymentsStarGiftOnchainSalePayload
 	LayerSemanticTypePaymentsStarGiftUpgradeAttributes                                 = SemanticTypePaymentsStarGiftUpgradeAttributes
 	LayerSemanticTypePaymentsStarGiftUpgradePreview                                    = SemanticTypePaymentsStarGiftUpgradePreview
 	LayerSemanticTypePaymentsStarGiftWithdrawalURL                                     = SemanticTypePaymentsStarGiftWithdrawalURL
@@ -1535,6 +1544,7 @@ const (
 	LayerSemanticTypeTopPeerCategoryGroups                                             = SemanticTypeTopPeerCategoryGroups
 	LayerSemanticTypeTopPeerCategoryPeers                                              = SemanticTypeTopPeerCategoryPeers
 	LayerSemanticTypeTopPeerCategoryPhoneCalls                                         = SemanticTypeTopPeerCategoryPhoneCalls
+	LayerSemanticTypeTranscriptionModel                                                = SemanticTypeTranscriptionModel
 	LayerSemanticTypeTrue                                                              = SemanticTypeTrue
 	LayerSemanticTypeUpdateAiComposeTones                                              = SemanticTypeUpdateAiComposeTones
 	LayerSemanticTypeUpdateAttachMenuBots                                              = SemanticTypeUpdateAttachMenuBots
@@ -1774,12 +1784,21 @@ const (
 	LayerSemanticTypeWalletTonConnectSessions                                          = SemanticTypeWalletTonConnectSessions
 	LayerSemanticTypeWalletTransactions                                                = SemanticTypeWalletTransactions
 	LayerSemanticTypeWalletUserAddresses                                               = SemanticTypeWalletUserAddresses
+	LayerSemanticTypeWalletOnchainGiftActionBuy                                        = SemanticTypeWalletOnchainGiftActionBuy
+	LayerSemanticTypeWalletOnchainGiftActionChangePrice                                = SemanticTypeWalletOnchainGiftActionChangePrice
+	LayerSemanticTypeWalletOnchainGiftActionDelist                                     = SemanticTypeWalletOnchainGiftActionDelist
+	LayerSemanticTypeWalletOnchainGiftActionOfferAccept                                = SemanticTypeWalletOnchainGiftActionOfferAccept
+	LayerSemanticTypeWalletOnchainGiftActionOfferCancel                                = SemanticTypeWalletOnchainGiftActionOfferCancel
+	LayerSemanticTypeWalletOnchainGiftActionOfferCreate                                = SemanticTypeWalletOnchainGiftActionOfferCreate
+	LayerSemanticTypeWalletOnchainGiftActionOfferDecline                               = SemanticTypeWalletOnchainGiftActionOfferDecline
+	LayerSemanticTypeWalletOnchainGiftActionOfferExpire                                = SemanticTypeWalletOnchainGiftActionOfferExpire
 	LayerSemanticTypeWalletOwnershipProof                                              = SemanticTypeWalletOwnershipProof
 	LayerSemanticTypeWalletState                                                       = SemanticTypeWalletState
 	LayerSemanticTypeWalletStateEmpty                                                  = SemanticTypeWalletStateEmpty
 	LayerSemanticTypeWalletTransaction                                                 = SemanticTypeWalletTransaction
 	LayerSemanticTypeWalletTransactionPeerAddress                                      = SemanticTypeWalletTransactionPeerAddress
 	LayerSemanticTypeWalletTransactionPeerChannel                                      = SemanticTypeWalletTransactionPeerChannel
+	LayerSemanticTypeWalletTransactionPeerOnchainGift                                  = SemanticTypeWalletTransactionPeerOnchainGift
 	LayerSemanticTypeWalletTransactionPeerOnramp                                       = SemanticTypeWalletTransactionPeerOnramp
 	LayerSemanticTypeWalletTransactionPeerTelegramGift                                 = SemanticTypeWalletTransactionPeerTelegramGift
 	LayerSemanticTypeWalletTransactionPeerUnsupported                                  = SemanticTypeWalletTransactionPeerUnsupported
@@ -1939,6 +1958,7 @@ const (
 	LayerSemanticMethodAicomposeGetToneExample                                         = SemanticMethodAicomposeGetToneExample
 	LayerSemanticMethodAicomposeGetTones                                               = SemanticMethodAicomposeGetTones
 	LayerSemanticMethodAicomposeSaveTone                                               = SemanticMethodAicomposeSaveTone
+	LayerSemanticMethodAicomposeSetChatStyle                                           = SemanticMethodAicomposeSetChatStyle
 	LayerSemanticMethodAicomposeUpdateTone                                             = SemanticMethodAicomposeUpdateTone
 	LayerSemanticMethodAuthAcceptLoginToken                                            = SemanticMethodAuthAcceptLoginToken
 	LayerSemanticMethodAuthBindTempAuthKey                                             = SemanticMethodAuthBindTempAuthKey
@@ -2318,6 +2338,7 @@ const (
 	LayerSemanticMethodMessagesGetSuggestedDialogFilters                               = SemanticMethodMessagesGetSuggestedDialogFilters
 	LayerSemanticMethodMessagesGetTopReactions                                         = SemanticMethodMessagesGetTopReactions
 	LayerSemanticMethodMessagesGetTranscriptionLangs                                   = SemanticMethodMessagesGetTranscriptionLangs
+	LayerSemanticMethodMessagesGetTranscriptionModels                                  = SemanticMethodMessagesGetTranscriptionModels
 	LayerSemanticMethodMessagesGetUnreadMentions                                       = SemanticMethodMessagesGetUnreadMentions
 	LayerSemanticMethodMessagesGetUnreadPollVotes                                      = SemanticMethodMessagesGetUnreadPollVotes
 	LayerSemanticMethodMessagesGetUnreadReactions                                      = SemanticMethodMessagesGetUnreadReactions
@@ -2330,6 +2351,7 @@ const (
 	LayerSemanticMethodMessagesImportChatInvite                                        = SemanticMethodMessagesImportChatInvite
 	LayerSemanticMethodMessagesInitHistoryImport                                       = SemanticMethodMessagesInitHistoryImport
 	LayerSemanticMethodMessagesInstallStickerSet                                       = SemanticMethodMessagesInstallStickerSet
+	LayerSemanticMethodMessagesInviteUsersToBot                                        = SemanticMethodMessagesInviteUsersToBot
 	LayerSemanticMethodMessagesMarkDialogUnread                                        = SemanticMethodMessagesMarkDialogUnread
 	LayerSemanticMethodMessagesMigrateChat                                             = SemanticMethodMessagesMigrateChat
 	LayerSemanticMethodMessagesProlongWebView                                          = SemanticMethodMessagesProlongWebView
@@ -2438,11 +2460,15 @@ const (
 	LayerSemanticMethodMessagesUploadImportedMedia                                     = SemanticMethodMessagesUploadImportedMedia
 	LayerSemanticMethodMessagesUploadMedia                                             = SemanticMethodMessagesUploadMedia
 	LayerSemanticMethodMessagesViewSponsoredMessage                                    = SemanticMethodMessagesViewSponsoredMessage
+	LayerSemanticMethodPaymentsAcceptStarGiftOnchainOffer                              = SemanticMethodPaymentsAcceptStarGiftOnchainOffer
 	LayerSemanticMethodPaymentsApplyGiftCode                                           = SemanticMethodPaymentsApplyGiftCode
 	LayerSemanticMethodPaymentsAssignAppStoreTransaction                               = SemanticMethodPaymentsAssignAppStoreTransaction
 	LayerSemanticMethodPaymentsAssignPlayMarketTransaction                             = SemanticMethodPaymentsAssignPlayMarketTransaction
 	LayerSemanticMethodPaymentsBotCancelStarsSubscription                              = SemanticMethodPaymentsBotCancelStarsSubscription
+	LayerSemanticMethodPaymentsBuyStarGiftOnchain                                      = SemanticMethodPaymentsBuyStarGiftOnchain
 	LayerSemanticMethodPaymentsCanPurchaseStore                                        = SemanticMethodPaymentsCanPurchaseStore
+	LayerSemanticMethodPaymentsCancelStarGiftOnchainOffer                              = SemanticMethodPaymentsCancelStarGiftOnchainOffer
+	LayerSemanticMethodPaymentsCancelStarGiftOnchainSale                               = SemanticMethodPaymentsCancelStarGiftOnchainSale
 	LayerSemanticMethodPaymentsChangeStarsSubscription                                 = SemanticMethodPaymentsChangeStarsSubscription
 	LayerSemanticMethodPaymentsCheckCanSendGift                                        = SemanticMethodPaymentsCheckCanSendGift
 	LayerSemanticMethodPaymentsCheckGiftCode                                           = SemanticMethodPaymentsCheckGiftCode
@@ -2452,6 +2478,7 @@ const (
 	LayerSemanticMethodPaymentsCraftStarGift                                           = SemanticMethodPaymentsCraftStarGift
 	LayerSemanticMethodPaymentsCreateOnrampSession                                     = SemanticMethodPaymentsCreateOnrampSession
 	LayerSemanticMethodPaymentsCreateStarGiftCollection                                = SemanticMethodPaymentsCreateStarGiftCollection
+	LayerSemanticMethodPaymentsDeclineStarGiftOnchainOffer                             = SemanticMethodPaymentsDeclineStarGiftOnchainOffer
 	LayerSemanticMethodPaymentsDeleteStarGift                                          = SemanticMethodPaymentsDeleteStarGift
 	LayerSemanticMethodPaymentsDeleteStarGiftCollection                                = SemanticMethodPaymentsDeleteStarGiftCollection
 	LayerSemanticMethodPaymentsDepositStarGift                                         = SemanticMethodPaymentsDepositStarGift
@@ -2506,15 +2533,18 @@ const (
 	LayerSemanticMethodPaymentsSaveStarGift                                            = SemanticMethodPaymentsSaveStarGift
 	LayerSemanticMethodPaymentsSendPaymentForm                                         = SemanticMethodPaymentsSendPaymentForm
 	LayerSemanticMethodPaymentsSendStarGiftOffer                                       = SemanticMethodPaymentsSendStarGiftOffer
+	LayerSemanticMethodPaymentsSendStarGiftOnchainOffer                                = SemanticMethodPaymentsSendStarGiftOnchainOffer
 	LayerSemanticMethodPaymentsSendStarsForm                                           = SemanticMethodPaymentsSendStarsForm
 	LayerSemanticMethodPaymentsToggleChatStarGiftNotifications                         = SemanticMethodPaymentsToggleChatStarGiftNotifications
 	LayerSemanticMethodPaymentsToggleStarGiftsPinnedToTop                              = SemanticMethodPaymentsToggleStarGiftsPinnedToTop
 	LayerSemanticMethodPaymentsTransferStarGift                                        = SemanticMethodPaymentsTransferStarGift
 	LayerSemanticMethodPaymentsUpdateStarGiftCollection                                = SemanticMethodPaymentsUpdateStarGiftCollection
+	LayerSemanticMethodPaymentsUpdateStarGiftOnchainPrice                              = SemanticMethodPaymentsUpdateStarGiftOnchainPrice
 	LayerSemanticMethodPaymentsUpdateStarGiftPrice                                     = SemanticMethodPaymentsUpdateStarGiftPrice
 	LayerSemanticMethodPaymentsUpgradeStarGift                                         = SemanticMethodPaymentsUpgradeStarGift
 	LayerSemanticMethodPaymentsValidateRequestedInfo                                   = SemanticMethodPaymentsValidateRequestedInfo
 	LayerSemanticMethodPaymentsWithdrawStarGift                                        = SemanticMethodPaymentsWithdrawStarGift
+	LayerSemanticMethodPaymentsWithdrawStarsRevenueToWallet                            = SemanticMethodPaymentsWithdrawStarsRevenueToWallet
 	LayerSemanticMethodPhoneAcceptCall                                                 = SemanticMethodPhoneAcceptCall
 	LayerSemanticMethodPhoneCheckGroupCall                                             = SemanticMethodPhoneCheckGroupCall
 	LayerSemanticMethodPhoneConfirmCall                                                = SemanticMethodPhoneConfirmCall

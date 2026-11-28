@@ -1,5 +1,5 @@
 {
-  "canonical_layer": 233,
+  "canonical_layer": 234,
   "repository": "https://github.com/telegramdesktop/tdesktop.git",
   "source_path": "Telegram/SourceFiles/mtproto/scheme/api.tl",
   "overlays": [
@@ -180,6 +180,13 @@
       "commit": "a6df181ac41763a9ff9edae264dad407fb1c35ec",
       "blob": "4e29f2deb45a083196a8c7ac09cdedf2600c1a10",
       "sha256": "c2bbefcaec3285ba46c8af8f429c7012fe5aea253fd16d4be089f91c7c3fa71e"
+    },
+    {
+      "layer": 234,
+      "file": "layer-234.tl",
+      "commit": "cfcbbde709c87f4043b2cd12c4a758b592bb801e",
+      "blob": "b9c404bb5d20379226a79b10d2c6900a2d074e9a",
+      "sha256": "4f9282f98a5c4044abcbec290143e62ba744a0dcb48b2f5d2f37f7af15b7d454"
     }
   ]
 }

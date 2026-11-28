@@ -35,7 +35,7 @@ func layerEncodeWire1b3f4df7BareBody(profile LayerProfile, value *tg.UpdateEditC
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			if err := layerEncodeClassMessageBody(profile, value.Message, b, state); err != nil {
 				return fmt.Errorf("encode field message: %w", err)
@@ -52,7 +52,7 @@ func layerEncodeWire1b3f4df7BareBody(profile LayerProfile, value *tg.UpdateEditC
 
 func layerDecodeWire1b3f4df7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateEditChannelMessage, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeUpdateEditChannelMessage, WireID: 0x1b3f4df7, Reason: "wire ID is unavailable in exact profile"}
@@ -74,7 +74,7 @@ func layerDecodeWire1b3f4df7Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.UpdateEditChannelMessage)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			var layerDecoded2 tg.MessageClass
 			layerClass3, err := layerDecodeClassMessage(profile, b, state)
@@ -299,7 +299,7 @@ func layerEncodeWire3b1adf37BareBody(profile LayerProfile, value *tg.MessagesReo
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Force {
@@ -348,7 +348,7 @@ func layerEncodeWire3b1adf37BareBody(profile LayerProfile, value *tg.MessagesReo
 
 func layerDecodeWire3b1adf37(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.MessagesReorderPinnedDialogsRequest, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticMethodMessagesReorderPinnedDialogs, WireID: 0x3b1adf37, Reason: "wire ID is unavailable in exact profile"}
@@ -370,7 +370,7 @@ func layerDecodeWire3b1adf37Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.MessagesReorderPinnedDialogsRequest)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -483,6 +483,17 @@ func layerDecodeWire661d4037(profile LayerProfile, b *bin.Buffer, state *layerCo
 }
 
 // Canonical-direct exact wire; the scanner has validated its transitive graph.
+func layerEncodeWire82f9c2b7Bare(profile LayerProfile, value *tg.PaymentsStarGiftOnchainFixedSalePayload, b *bin.Buffer, state *layerCodecState) error {
+	if value == nil {
+		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypePaymentsStarGiftOnchainFixedSalePayload, WireID: 0x82f9c2b7, Reason: "nil canonical value"}
+	}
+	return value.EncodeBare(b)
+}
+func layerEncodeWire82f9c2b7BareBody(profile LayerProfile, value *tg.PaymentsStarGiftOnchainFixedSalePayload, b *bin.Buffer, state *layerCodecState) error {
+	return layerEncodeWire82f9c2b7Bare(profile, value, b, state)
+}
+
+// Canonical-direct exact wire; the scanner has validated its transitive graph.
 func layerEncodeWirea0624cf7Bare(profile LayerProfile, value *tg.BusinessBotRights, b *bin.Buffer, state *layerCodecState) error {
 	if value == nil {
 		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeBusinessBotRights, WireID: 0xa0624cf7, Reason: "nil canonical value"}
@@ -543,7 +554,7 @@ func layerEncodeWiree2de7737BareBody(profile LayerProfile, value *tg.StoriesFoun
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.NextOffset != "" {
@@ -656,7 +667,7 @@ func layerEncodeWiree2de7737BareBody(profile LayerProfile, value *tg.StoriesFoun
 
 func layerDecodeWiree2de7737(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.StoriesFoundStories, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeStoriesFoundStories, WireID: 0xe2de7737, Reason: "wire ID is unavailable in exact profile"}
@@ -678,7 +689,7 @@ func layerDecodeWiree2de7737Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.StoriesFoundStories)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -839,40 +850,600 @@ func layerDecodeWireed107ab7(profile LayerProfile, b *bin.Buffer, state *layerCo
 	return value, nil
 }
 
-// Canonical-direct exact wire; the scanner has validated its transitive graph.
-func layerEncodeWiref47741f7Bare(profile LayerProfile, value *tg.PeerSettings, b *bin.Buffer, state *layerCodecState) error {
-	if value == nil {
-		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypePeerSettings, WireID: 0xf47741f7, Reason: "nil canonical value"}
-	}
-	return value.EncodeBare(b)
-}
 func layerEncodeWiref47741f7BareBody(profile LayerProfile, value *tg.PeerSettings, b *bin.Buffer, state *layerCodecState) error {
-	return layerEncodeWiref47741f7Bare(profile, value, b, state)
-}
-func layerDecodeWiref47741f7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.PeerSettings, error) {
-	value := new(tg.PeerSettings)
-	if err := value.Decode(b); err != nil {
-		return nil, err
+	child, err := layerCodecDescend(profile, "encode", state)
+	if err != nil {
+		return err
 	}
-	return value, nil
+	state = &child
+	switch profile {
+	case LayerProfile225, LayerProfile227, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232:
+		{
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/36eccfd6696aa27c7f3ea9a328aa82b89f1073c715944dd9737df26e75f10639 explicitly permits dropping this field in the exact profile.
+			}
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/a2068588613f5845266e17c44c577d77102a2c6269e9cdc7f599c775417af2e0 explicitly permits dropping this field in the exact profile.
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	case LayerProfile226, LayerProfile228, LayerProfile233:
+		{
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/6d6af362024d6107c19b881d7dd33ae2835f4df5c0f3bef1f4ff903629721dfb explicitly permits dropping this field in the exact profile.
+			}
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/d4487d7da8149e5d6dfc95ada8e51e7f4103b9871fd97707059a032d2d56c457 explicitly permits dropping this field in the exact profile.
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	default:
+		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypePeerSettings, WireID: 0xf47741f7, Reason: "wire ID is unavailable in exact profile"}
+	}
 }
 
-// Canonical-direct exact wire; the scanner has validated its transitive graph.
-func layerEncodeWirefa89bef7Bare(profile LayerProfile, value *tg.UpdateBotWidgetCopyQuery, b *bin.Buffer, state *layerCodecState) error {
-	if value == nil {
-		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetCopyQuery, WireID: 0xfa89bef7, Reason: "nil canonical value"}
+func layerDecodeWiref47741f7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.PeerSettings, error) {
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypePeerSettings, WireID: 0xf47741f7, Reason: "wire ID is unavailable in exact profile"}
 	}
-	return value.EncodeBare(b)
+
+	if err := b.ConsumeID(0xf47741f7); err != nil {
+		return nil, fmt.Errorf("consume layer wire 0xf47741f7: %w", err)
+	}
+	return layerDecodeWiref47741f7Bare(profile, b, state)
+
 }
-func layerEncodeWirefa89bef7BareBody(profile LayerProfile, value *tg.UpdateBotWidgetCopyQuery, b *bin.Buffer, state *layerCodecState) error {
-	return layerEncodeWirefa89bef7Bare(profile, value, b, state)
-}
-func layerDecodeWirefa89bef7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateBotWidgetCopyQuery, error) {
-	value := new(tg.UpdateBotWidgetCopyQuery)
-	if err := value.Decode(b); err != nil {
+
+func layerDecodeWiref47741f7Bare(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.PeerSettings, error) {
+	child, err := layerCodecDescend(profile, "decode", state)
+	if err != nil {
 		return nil, err
 	}
-	return value, nil
+	state = &child
+	value := new(tg.PeerSettings)
+	_ = value
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
+		{
+			var wireFlags0 bin.Fields
+			if err := wireFlags0.Decode(b); err != nil {
+				return nil, fmt.Errorf("decode flags flags: %w", err)
+			}
+			layerDecoded1 := wireFlags0.Has(0)
+			layerDecoded2 := wireFlags0.Has(1)
+			layerDecoded3 := wireFlags0.Has(2)
+			layerDecoded4 := wireFlags0.Has(3)
+			layerDecoded5 := wireFlags0.Has(4)
+			layerDecoded6 := wireFlags0.Has(5)
+			layerDecoded7 := wireFlags0.Has(7)
+			layerDecoded8 := wireFlags0.Has(8)
+			layerDecoded9 := wireFlags0.Has(10)
+			layerDecoded10 := wireFlags0.Has(11)
+			layerDecoded11 := wireFlags0.Has(12)
+			var layerDecoded12 int
+			if wireFlags0.Has(6) {
+				layerPrimitive13, err := b.Int()
+				if err != nil {
+					return nil, fmt.Errorf("decode field geo_distance: %w", err)
+				}
+				layerDecoded12 = layerPrimitive13
+			}
+			var layerDecoded14 string
+			if wireFlags0.Has(9) {
+				layerPrimitive15, err := b.String()
+				if err != nil {
+					return nil, fmt.Errorf("decode field request_chat_title: %w", err)
+				}
+				layerDecoded14 = layerPrimitive15
+			}
+			var layerDecoded16 int
+			if wireFlags0.Has(9) {
+				layerPrimitive17, err := b.Int()
+				if err != nil {
+					return nil, fmt.Errorf("decode field request_chat_date: %w", err)
+				}
+				layerDecoded16 = layerPrimitive17
+			}
+			var layerDecoded18 int64
+			if wireFlags0.Has(13) {
+				layerPrimitive19, err := b.Long()
+				if err != nil {
+					return nil, fmt.Errorf("decode field business_bot_id: %w", err)
+				}
+				layerDecoded18 = layerPrimitive19
+			}
+			var layerDecoded20 string
+			if wireFlags0.Has(13) {
+				layerPrimitive21, err := b.String()
+				if err != nil {
+					return nil, fmt.Errorf("decode field business_bot_manage_url: %w", err)
+				}
+				layerDecoded20 = layerPrimitive21
+			}
+			var layerDecoded22 int64
+			if wireFlags0.Has(14) {
+				layerPrimitive23, err := b.Long()
+				if err != nil {
+					return nil, fmt.Errorf("decode field charge_paid_message_stars: %w", err)
+				}
+				layerDecoded22 = layerPrimitive23
+			}
+			var layerDecoded24 string
+			if wireFlags0.Has(15) {
+				layerPrimitive25, err := b.String()
+				if err != nil {
+					return nil, fmt.Errorf("decode field registration_month: %w", err)
+				}
+				layerDecoded24 = layerPrimitive25
+			}
+			var layerDecoded26 string
+			if wireFlags0.Has(16) {
+				layerPrimitive27, err := b.String()
+				if err != nil {
+					return nil, fmt.Errorf("decode field phone_country: %w", err)
+				}
+				layerDecoded26 = layerPrimitive27
+			}
+			var layerDecoded28 int
+			if wireFlags0.Has(17) {
+				layerPrimitive29, err := b.Int()
+				if err != nil {
+					return nil, fmt.Errorf("decode field name_change_date: %w", err)
+				}
+				layerDecoded28 = layerPrimitive29
+			}
+			var layerDecoded30 int
+			if wireFlags0.Has(18) {
+				layerPrimitive31, err := b.Int()
+				if err != nil {
+					return nil, fmt.Errorf("decode field photo_change_date: %w", err)
+				}
+				layerDecoded30 = layerPrimitive31
+			}
+			if wireFlags0.Has(0) {
+				value.Flags.Set(0)
+				value.ReportSpam = layerDecoded1
+			}
+			if wireFlags0.Has(1) {
+				value.Flags.Set(1)
+				value.AddContact = layerDecoded2
+			}
+			if wireFlags0.Has(2) {
+				value.Flags.Set(2)
+				value.BlockContact = layerDecoded3
+			}
+			if wireFlags0.Has(3) {
+				value.Flags.Set(3)
+				value.ShareContact = layerDecoded4
+			}
+			if wireFlags0.Has(4) {
+				value.Flags.Set(4)
+				value.NeedContactsException = layerDecoded5
+			}
+			if wireFlags0.Has(5) {
+				value.Flags.Set(5)
+				value.ReportGeo = layerDecoded6
+			}
+			if wireFlags0.Has(7) {
+				value.Flags.Set(7)
+				value.Autoarchived = layerDecoded7
+			}
+			if wireFlags0.Has(8) {
+				value.Flags.Set(8)
+				value.InviteMembers = layerDecoded8
+			}
+			if wireFlags0.Has(10) {
+				value.Flags.Set(10)
+				value.RequestChatBroadcast = layerDecoded9
+			}
+			if wireFlags0.Has(11) {
+				value.Flags.Set(11)
+				value.BusinessBotPaused = layerDecoded10
+			}
+			if wireFlags0.Has(12) {
+				value.Flags.Set(12)
+				value.BusinessBotCanReply = layerDecoded11
+			}
+			if wireFlags0.Has(6) {
+				value.Flags.Set(6)
+				value.GeoDistance = layerDecoded12
+			}
+			if wireFlags0.Has(9) {
+				value.Flags.Set(9)
+				value.RequestChatTitle = layerDecoded14
+			}
+			if wireFlags0.Has(9) {
+				value.Flags.Set(9)
+				value.RequestChatDate = layerDecoded16
+			}
+			if wireFlags0.Has(13) {
+				value.Flags.Set(13)
+				value.BusinessBotID = layerDecoded18
+			}
+			if wireFlags0.Has(13) {
+				value.Flags.Set(13)
+				value.BusinessBotManageURL = layerDecoded20
+			}
+			if wireFlags0.Has(14) {
+				value.Flags.Set(14)
+				value.ChargePaidMessageStars = layerDecoded22
+			}
+			if wireFlags0.Has(15) {
+				value.Flags.Set(15)
+				value.RegistrationMonth = layerDecoded24
+			}
+			if wireFlags0.Has(16) {
+				value.Flags.Set(16)
+				value.PhoneCountry = layerDecoded26
+			}
+			if wireFlags0.Has(17) {
+				value.Flags.Set(17)
+				value.NameChangeDate = layerDecoded28
+			}
+			if wireFlags0.Has(18) {
+				value.Flags.Set(18)
+				value.PhotoChangeDate = layerDecoded30
+			}
+			return value, nil
+
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode-bare", Profile: profile, Semantic: LayerSemanticTypePeerSettings, WireID: 0xf47741f7, Reason: "wire ID is unavailable in exact profile"}
+	}
+}
+
+func layerEncodeWirefa89bef7BareBody(profile LayerProfile, value *tg.UpdateBotWidgetCopyQuery, b *bin.Buffer, state *layerCodecState) error {
+	child, err := layerCodecDescend(profile, "encode", state)
+	if err != nil {
+		return err
+	}
+	state = &child
+	switch profile {
+	case LayerProfile233, LayerProfile234:
+		{
+			var layerEncoded3 *bin.Buffer
+			layerPresent5 := (value.Flags.Has(1) || !value.WalletCard.Zero())
+			if layerPresent5 {
+				layerEncoded3 = &bin.Buffer{}
+				layerErr4 := func() error {
+					layerEncoded3.PutID(0x8ed043b1)
+					if err := layerEncodeWire8ed043b1BareBody(profile, &(value.WalletCard), layerEncoded3, state); err != nil {
+						return fmt.Errorf("encode prepared field wallet_card: %w", err)
+					}
+					return nil
+				}()
+				if layerErr4 != nil {
+					if IsLayerProjectionDrop(layerErr4) {
+						layerPresent5 = false
+						layerEncoded3.Reset()
+					} else {
+						return fmt.Errorf("encode optional field wallet_card: %w", layerErr4)
+					}
+				}
+			}
+			var wireFlags0 bin.Fields
+			if layerPresent5 {
+				wireFlags0.Set(1)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			b.PutLong(value.QueryID)
+			if err := layerEncodeClassWidgetQueryTypeBody(profile, value.QueryType, b, state); err != nil {
+				return fmt.Errorf("encode field query_type: %w", err)
+			}
+			b.PutLong(value.UserID)
+			if err := b.PutBytesChecked(value.Data); err != nil {
+				return fmt.Errorf("encode field data: %w", err)
+			}
+			b.PutLong(value.WidgetID)
+			if wireFlags0.Has(1) {
+				b.Buf = append(b.Buf, layerEncoded3.Buf...)
+			}
+			return nil
+
+		}
+	default:
+		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetCopyQuery, WireID: 0xfa89bef7, Reason: "wire ID is unavailable in exact profile"}
+	}
+}
+
+func layerDecodeWirefa89bef7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateBotWidgetCopyQuery, error) {
+	switch profile {
+	case LayerProfile233, LayerProfile234:
+
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetCopyQuery, WireID: 0xfa89bef7, Reason: "wire ID is unavailable in exact profile"}
+	}
+
+	if err := b.ConsumeID(0xfa89bef7); err != nil {
+		return nil, fmt.Errorf("consume layer wire 0xfa89bef7: %w", err)
+	}
+	return layerDecodeWirefa89bef7Bare(profile, b, state)
+
+}
+
+func layerDecodeWirefa89bef7Bare(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateBotWidgetCopyQuery, error) {
+	child, err := layerCodecDescend(profile, "decode", state)
+	if err != nil {
+		return nil, err
+	}
+	state = &child
+	value := new(tg.UpdateBotWidgetCopyQuery)
+	_ = value
+	switch profile {
+	case LayerProfile233, LayerProfile234:
+		{
+			var wireFlags0 bin.Fields
+			if err := wireFlags0.Decode(b); err != nil {
+				return nil, fmt.Errorf("decode flags flags: %w", err)
+			}
+			var layerDecoded6 int64
+			layerPrimitive7, err := b.Long()
+			if err != nil {
+				return nil, fmt.Errorf("decode field query_id: %w", err)
+			}
+			layerDecoded6 = layerPrimitive7
+			var layerDecoded8 tg.WidgetQueryTypeClass
+			layerClass9, err := layerDecodeClassWidgetQueryType(profile, b, state)
+			if err != nil {
+				return nil, fmt.Errorf("decode field query_type: %w", err)
+			}
+			layerDecoded8 = layerClass9
+			var layerDecoded10 int64
+			layerPrimitive11, err := b.Long()
+			if err != nil {
+				return nil, fmt.Errorf("decode field user_id: %w", err)
+			}
+			layerDecoded10 = layerPrimitive11
+			var layerDecoded12 []byte
+			layerPrimitive13, err := b.Bytes()
+			if err != nil {
+				return nil, fmt.Errorf("decode field data: %w", err)
+			}
+			layerDecoded12 = layerPrimitive13
+			var layerDecoded14 int64
+			layerPrimitive15, err := b.Long()
+			if err != nil {
+				return nil, fmt.Errorf("decode field widget_id: %w", err)
+			}
+			layerDecoded14 = layerPrimitive15
+			var layerDecoded16 tg.WalletCard
+			if wireFlags0.Has(1) {
+				layerConcrete17, err := layerDecodeWire8ed043b1(profile, b, state)
+				if err != nil {
+					return nil, fmt.Errorf("decode field wallet_card: %w", err)
+				}
+				layerDecoded16 = *layerConcrete17
+			}
+			if true {
+				value.QueryID = layerDecoded6
+			}
+			if true {
+				value.QueryType = layerDecoded8
+			}
+			if true {
+				value.UserID = layerDecoded10
+			}
+			if true {
+				value.Data = layerDecoded12
+			}
+			if true {
+				value.WidgetID = layerDecoded14
+			}
+			if wireFlags0.Has(1) {
+				value.Flags.Set(1)
+				value.WalletCard = layerDecoded16
+			}
+			return value, nil
+
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode-bare", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetCopyQuery, WireID: 0xfa89bef7, Reason: "wire ID is unavailable in exact profile"}
+	}
 }
 
 // Canonical-direct exact wire; the scanner has validated its transitive graph.

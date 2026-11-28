@@ -12,7 +12,7 @@ import (
 )
 
 func TestLayer232CanonicalProfile(t *testing.T) {
-	// Layer 233 is canonical; Layer 232 remains a supported exact profile.
+	// Layer 234 is canonical; Layer 232 remains a supported exact profile.
 	if tg.Layer != int(ProfileCanonical) || ProfileCanonical < Profile232 {
 		t.Fatalf("canonical Layer = tg:%d profile:%d, want >= 232", tg.Layer, ProfileCanonical)
 	}
