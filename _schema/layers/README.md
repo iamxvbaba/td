@@ -166,6 +166,22 @@ Adding a schema-identical next profile therefore only extends generated profile
 metadata and switch cases. A genuinely changed schema stops at generation time
 until its semantic policy and typed hook are supplied.
 
+### Layer 234 review record
+
+Canonical Layer 234 comes from official Telegram Desktop
+`dev@cfcbbde709` (the repository's default branch; the `ready` branch used as
+the provenance ref for Layers 229–233 no longer exists upstream); exact
+profiles 225–233 remain available. The [Layer 234
+review](LAYER234_REVIEW.md) locks provenance, the twenty changed constructors
+(three keep their wire ID and only add optional flags), the `topics` lists that
+the dialog and difference results now carry, and the new AI-compose, onchain
+star-gift, transcription-model and wallet onchain-action families. Layer 234
+adds no update constructor and no required request field, so the 313-entry
+policy is unchanged: zero stale and zero new obligations, and the new optional
+fields drop for 225–233 by the generic default. `help.getConfig` leaves the
+wire-invariant terminal set because `Config` gains `fpnv_allowed`. Budgets are
+re-measured at 779 projected families and 2464/1243/1173 execution plans.
+
 ### Layer 233 review record
 
 Canonical Layer 233 comes from official Telegram Desktop `ready@a6df181a`

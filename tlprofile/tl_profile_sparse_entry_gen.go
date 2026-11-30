@@ -80,6 +80,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire0f91b065(profile, b, state)
 	case 0x104fc872:
 		return layerDecodeWire104fc872(profile, b, state)
+	case 0x108d941f:
+		return layerDecodeWire108d941f(profile, b, state)
 	case 0x10ab6dc7:
 		return layerDecodeWire10ab6dc7(profile, b, state)
 	case 0x10e6e3a6:
@@ -116,6 +118,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire16115a96(profile, b, state)
 	case 0x16a4b93c:
 		return layerDecodeWire16a4b93c(profile, b, state)
+	case 0x173dfaf3:
+		return layerDecodeWire173dfaf3(profile, b, state)
 	case 0x1759c560:
 		return layerDecodeWire1759c560(profile, b, state)
 	case 0x1782cbb1:
@@ -146,6 +150,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire1ad4a04a(profile, b, state)
 	case 0x1ae373ac:
 		return layerDecodeWire1ae373ac(profile, b, state)
+	case 0x1b0c841a:
+		return layerDecodeWire1b0c841a(profile, b, state)
 	case 0x1b3f4df7:
 		return layerDecodeWire1b3f4df7(profile, b, state)
 	case 0x1b97dd66:
@@ -288,6 +294,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire3b1adf37(profile, b, state)
 	case 0x3b6d152e:
 		return layerDecodeWire3b6d152e(profile, b, state)
+	case 0x3ba47bff:
+		return layerDecodeWire3ba47bff(profile, b, state)
 	case 0x3bd4b7c2:
 		return layerDecodeWire3bd4b7c2(profile, b, state)
 	case 0x3c2884c1:
@@ -480,10 +488,14 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire68cbd09f(profile, b, state)
 	case 0x692a5488:
 		return layerDecodeWire692a5488(profile, b, state)
+	case 0x698a9b1a:
+		return layerDecodeWire698a9b1a(profile, b, state)
 	case 0x6a1dc4be:
 		return layerDecodeWire6a1dc4be(profile, b, state)
 	case 0x6a4ee832:
 		return layerDecodeWire6a4ee832(profile, b, state)
+	case 0x6a7e7366:
+		return layerDecodeWire6a7e7366(profile, b, state)
 	case 0x6b39f4ec:
 		return layerDecodeWire6b39f4ec(profile, b, state)
 	case 0x6c3f19b9:
@@ -552,6 +564,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire7998c914(profile, b, state)
 	case 0x7a11d782:
 		return layerDecodeWire7a11d782(profile, b, state)
+	case 0x7a5fa236:
+		return layerDecodeWire7a5fa236(profile, b, state)
 	case 0x7a800e0a:
 		return layerDecodeWire7a800e0a(profile, b, state)
 	case 0x7ad15240:
@@ -638,6 +652,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire8d7ae6af(profile, b, state)
 	case 0x8dca6aa5:
 		return layerDecodeWire8dca6aa5(profile, b, state)
+	case 0x8ed043b1:
+		return layerDecodeWire8ed043b1(profile, b, state)
 	case 0x8f079643:
 		return layerDecodeWire8f079643(profile, b, state)
 	case 0x8f9e6898:
@@ -660,6 +676,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWire928e7b55(profile, b, state)
 	case 0x93037e20:
 		return layerDecodeWire93037e20(profile, b, state)
+	case 0x9329ea33:
+		return layerDecodeWire9329ea33(profile, b, state)
 	case 0x93bd878d:
 		return layerDecodeWire93bd878d(profile, b, state)
 	case 0x93bf667f:
@@ -754,6 +772,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWirea5b45e2b(profile, b, state)
 	case 0xa5eec345:
 		return layerDecodeWirea5eec345(profile, b, state)
+	case 0xa5f07e08:
+		return layerDecodeWirea5f07e08(profile, b, state)
 	case 0xa6341782:
 		return layerDecodeWirea6341782(profile, b, state)
 	case 0xa6edbffd:
@@ -814,6 +834,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWireb2e8ba03(profile, b, state)
 	case 0xb3134d9d:
 		return layerDecodeWireb3134d9d(profile, b, state)
+	case 0xb373fe68:
+		return layerDecodeWireb373fe68(profile, b, state)
 	case 0xb4073647:
 		return layerDecodeWireb4073647(profile, b, state)
 	case 0xb43df56c:
@@ -910,6 +932,10 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWirecae68768(profile, b, state)
 	case 0xcba9a52f:
 		return layerDecodeWirecba9a52f(profile, b, state)
+	case 0xcbb7a507:
+		return layerDecodeWirecbb7a507(profile, b, state)
+	case 0xcc1a241e:
+		return layerDecodeWirecc1a241e(profile, b, state)
 	case 0xccbbce30:
 		return layerDecodeWireccbbce30(profile, b, state)
 	case 0xcd24cf44:
@@ -1046,6 +1072,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWireeb983f8f(profile, b, state)
 	case 0xebe46819:
 		return layerDecodeWireebe46819(profile, b, state)
+	case 0xebece66d:
+		return layerDecodeWireebece66d(profile, b, state)
 	case 0xec43a2d1:
 		return layerDecodeWireec43a2d1(profile, b, state)
 	case 0xec82e140:
@@ -1078,6 +1106,10 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWiref21f7f2f(profile, b, state)
 	case 0xf259a80b:
 		return layerDecodeWiref259a80b(profile, b, state)
+	case 0xf3010cba:
+		return layerDecodeWiref3010cba(profile, b, state)
+	case 0xf47741f7:
+		return layerDecodeWiref47741f7(profile, b, state)
 	case 0xf47751b6:
 		return layerDecodeWiref47751b6(profile, b, state)
 	case 0xf496b0c6:
@@ -1096,6 +1128,8 @@ func tlDecodeSparse(profile Profile, wireID uint32, b *bin.Buffer, limits Limits
 		return layerDecodeWirefa0f3ca2(profile, b, state)
 	case 0xfa87f659:
 		return layerDecodeWirefa87f659(profile, b, state)
+	case 0xfa89bef7:
+		return layerDecodeWirefa89bef7(profile, b, state)
 	case 0xfb790393:
 		return layerDecodeWirefb790393(profile, b, state)
 	case 0xfb834291:
@@ -1410,6 +1444,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyMessagesForwardMessagesRequest(profile, typed, b, state)
+	case SemanticMethodMessagesGetForumTopics:
+		typed, ok := value.(*tg.MessagesGetForumTopicsRequest)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyMessagesGetForumTopicsRequest(profile, typed, b, state)
 	case SemanticMethodMessagesGetPeerDialogs:
 		typed, ok := value.(*tg.MessagesGetPeerDialogsRequest)
 		if !ok {
@@ -1518,6 +1558,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyMessagesSetInlineBotResultsRequest(profile, typed, b, state)
+	case SemanticMethodMessagesSetShareTheme:
+		typed, ok := value.(*tg.MessagesSetShareThemeRequest)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyMessagesSetShareThemeRequest(profile, typed, b, state)
 	case SemanticMethodMessagesSetTyping:
 		typed, ok := value.(*tg.MessagesSetTypingRequest)
 		if !ok {
@@ -1596,6 +1642,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyPaymentsGetPaymentFormRequest(profile, typed, b, state)
+	case SemanticMethodPaymentsGetResaleStarGifts:
+		typed, ok := value.(*tg.PaymentsGetResaleStarGiftsRequest)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyPaymentsGetResaleStarGiftsRequest(profile, typed, b, state)
 	case SemanticMethodPaymentsLaunchPrepaidGiveaway:
 		typed, ok := value.(*tg.PaymentsLaunchPrepaidGiveawayRequest)
 		if !ok {
@@ -2112,6 +2164,18 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyCommunity(profile, typed, b, state)
+	case SemanticTypeCommunityFull:
+		typed, ok := value.(*tg.CommunityFull)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyCommunityFull(profile, typed, b, state)
+	case SemanticTypeConfig:
+		typed, ok := value.(*tg.Config)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyConfig(profile, typed, b, state)
 	case SemanticTypeConnectedBot:
 		typed, ok := value.(*tg.ConnectedBot)
 		if !ok {
@@ -2202,6 +2266,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyDraftMessage(profile, typed, b, state)
+	case SemanticTypeDraftMessageEmpty:
+		typed, ok := value.(*tg.DraftMessageEmpty)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyDraftMessageEmpty(profile, typed, b, state)
 	case SemanticTypeEphemeralWelcomeMessages:
 		typed, ok := value.(*tg.EphemeralWelcomeMessages)
 		if !ok {
@@ -2526,6 +2596,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyMessageActionGiftPremium(profile, typed, b, state)
+	case SemanticTypeMessageActionGramTransfer:
+		typed, ok := value.(*tg.MessageActionGramTransfer)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyMessageActionGramTransfer(profile, typed, b, state)
 	case SemanticTypeMessageActionPollAppendAnswer:
 		typed, ok := value.(*tg.MessageActionPollAppendAnswer)
 		if !ok {
@@ -3252,6 +3328,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyPaymentsUniqueStarGift(profile, typed, b, state)
+	case SemanticTypePeerSettings:
+		typed, ok := value.(*tg.PeerSettings)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyPeerSettings(profile, typed, b, state)
 	case SemanticTypePeerStories:
 		typed, ok := value.(*tg.PeerStories)
 		if !ok {
@@ -3408,6 +3490,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilySendMessageTextDraftAction(profile, typed, b, state)
+	case SemanticTypeShareThemeGift:
+		typed, ok := value.(*tg.ShareThemeGift)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyShareThemeGift(profile, typed, b, state)
 	case SemanticTypeSponsoredMessage:
 		typed, ok := value.(*tg.SponsoredMessage)
 		if !ok {
@@ -3738,6 +3826,18 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyUpdateBotNewBusinessMessage(profile, typed, b, state)
+	case SemanticTypeUpdateBotWidgetCopyQuery:
+		typed, ok := value.(*tg.UpdateBotWidgetCopyQuery)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyUpdateBotWidgetCopyQuery(profile, typed, b, state)
+	case SemanticTypeUpdateBotWidgetQuery:
+		typed, ok := value.(*tg.UpdateBotWidgetQuery)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyUpdateBotWidgetQuery(profile, typed, b, state)
 	case SemanticTypeUpdateBusinessBotCallbackQuery:
 		typed, ok := value.(*tg.UpdateBusinessBotCallbackQuery)
 		if !ok {
@@ -3750,6 +3850,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyUpdateChannelParticipant(profile, typed, b, state)
+	case SemanticTypeUpdateChannelTooLong:
+		typed, ok := value.(*tg.UpdateChannelTooLong)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyUpdateChannelTooLong(profile, typed, b, state)
 	case SemanticTypeUpdateChannelUserTyping:
 		typed, ok := value.(*tg.UpdateChannelUserTyping)
 		if !ok {
@@ -3828,6 +3934,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyUpdateGroupCallMessage(profile, typed, b, state)
+	case SemanticTypeUpdateInlineBotWidgetQuery:
+		typed, ok := value.(*tg.UpdateInlineBotWidgetQuery)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyUpdateInlineBotWidgetQuery(profile, typed, b, state)
 	case SemanticTypeUpdateMessageExtendedMedia:
 		typed, ok := value.(*tg.UpdateMessageExtendedMedia)
 		if !ok {
@@ -3870,6 +3982,12 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyUpdateNotifySettings(profile, typed, b, state)
+	case SemanticTypeUpdatePeerSettings:
+		typed, ok := value.(*tg.UpdatePeerSettings)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyUpdatePeerSettings(profile, typed, b, state)
 	case SemanticTypeUpdatePinnedDialogs:
 		typed, ok := value.(*tg.UpdatePinnedDialogs)
 		if !ok {
@@ -4038,6 +4156,18 @@ func tlEncodeSparse(profile Profile, semantic SemanticID, value bin.Object, b *b
 			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
 		}
 		return layerEncodeFamilyUsersUsersSlice(profile, typed, b, state)
+	case SemanticTypeWalletCard:
+		typed, ok := value.(*tg.WalletCard)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyWalletCard(profile, typed, b, state)
+	case SemanticTypeWalletCardSticker:
+		typed, ok := value.(*tg.WalletCardSticker)
+		if !ok {
+			return &LayerCodecError{Operation: "encode sparse", Profile: profile, Semantic: semantic, Reason: fmt.Sprintf("canonical type mismatch: %T", value)}
+		}
+		return layerEncodeFamilyWalletCardSticker(profile, typed, b, state)
 	case SemanticTypeWalletNftItem:
 		typed, ok := value.(*tg.WalletNftItem)
 		if !ok {
@@ -4107,4309 +4237,4372 @@ func tlLookupResultPlan(profile Profile, semantic SemanticID) (int, bool) {
 	switch semantic {
 	case SemanticMethodAccountAcceptAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountCancelPasswordEmail:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountChangeAuthorizationSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountChangePhone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodAccountCheckUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountClearRecentEmojiStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountConfirmBotConnection:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountConfirmPasswordEmail:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountConfirmPhone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountCreateBusinessChatLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 2, true
 		}
 	case SemanticMethodAccountCreateTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 3, true
 		}
 	case SemanticMethodAccountDeclinePasswordReset:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeleteAccount:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeleteAutoSaveExceptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeleteBusinessChatLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeletePasskey:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeleteSecureValue:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountDeleteWebBrowserSettingsExceptions:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 4, true
 		}
 	case SemanticMethodAccountDisablePeerConnectedBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountEditBusinessChatLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 2, true
 		}
 	case SemanticMethodAccountFinishTakeoutSession:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountGetAccountTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 5, true
 		}
 	case SemanticMethodAccountGetAllSecureValues:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 6, true
 		}
 	case SemanticMethodAccountGetAuthorizationForm:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 7, true
 		}
 	case SemanticMethodAccountGetAuthorizations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 8, true
 		}
 	case SemanticMethodAccountGetAutoDownloadSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 9, true
 		}
 	case SemanticMethodAccountGetAutoSaveSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 10, true
 		}
 	case SemanticMethodAccountGetBotBusinessConnection:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodAccountGetBusinessChatLinks:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 12, true
 		}
 	case SemanticMethodAccountGetChannelDefaultEmojiStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 13, true
 		}
 	case SemanticMethodAccountGetChannelRestrictedStatusEmojis:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 14, true
 		}
 	case SemanticMethodAccountGetChatThemes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 15, true
 		}
 	case SemanticMethodAccountGetCollectibleEmojiStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 13, true
 		}
 	case SemanticMethodAccountGetConnectedBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 16, true
 		}
 	case SemanticMethodAccountGetContactSignUpNotification:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountGetContentSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 17, true
 		}
 	case SemanticMethodAccountGetDefaultBackgroundEmojis:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 14, true
 		}
 	case SemanticMethodAccountGetDefaultEmojiStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 13, true
 		}
 	case SemanticMethodAccountGetDefaultGroupPhotoEmojis:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 14, true
 		}
 	case SemanticMethodAccountGetDefaultProfilePhotoEmojis:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 14, true
 		}
 	case SemanticMethodAccountGetGlobalPrivacySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 18, true
 		}
 	case SemanticMethodAccountGetMultiWallPapers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 19, true
 		}
 	case SemanticMethodAccountGetNotifyExceptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodAccountGetNotifySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 20, true
 		}
 	case SemanticMethodAccountGetPaidMessagesRevenue:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 21, true
 		}
 	case SemanticMethodAccountGetPasskeys:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 22, true
 		}
 	case SemanticMethodAccountGetPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 23, true
 		}
 	case SemanticMethodAccountGetPasswordSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 24, true
 		}
 	case SemanticMethodAccountGetPrivacy:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 25, true
 		}
 	case SemanticMethodAccountGetReactionsNotifySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 26, true
 		}
 	case SemanticMethodAccountGetRecentEmojiStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 13, true
 		}
 	case SemanticMethodAccountGetSavedMusicIDs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 27, true
 		}
 	case SemanticMethodAccountGetSavedRingtones:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 28, true
 		}
 	case SemanticMethodAccountGetSecureValue:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 6, true
 		}
 	case SemanticMethodAccountGetTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 3, true
 		}
 	case SemanticMethodAccountGetThemes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 15, true
 		}
 	case SemanticMethodAccountGetTmpPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 29, true
 		}
 	case SemanticMethodAccountGetUniqueGiftChatThemes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 30, true
 		}
 	case SemanticMethodAccountGetWallPaper:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 31, true
 		}
 	case SemanticMethodAccountGetWallPapers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 32, true
 		}
 	case SemanticMethodAccountGetWebAuthorizations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 33, true
 		}
 	case SemanticMethodAccountGetWebBrowserSettings:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 4, true
 		}
 	case SemanticMethodAccountInitPasskeyRegistration:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 34, true
 		}
 	case SemanticMethodAccountInitTakeoutSession:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 35, true
 		}
 	case SemanticMethodAccountInstallTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountInstallWallPaper:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountInvalidateSignInCodes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountRegisterDevice:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountRegisterPasskey:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 36, true
 		}
 	case SemanticMethodAccountReorderUsernames:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountReportPeer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountReportProfilePhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResendPasswordEmail:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResetAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResetNotifySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResetPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 37, true
 		}
 	case SemanticMethodAccountResetWallPapers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResetWebAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResetWebAuthorizations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountResolveBusinessChatLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 38, true
 		}
 	case SemanticMethodAccountSaveAutoDownloadSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSaveAutoSaveSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSaveMusic:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSaveRingtone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 39, true
 		}
 	case SemanticMethodAccountSaveSecureValue:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 40, true
 		}
 	case SemanticMethodAccountSaveTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSaveWallPaper:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSendChangePhoneCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAccountSendConfirmPhoneCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAccountSendVerifyEmailCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 42, true
 		}
 	case SemanticMethodAccountSendVerifyPhoneCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAccountSetAccountTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSetAuthorizationTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSetContactSignUpNotification:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSetContentSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSetGlobalPrivacySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 18, true
 		}
 	case SemanticMethodAccountSetMainProfileTab:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountSetPrivacy:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 25, true
 		}
 	case SemanticMethodAccountSetReactionsNotifySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 26, true
 		}
 	case SemanticMethodAccountToggleConnectedBotPaused:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountToggleNoPaidMessagesException:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountToggleSponsoredMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountToggleUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountToggleWebBrowserSettingsException:
 		switch profile {
-		case Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		case Profile226:
 			return 43, true
 		}
 	case SemanticMethodAccountUnregisterDevice:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBirthday:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBusinessAwayMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBusinessGreetingMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBusinessIntro:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBusinessLocation:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateBusinessWorkHours:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateColor:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateConnectedBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodAccountUpdateDeviceLocked:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateEmojiStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateNotifySettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdatePasswordSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdatePersonalChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateProfile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodAccountUpdateStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAccountUpdateTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 3, true
 		}
 	case SemanticMethodAccountUpdateUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodAccountUpdateWebBrowserSettings:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 4, true
 		}
 	case SemanticMethodAccountUploadRingtone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 44, true
 		}
 	case SemanticMethodAccountUploadTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 44, true
 		}
 	case SemanticMethodAccountUploadWallPaper:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 31, true
 		}
 	case SemanticMethodAccountVerifyEmail:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 45, true
 		}
 	case SemanticMethodAccountVerifyPhone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAicomposeCreateTone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 46, true
 		}
 	case SemanticMethodAicomposeDeleteTone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAicomposeGetTone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 47, true
 		}
 	case SemanticMethodAicomposeGetToneExample:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 48, true
 		}
 	case SemanticMethodAicomposeGetTones:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 47, true
 		}
 	case SemanticMethodAicomposeSaveTone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 0, true
+		}
+	case SemanticMethodAicomposeSetChatStyle:
+		switch profile {
+		case Profile234:
 			return 0, true
 		}
 	case SemanticMethodAicomposeUpdateTone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 46, true
 		}
 	case SemanticMethodAuthAcceptLoginToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 49, true
 		}
 	case SemanticMethodAuthBindTempAuthKey:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthCancelCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthCancelWebTokenAuthorization:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthCheckPaidAuth:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAuthCheckPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthCheckRecoveryPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthDropTempAuthKeys:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthExportAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 51, true
 		}
 	case SemanticMethodAuthExportLoginToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 52, true
 		}
 	case SemanticMethodAuthFinishFirebasePnvLogin:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthFinishPasskeyLogin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthFirebasePnvSignUp:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthImportAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthImportBotAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthImportLoginToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 52, true
 		}
 	case SemanticMethodAuthImportWebTokenAuthorization:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthInitFirebasePnvLogin:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 53, true
 		}
 	case SemanticMethodAuthInitPasskeyLogin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 54, true
 		}
 	case SemanticMethodAuthLogOut:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 55, true
 		}
 	case SemanticMethodAuthRecoverPassword:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthReportMissingCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthRequestFirebaseSMS:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthRequestPasswordRecovery:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 56, true
 		}
 	case SemanticMethodAuthResendCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAuthResetAuthorizations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodAuthResetLoginEmail:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAuthSendCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 41, true
 		}
 	case SemanticMethodAuthSignIn:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodAuthSignUp:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 50, true
 		}
 	case SemanticMethodBotsAddPreviewMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 57, true
 		}
 	case SemanticMethodBotsAddUsername:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsAllowSendMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodBotsAnswerWebhookJSONQuery:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsCanSendMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsCheckDownloadFileParams:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsCheckUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsCreateBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodBotsDeletePreviewMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsEditAccessSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsEditPreviewMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 57, true
 		}
 	case SemanticMethodBotsExportBotToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 58, true
 		}
 	case SemanticMethodBotsGetAccessSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 59, true
 		}
 	case SemanticMethodBotsGetAdminedBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 60, true
 		}
 	case SemanticMethodBotsGetBotCommands:
 		switch profile {
 		case Profile225, Profile226, Profile227:
 			return 61, true
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 62, true
 		}
 	case SemanticMethodBotsGetBotInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 63, true
 		}
 	case SemanticMethodBotsGetBotMenuButton:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 64, true
 		}
 	case SemanticMethodBotsGetBotRecommendations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 65, true
 		}
 	case SemanticMethodBotsGetPopularAppBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 66, true
 		}
 	case SemanticMethodBotsGetPreviewInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 67, true
 		}
 	case SemanticMethodBotsGetPreviewMedias:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 68, true
 		}
 	case SemanticMethodBotsGetRequestedWebViewButton:
 		switch profile {
 		case Profile225, Profile226, Profile227, Profile228:
 			return 69, true
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 70, true
 		}
 	case SemanticMethodBotsInvokeWebViewCustomMethod:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 71, true
 		}
 	case SemanticMethodBotsRemoveUsername:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsReorderPreviewMedias:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsReorderUsernames:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsRequestWebViewButton:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 72, true
 		}
 	case SemanticMethodBotsResetBotCommands:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSendCustomRequest:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 71, true
 		}
 	case SemanticMethodBotsSetBotBroadcastDefaultAdminRights:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetBotCommands:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetBotGroupDefaultAdminRights:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetBotInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetBotMenuButton:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetCustomVerification:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsSetJoinChatResults:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsToggleUserEmojiStatusPermission:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsToggleUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodBotsUpdateStarRefProgram:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 73, true
 		}
 	case SemanticMethodBotsUpdateUserEmojiStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsCheckSearchPostsFlood:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 74, true
 		}
 	case SemanticMethodChannelsCheckUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsConvertToGigagroup:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsCreateChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsDeactivateAllUsernames:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsDeleteChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsDeleteHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsDeleteMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 75, true
 		}
 	case SemanticMethodChannelsDeleteParticipantHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodChannelsEditAdmin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsEditBanned:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsEditLocation:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsEditPhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsEditTitle:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsExportMessageLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 77, true
 		}
 	case SemanticMethodChannelsGetAdminLog:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 78, true
 		}
 	case SemanticMethodChannelsGetAdminedPublicChannels:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodChannelsGetChannelRecommendations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodChannelsGetChannels:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodChannelsGetFullChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 80, true
 		}
 	case SemanticMethodChannelsGetGroupsForDiscussion:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodChannelsGetInactiveChannels:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 81, true
 		}
 	case SemanticMethodChannelsGetLeftChannels:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodChannelsGetMessageAuthor:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodChannelsGetMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodChannelsGetParticipant:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 83, true
 		}
 	case SemanticMethodChannelsGetParticipants:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 84, true
 		}
 	case SemanticMethodChannelsGetSendAs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 85, true
 		}
 	case SemanticMethodChannelsInviteToChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 86, true
 		}
 	case SemanticMethodChannelsJoinChannel:
 		switch profile {
 		case Profile225:
 			return 87, true
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 88, true
 		}
 	case SemanticMethodChannelsLeaveChannel:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsReadHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsReadMessageContents:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsReorderUsernames:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsReportAntiSpamFalsePositive:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsReportSpam:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsRestrictSponsoredMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsSearchPosts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodChannelsSetBoostsToUnblockRestrictions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsSetDiscussionGroup:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsSetEmojiStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsSetMainProfileTab:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsSetStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsToggleAntiSpam:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleAutotranslation:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleForum:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleJoinRequest:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleJoinToSend:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleParticipantsHidden:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsTogglePreHistoryHidden:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleSignatures:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleSlowMode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsToggleUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChannelsToggleViewForumAsMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsUpdateColor:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsUpdateEmojiStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsUpdatePaidMessagesPrice:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChannelsUpdateUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChatlistsCheckChatlistInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 89, true
 		}
 	case SemanticMethodChatlistsDeleteExportedInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChatlistsEditExportedInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 90, true
 		}
 	case SemanticMethodChatlistsExportChatlistInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 91, true
 		}
 	case SemanticMethodChatlistsGetChatlistUpdates:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 92, true
 		}
 	case SemanticMethodChatlistsGetExportedInvites:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 93, true
 		}
 	case SemanticMethodChatlistsGetLeaveChatlistSuggestions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 94, true
 		}
 	case SemanticMethodChatlistsHideChatlistUpdates:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodChatlistsJoinChatlistInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChatlistsJoinChatlistUpdates:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodChatlistsLeaveChatlist:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodCommunitiesCreate:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodCommunitiesGetJoinedCommunities:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodCommunitiesGetParticipantJoinedChats:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 95, true
 		}
 	case SemanticMethodCommunitiesGetPeerLinkRequests:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 96, true
 		}
 	case SemanticMethodCommunitiesToggleAllPeerLinkRequestApproval:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodCommunitiesToggleCommunityCollapsedInDialogs:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodCommunitiesToggleParticipantBanned:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodCommunitiesTogglePeerLink:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodCommunitiesTogglePeerLinkRequestApproval:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsAcceptContact:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodContactsAddContact:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodContactsBlock:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsBlockFromReplies:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodContactsDeleteByPhones:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsDeleteContacts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodContactsEditCloseFriends:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsExportContactToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 97, true
 		}
 	case SemanticMethodContactsExportNoPaidMessagesToken:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
 			return 98, true
 		}
 	case SemanticMethodContactsGetBirthdays:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 99, true
 		}
 	case SemanticMethodContactsGetBlocked:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 100, true
 		}
 	case SemanticMethodContactsGetContactIDs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 101, true
 		}
 	case SemanticMethodContactsGetContacts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 102, true
 		}
 	case SemanticMethodContactsGetLocated:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodContactsGetSaved:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 103, true
 		}
 	case SemanticMethodContactsGetSponsoredPeers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 104, true
 		}
 	case SemanticMethodContactsGetStatuses:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 105, true
 		}
 	case SemanticMethodContactsGetTopPeers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 106, true
 		}
 	case SemanticMethodContactsImportContactToken:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodContactsImportContacts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 107, true
 		}
 	case SemanticMethodContactsImportNoPaidMessagesToken:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodContactsResetSaved:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsResetTopPeerRating:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsResolvePhone:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 108, true
 		}
 	case SemanticMethodContactsResolveUsername:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 108, true
 		}
 	case SemanticMethodContactsSearch:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 109, true
 		}
 	case SemanticMethodContactsSetBlocked:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsToggleTopPeers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsUnblock:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodContactsUpdateContactNote:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodEphemeralDeleteAllWelcomeMessages:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodEphemeralDeleteMessage:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodEphemeralDeleteWelcomeMessage:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodEphemeralEditMessage:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodEphemeralGetCallbackAnswer:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 110, true
 		}
 	case SemanticMethodEphemeralGetWelcomeMessages:
 		switch profile {
-		case Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 111, true
 		}
 	case SemanticMethodEphemeralReportMessage:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 112, true
 		}
 	case SemanticMethodEphemeralSendMessage:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodFoldersEditPeerFolders:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodFragmentGetCollectibleInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 113, true
 		}
 	case SemanticMethodHelpAcceptTermsOfService:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodHelpDismissSuggestion:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodHelpEditUserInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 114, true
 		}
 	case SemanticMethodHelpGetAppConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 115, true
 		}
 	case SemanticMethodHelpGetAppUpdate:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 116, true
 		}
 	case SemanticMethodHelpGetCDNConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 117, true
 		}
 	case SemanticMethodHelpGetConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 118, true
 		}
 	case SemanticMethodHelpGetCountriesList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 119, true
 		}
 	case SemanticMethodHelpGetDeepLinkInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 120, true
 		}
 	case SemanticMethodHelpGetInviteText:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 121, true
 		}
 	case SemanticMethodHelpGetNearestDC:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 122, true
 		}
 	case SemanticMethodHelpGetPassportConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 123, true
 		}
 	case SemanticMethodHelpGetPeerColors:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 124, true
 		}
 	case SemanticMethodHelpGetPeerProfileColors:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 124, true
 		}
 	case SemanticMethodHelpGetPremiumPromo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 125, true
 		}
 	case SemanticMethodHelpGetPromoData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 126, true
 		}
 	case SemanticMethodHelpGetRecentMeURLs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 127, true
 		}
 	case SemanticMethodHelpGetSupport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 128, true
 		}
 	case SemanticMethodHelpGetSupportName:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 129, true
 		}
 	case SemanticMethodHelpGetTermsOfServiceUpdate:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 130, true
 		}
 	case SemanticMethodHelpGetTimezonesList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 131, true
 		}
 	case SemanticMethodHelpGetUserInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 114, true
 		}
 	case SemanticMethodHelpHidePromoData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodHelpSaveAppLog:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodHelpSetBotUpdatesStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodLangpackGetDifference:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 132, true
 		}
 	case SemanticMethodLangpackGetLangPack:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 132, true
 		}
 	case SemanticMethodLangpackGetLanguage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 133, true
 		}
 	case SemanticMethodLangpackGetLanguages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 134, true
 		}
 	case SemanticMethodLangpackGetStrings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 135, true
 		}
 	case SemanticMethodMessagesAcceptEncryption:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 136, true
 		}
 	case SemanticMethodMessagesAcceptURLAuth:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 137, true
 		}
 	case SemanticMethodMessagesAddChatUser:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 86, true
 		}
 	case SemanticMethodMessagesAddPollAnswer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesAppendTodoList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesCheckChatInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 138, true
 		}
 	case SemanticMethodMessagesCheckHistoryImport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 139, true
 		}
 	case SemanticMethodMessagesCheckHistoryImportPeer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 140, true
 		}
 	case SemanticMethodMessagesCheckQuickReplyShortcut:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesCheckURLAuthMatchCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesClearAllDrafts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesClearRecentReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesClearRecentStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesClickSponsoredMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesComposeMessageWithAI:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 141, true
 		}
 	case SemanticMethodMessagesComposeRichMessageWithAI:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 142, true
 		}
 	case SemanticMethodMessagesCreateChat:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 86, true
 		}
 	case SemanticMethodMessagesCreateForumTopic:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeclineURLAuth:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeleteChat:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeleteChatUser:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteExportedChatInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeleteFactCheck:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesDeleteMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 75, true
 		}
 	case SemanticMethodMessagesDeleteParticipantReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteParticipantReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeletePhoneCallHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 143, true
 		}
 	case SemanticMethodMessagesDeletePollAnswer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteQuickReplyMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteQuickReplyShortcut:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeleteRevokedExportedChatInvites:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesDeleteSavedHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesDeleteScheduledMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesDeleteTopicHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesDiscardEncryption:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditChatAbout:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditChatAdmin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditChatCreator:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditChatDefaultBannedRights:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditChatParticipantRank:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditChatPhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditChatTitle:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditExportedChatInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 144, true
 		}
 	case SemanticMethodMessagesEditFactCheck:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditForumTopic:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditInlineBotMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 		switch profile {
-		case Profile233:
+		case Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditMessageWidgetData:
 		switch profile {
-		case Profile233:
+		case Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesEditQuickReplyShortcut:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesEditWidgetData:
 		switch profile {
-		case Profile233:
+		case Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesExportChatInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 145, true
 		}
 	case SemanticMethodMessagesFaveSticker:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesForwardMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetAdminsWithInvites:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 146, true
 		}
 	case SemanticMethodMessagesGetAllDrafts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetAllStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 147, true
 		}
 	case SemanticMethodMessagesGetArchivedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 148, true
 		}
 	case SemanticMethodMessagesGetAttachMenuBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 149, true
 		}
 	case SemanticMethodMessagesGetAttachMenuBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 150, true
 		}
 	case SemanticMethodMessagesGetAttachedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 151, true
 		}
 	case SemanticMethodMessagesGetAvailableEffects:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 152, true
 		}
 	case SemanticMethodMessagesGetAvailableReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 153, true
 		}
 	case SemanticMethodMessagesGetBotApp:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 154, true
 		}
 	case SemanticMethodMessagesGetBotCallbackAnswer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 110, true
 		}
 	case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 		switch profile {
-		case Profile233:
+		case Profile233, Profile234:
 			return 155, true
 		}
 	case SemanticMethodMessagesGetChatInviteImporters:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 156, true
 		}
 	case SemanticMethodMessagesGetChats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodMessagesGetCommonChats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodMessagesGetCustomEmojiDocuments:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 157, true
 		}
 	case SemanticMethodMessagesGetDefaultHistoryTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 158, true
 		}
 	case SemanticMethodMessagesGetDefaultTagReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 159, true
 		}
 	case SemanticMethodMessagesGetDhConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 160, true
 		}
 	case SemanticMethodMessagesGetDialogFilters:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 161, true
 		}
 	case SemanticMethodMessagesGetDialogUnreadMarks:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 162, true
 		}
 	case SemanticMethodMessagesGetDialogs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 163, true
 		}
 	case SemanticMethodMessagesGetDiscussionMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 164, true
 		}
 	case SemanticMethodMessagesGetDocumentByHash:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 44, true
 		}
 	case SemanticMethodMessagesGetEmojiGameInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 165, true
 		}
 	case SemanticMethodMessagesGetEmojiGroups:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 166, true
 		}
 	case SemanticMethodMessagesGetEmojiKeywords:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 167, true
 		}
 	case SemanticMethodMessagesGetEmojiKeywordsDifference:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 167, true
 		}
 	case SemanticMethodMessagesGetEmojiKeywordsLanguages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 168, true
 		}
 	case SemanticMethodMessagesGetEmojiProfilePhotoGroups:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 166, true
 		}
 	case SemanticMethodMessagesGetEmojiStatusGroups:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 166, true
 		}
 	case SemanticMethodMessagesGetEmojiStickerGroups:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 166, true
 		}
 	case SemanticMethodMessagesGetEmojiStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 147, true
 		}
 	case SemanticMethodMessagesGetEmojiURL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 169, true
 		}
 	case SemanticMethodMessagesGetExportedChatInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 144, true
 		}
 	case SemanticMethodMessagesGetExportedChatInvites:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 170, true
 		}
 	case SemanticMethodMessagesGetExtendedMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetFactCheck:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 171, true
 		}
 	case SemanticMethodMessagesGetFavedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 172, true
 		}
 	case SemanticMethodMessagesGetFeaturedEmojiStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 173, true
 		}
 	case SemanticMethodMessagesGetFeaturedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 173, true
 		}
 	case SemanticMethodMessagesGetForumTopics:
 		switch profile {
 		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
 			return 174, true
+		case Profile234:
+			return 175, true
 		}
 	case SemanticMethodMessagesGetForumTopicsByID:
 		switch profile {
 		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
 			return 174, true
+		case Profile234:
+			return 175, true
 		}
 	case SemanticMethodMessagesGetFullChat:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 80, true
 		}
 	case SemanticMethodMessagesGetFutureChatCreatorAfterLeave:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 1, true
 		}
 	case SemanticMethodMessagesGetGameHighScores:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 175, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 176, true
 		}
 	case SemanticMethodMessagesGetHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetInlineBotResults:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 176, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 177, true
 		}
 	case SemanticMethodMessagesGetInlineGameHighScores:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 175, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 176, true
 		}
 	case SemanticMethodMessagesGetMaskStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 147, true
 		}
 	case SemanticMethodMessagesGetMessageEditData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 177, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 178, true
 		}
 	case SemanticMethodMessagesGetMessageReactionsList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 178, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 179, true
 		}
 	case SemanticMethodMessagesGetMessageReadParticipants:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 179, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 180, true
 		}
 	case SemanticMethodMessagesGetMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetMessagesReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetMessagesViews:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 180, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 181, true
 		}
 	case SemanticMethodMessagesGetMyStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 181, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 182, true
 		}
 	case SemanticMethodMessagesGetOldFeaturedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 173, true
 		}
 	case SemanticMethodMessagesGetOnlines:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 182, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 183, true
 		}
 	case SemanticMethodMessagesGetOutboxReadDate:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 183, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 184, true
 		}
 	case SemanticMethodMessagesGetPaidReactionPrivacy:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetPeerDialogs:
 		switch profile {
 		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 184, true
+			return 185, true
+		case Profile234:
+			return 186, true
 		}
 	case SemanticMethodMessagesGetPeerSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 185, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 187, true
 		}
 	case SemanticMethodMessagesGetPersonalChannelHistory:
 		switch profile {
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetPinnedDialogs:
 		switch profile {
 		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 184, true
+			return 185, true
+		case Profile234:
+			return 186, true
 		}
 	case SemanticMethodMessagesGetPinnedSavedDialogs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 186, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 188, true
 		}
 	case SemanticMethodMessagesGetPollResults:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesGetPollVotes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 187, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 189, true
 		}
 	case SemanticMethodMessagesGetPreparedInlineMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 188, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 190, true
 		}
 	case SemanticMethodMessagesGetQuickReplies:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 189, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 191, true
 		}
 	case SemanticMethodMessagesGetQuickReplyMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetRecentLocations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetRecentReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 159, true
 		}
 	case SemanticMethodMessagesGetRecentStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 190, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 192, true
 		}
 	case SemanticMethodMessagesGetReplies:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetRichMessage:
 		switch profile {
-		case Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetSavedDialogs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 186, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 188, true
 		}
 	case SemanticMethodMessagesGetSavedDialogsByID:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 186, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 188, true
 		}
 	case SemanticMethodMessagesGetSavedGifs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 191, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 193, true
 		}
 	case SemanticMethodMessagesGetSavedHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetSavedReactionTags:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 192, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 194, true
 		}
 	case SemanticMethodMessagesGetScheduledHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetScheduledMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetSearchCounters:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 193, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 195, true
 		}
 	case SemanticMethodMessagesGetSearchResultsCalendar:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 194, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 196, true
 		}
 	case SemanticMethodMessagesGetSearchResultsPositions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 195, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 197, true
 		}
 	case SemanticMethodMessagesGetShareThemeBackdrops:
 		switch profile {
-		case Profile232, Profile233:
-			return 196, true
+		case Profile232, Profile233, Profile234:
+			return 198, true
 		}
 	case SemanticMethodMessagesGetSplitRanges:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 197, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 199, true
 		}
 	case SemanticMethodMessagesGetSponsoredMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 198, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 200, true
 		}
 	case SemanticMethodMessagesGetStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodMessagesGetStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 200, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 202, true
 		}
 	case SemanticMethodMessagesGetSuggestedDialogFilters:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 201, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 203, true
 		}
 	case SemanticMethodMessagesGetTopReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 159, true
 		}
 	case SemanticMethodMessagesGetTranscriptionLangs:
 		switch profile {
-		case Profile233:
-			return 202, true
+		case Profile233, Profile234:
+			return 204, true
+		}
+	case SemanticMethodMessagesGetTranscriptionModels:
+		switch profile {
+		case Profile234:
+			return 205, true
 		}
 	case SemanticMethodMessagesGetUnreadMentions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetUnreadPollVotes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetUnreadReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesGetWebPage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 203, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 206, true
 		}
 	case SemanticMethodMessagesGetWebPagePreview:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 204, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 207, true
 		}
 	case SemanticMethodMessagesGetWidgetPublicData:
 		switch profile {
-		case Profile233:
-			return 205, true
+		case Profile233, Profile234:
+			return 208, true
 		}
 	case SemanticMethodMessagesHideAllChatJoinRequests:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesHideChatJoinRequest:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesHidePeerSettingsBar:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesImportChatInvite:
 		switch profile {
 		case Profile225:
 			return 87, true
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 88, true
 		}
 	case SemanticMethodMessagesInitHistoryImport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 206, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 209, true
 		}
 	case SemanticMethodMessagesInstallStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 207, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 210, true
+		}
+	case SemanticMethodMessagesInviteUsersToBot:
+		switch profile {
+		case Profile234:
+			return 0, true
 		}
 	case SemanticMethodMessagesMarkDialogUnread:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesMigrateChat:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesProlongWebView:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesRateTranscribedAudio:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReadDiscussion:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReadEncryptedHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReadFeaturedStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReadHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 75, true
 		}
 	case SemanticMethodMessagesReadMentions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesReadMessageContents:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 75, true
 		}
 	case SemanticMethodMessagesReadPollVotes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesReadReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesReadSavedHistory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReceivedMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 208, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 211, true
 		}
 	case SemanticMethodMessagesReceivedQueue:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 209, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 212, true
 		}
 	case SemanticMethodMessagesReorderPinnedDialogs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReorderPinnedForumTopics:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesReorderPinnedSavedDialogs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReorderQuickReplies:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReorderStickerSets:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 112, true
 		}
 	case SemanticMethodMessagesReportEncryptedSpam:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportMessagesDelivery:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportMusicListen:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportReadMetrics:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportSpam:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesReportSponsoredMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 210, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 213, true
 		}
 	case SemanticMethodMessagesRequestAppWebView:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 211, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 214, true
 		}
 	case SemanticMethodMessagesRequestChatJoinWebView:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 211, true
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 214, true
 		}
 	case SemanticMethodMessagesRequestEncryption:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 136, true
 		}
 	case SemanticMethodMessagesRequestMainWebView:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 211, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 214, true
 		}
 	case SemanticMethodMessagesRequestSimpleWebView:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 211, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 214, true
 		}
 	case SemanticMethodMessagesRequestURLAuth:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 137, true
 		}
 	case SemanticMethodMessagesRequestWebView:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 211, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 214, true
 		}
 	case SemanticMethodMessagesSaveDefaultSendAs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSaveDraft:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSaveGif:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSavePreparedInlineMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 212, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 215, true
 		}
 	case SemanticMethodMessagesSaveRecentSticker:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSearch:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesSearchCustomEmoji:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 14, true
 		}
 	case SemanticMethodMessagesSearchEmojiStickerSets:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 213, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 216, true
 		}
 	case SemanticMethodMessagesSearchGlobal:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesSearchSentMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 82, true
 		}
 	case SemanticMethodMessagesSearchStickerSets:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 213, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 216, true
 		}
 	case SemanticMethodMessagesSearchStickers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 214, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 217, true
 		}
 	case SemanticMethodMessagesSendBotRequestedPeer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendEncrypted:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 215, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 218, true
 		}
 	case SemanticMethodMessagesSendEncryptedFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 215, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 218, true
 		}
 	case SemanticMethodMessagesSendEncryptedService:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 215, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 218, true
 		}
 	case SemanticMethodMessagesSendInlineBotResult:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendMultiMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendPaidReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendQuickReplyMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendScheduledMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendScreenshotNotification:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendVote:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendWebViewData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSendWebViewResultMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 216, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 219, true
 		}
 	case SemanticMethodMessagesSetBotCallbackAnswer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetBotGuestChatResult:
 		switch profile {
 		case Profile225:
-			return 217, true
-		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 218, true
+			return 220, true
+		case Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 221, true
 		}
 	case SemanticMethodMessagesSetBotPrecheckoutResults:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetBotShippingResults:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 		switch profile {
-		case Profile233:
+		case Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetChatAvailableReactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSetChatTheme:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSetChatWallPaper:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSetDefaultHistoryTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetDefaultReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetEncryptedTyping:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetGameScore:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSetHistoryTTL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesSetInlineBotResults:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetInlineGameScore:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetShareTheme:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSetTyping:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesStartBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesStartHistoryImport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesSummarizeText:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 219, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 222, true
 		}
 	case SemanticMethodMessagesToggleBotInAttachMenu:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleDialogFilterTags:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleDialogPin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleNoForwards:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesTogglePaidReactionPrivacy:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesTogglePeerTranslations:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleSavedDialogPin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleStickerSets:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesToggleSuggestedPostApproval:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesToggleTodoCompleted:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesTranscribeAudio:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 220, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 223, true
 		}
 	case SemanticMethodMessagesTranscribeAudioFile:
 		switch profile {
-		case Profile233:
-			return 220, true
+		case Profile233, Profile234:
+			return 223, true
 		}
 	case SemanticMethodMessagesTranslateRichMessage:
 		switch profile {
-		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 221, true
+		case Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 224, true
 		}
 	case SemanticMethodMessagesTranslateText:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 222, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 225, true
 		}
 	case SemanticMethodMessagesUninstallStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesUnpinAllMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 76, true
 		}
 	case SemanticMethodMessagesUpdateDialogFilter:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesUpdateDialogFiltersOrder:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesUpdatePinnedForumTopic:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesUpdatePinnedMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodMessagesUpdateSavedReactionTag:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodMessagesUploadEncryptedFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 223, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 226, true
 		}
 	case SemanticMethodMessagesUploadImportedMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 224, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 227, true
 		}
 	case SemanticMethodMessagesUploadMedia:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 224, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 227, true
 		}
 	case SemanticMethodMessagesViewSponsoredMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
+		}
+	case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+		switch profile {
+		case Profile234:
+			return 228, true
 		}
 	case SemanticMethodPaymentsApplyGiftCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsAssignAppStoreTransaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsAssignPlayMarketTransaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsBotCancelStarsSubscription:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
+		}
+	case SemanticMethodPaymentsBuyStarGiftOnchain:
+		switch profile {
+		case Profile234:
+			return 229, true
 		}
 	case SemanticMethodPaymentsCanPurchaseStore:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
+		}
+	case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+		switch profile {
+		case Profile234:
+			return 228, true
+		}
+	case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+		switch profile {
+		case Profile234:
+			return 229, true
 		}
 	case SemanticMethodPaymentsChangeStarsSubscription:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsCheckCanSendGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 225, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 230, true
 		}
 	case SemanticMethodPaymentsCheckGiftCode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 226, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 231, true
 		}
 	case SemanticMethodPaymentsClearSavedInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsConnectStarRefBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 227, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 232, true
 		}
 	case SemanticMethodPaymentsConvertStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsCraftStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsCreateOnrampSession:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 228, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 233, true
 		}
 	case SemanticMethodPaymentsCreateStarGiftCollection:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 229, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 234, true
+		}
+	case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
+		switch profile {
+		case Profile234:
+			return 11, true
 		}
 	case SemanticMethodPaymentsDeleteStarGift:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsDeleteStarGiftCollection:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsDepositStarGift:
 		switch profile {
-		case Profile232, Profile233:
-			return 230, true
+		case Profile232, Profile233, Profile234:
+			return 235, true
 		}
 	case SemanticMethodPaymentsDisplayStarGift:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsEditConnectedStarRefBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 227, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 232, true
 		}
 	case SemanticMethodPaymentsExportInvoice:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 231, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 236, true
 		}
 	case SemanticMethodPaymentsFulfillStarsSubscription:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsGetBankCardData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 232, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 237, true
 		}
 	case SemanticMethodPaymentsGetConnectedStarRefBot:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 227, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 232, true
 		}
 	case SemanticMethodPaymentsGetConnectedStarRefBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 227, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 232, true
 		}
 	case SemanticMethodPaymentsGetCraftStarGifts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 233, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 238, true
 		}
 	case SemanticMethodPaymentsGetCurrencyRates:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 234, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 239, true
 		}
 	case SemanticMethodPaymentsGetGiveawayInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 235, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 240, true
 		}
 	case SemanticMethodPaymentsGetOnrampAvailability:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 236, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 241, true
 		}
 	case SemanticMethodPaymentsGetOnrampBaseCurrencies:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 202, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 204, true
 		}
 	case SemanticMethodPaymentsGetOnrampLimits:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 237, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 242, true
 		}
 	case SemanticMethodPaymentsGetOnrampProviders:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 238, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 243, true
 		}
 	case SemanticMethodPaymentsGetOnrampQuote:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 239, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 244, true
 		}
 	case SemanticMethodPaymentsGetPaymentForm:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 240, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 245, true
 		}
 	case SemanticMethodPaymentsGetPaymentReceipt:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 241, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 246, true
 		}
 	case SemanticMethodPaymentsGetPremiumGiftCodeOptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 242, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 247, true
 		}
 	case SemanticMethodPaymentsGetResaleStarGifts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 243, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 248, true
 		}
 	case SemanticMethodPaymentsGetSavedInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 244, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 249, true
 		}
 	case SemanticMethodPaymentsGetSavedStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 233, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 238, true
 		}
 	case SemanticMethodPaymentsGetSavedStarGifts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 233, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 238, true
 		}
 	case SemanticMethodPaymentsGetStarGiftActiveAuctions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 245, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 250, true
 		}
 	case SemanticMethodPaymentsGetStarGiftAuctionAcquiredGifts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 246, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 251, true
 		}
 	case SemanticMethodPaymentsGetStarGiftAuctionState:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 247, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 252, true
 		}
 	case SemanticMethodPaymentsGetStarGiftCollections:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 248, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 253, true
 		}
 	case SemanticMethodPaymentsGetStarGiftUpgradeAttributes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 249, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 254, true
 		}
 	case SemanticMethodPaymentsGetStarGiftUpgradePreview:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 250, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 255, true
 		}
 	case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 		switch profile {
-		case Profile232, Profile233:
-			return 251, true
+		case Profile232, Profile233, Profile234:
+			return 256, true
 		}
 	case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile233:
-			return 251, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile234:
+			return 256, true
 		}
 	case SemanticMethodPaymentsGetStarGifts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 252, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 257, true
 		}
 	case SemanticMethodPaymentsGetStarsGiftOptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 253, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 258, true
 		}
 	case SemanticMethodPaymentsGetStarsGiveawayOptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 254, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 259, true
 		}
 	case SemanticMethodPaymentsGetStarsRevenueAdsAccountURL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 255, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 260, true
 		}
 	case SemanticMethodPaymentsGetStarsRevenueStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 256, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 261, true
 		}
 	case SemanticMethodPaymentsGetStarsRevenueWithdrawalURL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 257, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 262, true
 		}
 	case SemanticMethodPaymentsGetStarsStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 258, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 263, true
 		}
 	case SemanticMethodPaymentsGetStarsSubscriptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 258, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 263, true
 		}
 	case SemanticMethodPaymentsGetStarsTopupOptions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 259, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 264, true
 		}
 	case SemanticMethodPaymentsGetStarsTransactions:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 258, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 263, true
 		}
 	case SemanticMethodPaymentsGetStarsTransactionsByID:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 258, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 263, true
 		}
 	case SemanticMethodPaymentsGetSuggestedStarRefBots:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 260, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 265, true
 		}
 	case SemanticMethodPaymentsGetUniqueStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 261, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 266, true
 		}
 	case SemanticMethodPaymentsGetUniqueStarGiftValueInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 262, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 267, true
 		}
 	case SemanticMethodPaymentsLaunchPrepaidGiveaway:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsRefundStarsCharge:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsReorderStarGiftCollections:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsResolveStarGiftOffer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsSaveStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsSendPaymentForm:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 263, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 268, true
 		}
 	case SemanticMethodPaymentsSendStarGiftOffer:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
+		}
+	case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+		switch profile {
+		case Profile234:
+			return 228, true
 		}
 	case SemanticMethodPaymentsSendStarsForm:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 263, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 268, true
 		}
 	case SemanticMethodPaymentsToggleChatStarGiftNotifications:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsToggleStarGiftsPinnedToTop:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPaymentsTransferStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsUpdateStarGiftCollection:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 234, true
+		}
+	case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+		switch profile {
+		case Profile234:
 			return 229, true
 		}
 	case SemanticMethodPaymentsUpdateStarGiftPrice:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsUpgradeStarGift:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPaymentsValidateRequestedInfo:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 264, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 269, true
 		}
 	case SemanticMethodPaymentsWithdrawStarGift:
 		switch profile {
-		case Profile232, Profile233:
+		case Profile232, Profile233, Profile234:
+			return 0, true
+		}
+	case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
+		switch profile {
+		case Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneAcceptCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 265, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 270, true
 		}
 	case SemanticMethodPhoneCheckGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 101, true
 		}
 	case SemanticMethodPhoneConfirmCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 265, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 270, true
 		}
 	case SemanticMethodPhoneCreateConferenceCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneCreateGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDeclineConferenceCallInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDeleteConferenceCallParticipants:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDeleteGroupCallMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDeleteGroupCallParticipantMessages:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDiscardCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneDiscardGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneEditGroupCallParticipant:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneEditGroupCallTitle:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneExportGroupCallInvite:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 266, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 271, true
 		}
 	case SemanticMethodPhoneGetCallConfig:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 71, true
 		}
 	case SemanticMethodPhoneGetGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 267, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 272, true
 		}
 	case SemanticMethodPhoneGetGroupCallChainBlocks:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneGetGroupCallJoinAs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 268, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 273, true
 		}
 	case SemanticMethodPhoneGetGroupCallStars:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 269, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 274, true
 		}
 	case SemanticMethodPhoneGetGroupCallStreamChannels:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 270, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 275, true
 		}
 	case SemanticMethodPhoneGetGroupCallStreamRtmpURL:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 271, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 276, true
 		}
 	case SemanticMethodPhoneGetGroupParticipants:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 272, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 277, true
 		}
 	case SemanticMethodPhoneInviteConferenceCallParticipant:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneInviteToGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneJoinGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneJoinGroupCallPresentation:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneLeaveGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneLeaveGroupCallPresentation:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneReceivedCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneRequestCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 265, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 270, true
 		}
 	case SemanticMethodPhoneSaveCallDebug:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSaveCallLog:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSaveDefaultGroupCallJoinAs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSaveDefaultSendAs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSendConferenceCallBroadcast:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneSendGroupCallEncryptedMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSendGroupCallMessage:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneSendSignalingData:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodPhoneSetCallRating:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneStartScheduledGroupCall:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneToggleGroupCallRecord:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneToggleGroupCallSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhoneToggleGroupCallStartSubscription:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodPhotosDeletePhotos:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 209, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 212, true
 		}
 	case SemanticMethodPhotosGetUserPhotos:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 273, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 278, true
 		}
 	case SemanticMethodPhotosUpdateProfilePhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 274, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 279, true
 		}
 	case SemanticMethodPhotosUploadContactProfilePhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 274, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 279, true
 		}
 	case SemanticMethodPhotosUploadProfilePhoto:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 274, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 279, true
 		}
 	case SemanticMethodPremiumApplyBoost:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 275, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 280, true
 		}
 	case SemanticMethodPremiumGetBoostsList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 276, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 281, true
 		}
 	case SemanticMethodPremiumGetBoostsStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 277, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 282, true
 		}
 	case SemanticMethodPremiumGetMyBoosts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 275, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 280, true
 		}
 	case SemanticMethodPremiumGetUserBoosts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 276, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 281, true
 		}
 	case SemanticMethodSMSJobsFinishJob:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodSMSJobsGetSMSJob:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 278, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 283, true
 		}
 	case SemanticMethodSMSJobsGetStatus:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 279, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 284, true
 		}
 	case SemanticMethodSMSJobsIsEligibleToJoin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 280, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 285, true
 		}
 	case SemanticMethodSMSJobsJoin:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodSMSJobsLeave:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodSMSJobsUpdateSettings:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStatsGetBroadcastStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 281, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 286, true
 		}
 	case SemanticMethodStatsGetMegagroupStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 282, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 287, true
 		}
 	case SemanticMethodStatsGetMessagePublicForwards:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 283, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 288, true
 		}
 	case SemanticMethodStatsGetMessageStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 284, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 289, true
 		}
 	case SemanticMethodStatsGetPollStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 285, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 290, true
 		}
 	case SemanticMethodStatsGetStoryPublicForwards:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 283, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 288, true
 		}
 	case SemanticMethodStatsGetStoryStats:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 286, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 291, true
 		}
 	case SemanticMethodStatsLoadAsyncGraph:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 287, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 292, true
 		}
 	case SemanticMethodStickersAddStickerToSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersChangeSticker:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersChangeStickerPosition:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersCheckShortName:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStickersCreateStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersDeleteStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStickersRemoveStickerFromSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersRenameStickerSet:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersReplaceSticker:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersSetStickerSetThumb:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 199, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 201, true
 		}
 	case SemanticMethodStickersSuggestShortName:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 288, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 293, true
 		}
 	case SemanticMethodStoriesActivateStealthMode:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesCanSendStory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 289, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 294, true
 		}
 	case SemanticMethodStoriesCreateAlbum:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 290, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 295, true
 		}
 	case SemanticMethodStoriesDeleteAlbum:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesDeleteStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 101, true
 		}
 	case SemanticMethodStoriesEditStory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesExportStoryLink:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 291, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 296, true
 		}
 	case SemanticMethodStoriesGetAlbumStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 292, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 297, true
 		}
 	case SemanticMethodStoriesGetAlbums:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 293, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 298, true
 		}
 	case SemanticMethodStoriesGetAllReadPeerStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesGetAllStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 294, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 299, true
 		}
 	case SemanticMethodStoriesGetChatsToSend:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 79, true
 		}
 	case SemanticMethodStoriesGetPeerMaxIDs:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 295, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 300, true
 		}
 	case SemanticMethodStoriesGetPeerStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 296, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 301, true
 		}
 	case SemanticMethodStoriesGetPinnedStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 292, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 297, true
 		}
 	case SemanticMethodStoriesGetStoriesArchive:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 292, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 297, true
 		}
 	case SemanticMethodStoriesGetStoriesByID:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 292, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 297, true
 		}
 	case SemanticMethodStoriesGetStoriesViews:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 297, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 302, true
 		}
 	case SemanticMethodStoriesGetStoryReactionsList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 298, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 303, true
 		}
 	case SemanticMethodStoriesGetStoryViewsList:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 299, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 304, true
 		}
 	case SemanticMethodStoriesIncrementStoryViews:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesReadStories:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 101, true
 		}
 	case SemanticMethodStoriesReorderAlbums:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesReport:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 112, true
 		}
 	case SemanticMethodStoriesSearchPosts:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 300, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 305, true
 		}
 	case SemanticMethodStoriesSendReaction:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesSendStory:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesStartLive:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodStoriesToggleAllStoriesHidden:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesTogglePeerStoriesHidden:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesTogglePinned:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 101, true
 		}
 	case SemanticMethodStoriesTogglePinnedToTop:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodStoriesUpdateAlbum:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 290, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 295, true
 		}
 	case SemanticMethodTestUseConfigSimple:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 301, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 306, true
 		}
 	case SemanticMethodTestUseError:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 302, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 307, true
 		}
 	case SemanticMethodToncenterGetStreamingURL:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 303, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 308, true
 		}
 	case SemanticMethodToncenterPerformAPIRequest:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 304, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 309, true
 		}
 	case SemanticMethodUpdatesGetChannelDifference:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 305, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 310, true
 		}
 	case SemanticMethodUpdatesGetDifference:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 306, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 311, true
 		}
 	case SemanticMethodUpdatesGetState:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 307, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 312, true
 		}
 	case SemanticMethodUploadGetCDNFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 308, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 313, true
 		}
 	case SemanticMethodUploadGetCDNFileHashes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 309, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 314, true
 		}
 	case SemanticMethodUploadGetFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 310, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 315, true
 		}
 	case SemanticMethodUploadGetFileHashes:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 309, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 314, true
 		}
 	case SemanticMethodUploadGetWebFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 311, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 316, true
 		}
 	case SemanticMethodUploadReuploadCDNFile:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 309, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 314, true
 		}
 	case SemanticMethodUploadSaveBigFilePart:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodUploadSaveFilePart:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodUsersGetFullUser:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 312, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 317, true
 		}
 	case SemanticMethodUsersGetRequirementsToContact:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 313, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 318, true
 		}
 	case SemanticMethodUsersGetSavedMusic:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 314, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 319, true
 		}
 	case SemanticMethodUsersGetSavedMusicByID:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
-			return 314, true
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 319, true
 		}
 	case SemanticMethodUsersGetUsers:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 60, true
 		}
 	case SemanticMethodUsersSetSecureValueErrors:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodUsersSuggestBirthday:
 		switch profile {
-		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233:
+		case Profile225, Profile226, Profile227, Profile228, Profile229, Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodWalletDisableBackup:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 315, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 320, true
 		}
 	case SemanticMethodWalletEnableBackup:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 315, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 320, true
 		}
 	case SemanticMethodWalletExportSecretPhrase:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 316, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 321, true
 		}
 	case SemanticMethodWalletFetchEncryptedSecretPhrasePart:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 317, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 322, true
 		}
 	case SemanticMethodWalletGetBackupHolderDCs:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 318, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 323, true
 		}
 	case SemanticMethodWalletGetExistingWaltBalance:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 319, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 324, true
 		}
 	case SemanticMethodWalletGetGaslessInfo:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodWalletGetNfts:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 320, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 325, true
 		}
 	case SemanticMethodWalletGetProofChallenge:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 321, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 326, true
 		}
 	case SemanticMethodWalletGetState:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 315, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 320, true
 		}
 	case SemanticMethodWalletGetTransactions:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 322, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 327, true
 		}
 	case SemanticMethodWalletGetTransactionsByIDs:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 322, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 327, true
 		}
 	case SemanticMethodWalletGetTransactionsByMsgHash:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 322, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 327, true
 		}
 	case SemanticMethodWalletGetUserAddresses:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 323, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 328, true
 		}
 	case SemanticMethodWalletReplaceWallet:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 315, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 320, true
 		}
 	case SemanticMethodWalletSendTransfer:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 11, true
 		}
 	case SemanticMethodWalletSetCardStickers:
 		switch profile {
-		case Profile232, Profile233:
-			return 324, true
+		case Profile232, Profile233, Profile234:
+			return 329, true
 		}
 	case SemanticMethodWalletTonConnectClaimRequest:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodWalletTonConnectCloseSession:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodWalletTonConnectCreateSession:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 325, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 330, true
 		}
 	case SemanticMethodWalletTonConnectGetPending:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 326, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 331, true
 		}
 	case SemanticMethodWalletTonConnectGetSessions:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 327, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 332, true
 		}
 	case SemanticMethodWalletTonConnectNextEventID:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 328, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 333, true
 		}
 	case SemanticMethodWalletTonConnectRegisterKey:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
-			return 329, true
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
+			return 334, true
 		}
 	case SemanticMethodWalletTonConnectSubmitConnectResult:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	case SemanticMethodWalletTonConnectSubmitResponse:
 		switch profile {
-		case Profile230, Profile231, Profile232, Profile233:
+		case Profile230, Profile231, Profile232, Profile233, Profile234:
 			return 0, true
 		}
 	}
@@ -11821,6 +12014,27 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 			}
 		case 175:
 			{
+				var canonical tg.MessagesForumTopics
+				switch candidate := value.(type) {
+				case tg.MessagesForumTopics:
+					canonical = candidate
+				case *tg.MessagesForumTopics:
+					if candidate == nil {
+						return fmt.Errorf("nil RPC result MessagesForumTopics")
+					}
+					canonical = *candidate
+				default:
+					return fmt.Errorf("RPC result expected MessagesForumTopics, got %T", value)
+				}
+				b.PutID(0xa9ce6e95)
+				if err := layerEncodeWirea9ce6e95BareBody(profile, &(canonical), b, state); err != nil {
+					return fmt.Errorf("encode RPC result: %w", err)
+				}
+				return nil
+
+			}
+		case 176:
+			{
 				var canonical tg.MessagesHighScores
 				switch candidate := value.(type) {
 				case tg.MessagesHighScores:
@@ -11840,7 +12054,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 176:
+		case 177:
 			{
 				var canonical tg.MessagesBotResults
 				switch candidate := value.(type) {
@@ -11861,7 +12075,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 177:
+		case 178:
 			{
 				var canonical tg.MessagesMessageEditData
 				switch candidate := value.(type) {
@@ -11882,7 +12096,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 178:
+		case 179:
 			{
 				var canonical tg.MessagesMessageReactionsList
 				switch candidate := value.(type) {
@@ -11903,7 +12117,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 179:
+		case 180:
 			{
 				canonical, ok := value.([]tg.ReadParticipantDate)
 				if !ok {
@@ -11942,7 +12156,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 180:
+		case 181:
 			{
 				var canonical tg.MessagesMessageViews
 				switch candidate := value.(type) {
@@ -11963,7 +12177,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 181:
+		case 182:
 			{
 				var canonical tg.MessagesMyStickers
 				switch candidate := value.(type) {
@@ -11984,7 +12198,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 182:
+		case 183:
 			{
 				var canonical tg.ChatOnlines
 				switch candidate := value.(type) {
@@ -12005,7 +12219,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 183:
+		case 184:
 			{
 				var canonical tg.OutboxReadDate
 				switch candidate := value.(type) {
@@ -12026,7 +12240,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 184:
+		case 185:
 			{
 				var canonical tg.MessagesPeerDialogs
 				switch candidate := value.(type) {
@@ -12047,7 +12261,28 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 185:
+		case 186:
+			{
+				var canonical tg.MessagesPeerDialogs
+				switch candidate := value.(type) {
+				case tg.MessagesPeerDialogs:
+					canonical = candidate
+				case *tg.MessagesPeerDialogs:
+					if candidate == nil {
+						return fmt.Errorf("nil RPC result MessagesPeerDialogs")
+					}
+					canonical = *candidate
+				default:
+					return fmt.Errorf("RPC result expected MessagesPeerDialogs, got %T", value)
+				}
+				b.PutID(0xa749f3e5)
+				if err := layerEncodeWirea749f3e5BareBody(profile, &(canonical), b, state); err != nil {
+					return fmt.Errorf("encode RPC result: %w", err)
+				}
+				return nil
+
+			}
+		case 187:
 			{
 				var canonical tg.MessagesPeerSettings
 				switch candidate := value.(type) {
@@ -12068,7 +12303,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 186:
+		case 188:
 			{
 				canonical, ok := value.(tg.MessagesSavedDialogsClass)
 				if !ok {
@@ -12080,7 +12315,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 187:
+		case 189:
 			{
 				var canonical tg.MessagesVotesList
 				switch candidate := value.(type) {
@@ -12101,7 +12336,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 188:
+		case 190:
 			{
 				var canonical tg.MessagesPreparedInlineMessage
 				switch candidate := value.(type) {
@@ -12122,7 +12357,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 189:
+		case 191:
 			{
 				canonical, ok := value.(tg.MessagesQuickRepliesClass)
 				if !ok {
@@ -12134,7 +12369,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 190:
+		case 192:
 			{
 				canonical, ok := value.(tg.MessagesRecentStickersClass)
 				if !ok {
@@ -12146,7 +12381,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 191:
+		case 193:
 			{
 				canonical, ok := value.(tg.MessagesSavedGifsClass)
 				if !ok {
@@ -12158,7 +12393,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 192:
+		case 194:
 			{
 				canonical, ok := value.(tg.MessagesSavedReactionTagsClass)
 				if !ok {
@@ -12170,7 +12405,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 193:
+		case 195:
 			{
 				canonical, ok := value.([]tg.MessagesSearchCounter)
 				if !ok {
@@ -12209,7 +12444,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 194:
+		case 196:
 			{
 				var canonical tg.MessagesSearchResultsCalendar
 				switch candidate := value.(type) {
@@ -12230,7 +12465,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 195:
+		case 197:
 			{
 				var canonical tg.MessagesSearchResultsPositions
 				switch candidate := value.(type) {
@@ -12251,7 +12486,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 196:
+		case 198:
 			{
 				canonical, ok := value.(tg.ShareThemeBackdropsClass)
 				if !ok {
@@ -12263,7 +12498,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 197:
+		case 199:
 			{
 				canonical, ok := value.([]tg.MessageRange)
 				if !ok {
@@ -12302,7 +12537,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 198:
+		case 200:
 			{
 				canonical, ok := value.(tg.MessagesSponsoredMessagesClass)
 				if !ok {
@@ -12314,7 +12549,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 199:
+		case 201:
 			{
 				canonical, ok := value.(tg.MessagesStickerSetClass)
 				if !ok {
@@ -12326,7 +12561,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 200:
+		case 202:
 			{
 				canonical, ok := value.(tg.MessagesStickersClass)
 				if !ok {
@@ -12338,7 +12573,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 201:
+		case 203:
 			{
 				canonical, ok := value.([]tg.DialogFilterSuggested)
 				if !ok {
@@ -12377,7 +12612,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 202:
+		case 204:
 			{
 				canonical, ok := value.([]string)
 				if !ok {
@@ -12395,7 +12630,46 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 203:
+		case 205:
+			{
+				canonical, ok := value.([]tg.TranscriptionModel)
+				if !ok {
+					return fmt.Errorf("RPC result expected []TranscriptionModel, got %T", value)
+				}
+				if len(canonical) > layerCodecMaxVectorElements {
+					return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}
+				}
+				layerVectorStart3 := len(b.Buf)
+				b.PutVectorHeader(0)
+				layerCountOffset4 := layerVectorStart3 + 4
+				layerLength1 := 0
+				for layerIndex2 := range canonical {
+					layerItemStart5 := len(b.Buf)
+					layerErr6 := func() error {
+						b.PutID(0x00c16f15)
+						if err := layerEncodeWire00c16f15BareBody(profile, &(canonical[layerIndex2]), b, state); err != nil {
+							return fmt.Errorf("encode RPC result element: %w", err)
+						}
+						return nil
+					}()
+					if layerErr6 != nil {
+						b.Buf = b.Buf[:layerItemStart5]
+						if IsLayerProjectionDrop(layerErr6) {
+							continue
+						}
+						b.Buf = b.Buf[:layerVectorStart3]
+						return fmt.Errorf("encode RPC result: %w", layerErr6)
+					}
+					layerLength1++
+				}
+				b.Buf[layerCountOffset4] = byte(layerLength1)
+				b.Buf[layerCountOffset4+1] = byte(layerLength1 >> 8)
+				b.Buf[layerCountOffset4+2] = byte(layerLength1 >> 16)
+				b.Buf[layerCountOffset4+3] = byte(layerLength1 >> 24)
+				return nil
+
+			}
+		case 206:
 			{
 				var canonical tg.MessagesWebPage
 				switch candidate := value.(type) {
@@ -12416,7 +12690,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 204:
+		case 207:
 			{
 				var canonical tg.MessagesWebPagePreview
 				switch candidate := value.(type) {
@@ -12437,7 +12711,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 205:
+		case 208:
 			{
 				canonical, ok := value.(tg.MessagesWidgetPublicDataClass)
 				if !ok {
@@ -12449,7 +12723,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 206:
+		case 209:
 			{
 				var canonical tg.MessagesHistoryImport
 				switch candidate := value.(type) {
@@ -12470,7 +12744,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 207:
+		case 210:
 			{
 				canonical, ok := value.(tg.MessagesStickerSetInstallResultClass)
 				if !ok {
@@ -12482,7 +12756,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 208:
+		case 211:
 			{
 				canonical, ok := value.([]tg.ReceivedNotifyMessage)
 				if !ok {
@@ -12521,7 +12795,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 209:
+		case 212:
 			{
 				canonical, ok := value.([]int64)
 				if !ok {
@@ -12537,7 +12811,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 210:
+		case 213:
 			{
 				canonical, ok := value.(tg.ChannelsSponsoredMessageReportResultClass)
 				if !ok {
@@ -12549,7 +12823,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 211:
+		case 214:
 			{
 				var canonical tg.WebViewResultURL
 				switch candidate := value.(type) {
@@ -12570,7 +12844,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 212:
+		case 215:
 			{
 				var canonical tg.MessagesBotPreparedInlineMessage
 				switch candidate := value.(type) {
@@ -12591,7 +12865,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 213:
+		case 216:
 			{
 				canonical, ok := value.(tg.MessagesFoundStickerSetsClass)
 				if !ok {
@@ -12603,7 +12877,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 214:
+		case 217:
 			{
 				canonical, ok := value.(tg.MessagesFoundStickersClass)
 				if !ok {
@@ -12615,7 +12889,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 215:
+		case 218:
 			{
 				canonical, ok := value.(tg.MessagesSentEncryptedMessageClass)
 				if !ok {
@@ -12627,7 +12901,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 216:
+		case 219:
 			{
 				var canonical tg.WebViewMessageSent
 				switch candidate := value.(type) {
@@ -12648,7 +12922,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 217:
+		case 220:
 			{
 				canonical, ok := value.(tg.InputBotInlineMessageIDClass)
 				if !ok {
@@ -12662,7 +12936,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 218:
+		case 221:
 			{
 				canonical, ok := value.(tg.InputBotInlineMessageIDClass)
 				if !ok {
@@ -12674,7 +12948,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 219:
+		case 222:
 			{
 				var canonical tg.TextWithEntities
 				switch candidate := value.(type) {
@@ -12695,7 +12969,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 220:
+		case 223:
 			{
 				var canonical tg.MessagesTranscribedAudio
 				switch candidate := value.(type) {
@@ -12716,7 +12990,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 221:
+		case 224:
 			{
 				var canonical tg.MessagesTranslatedRichMessage
 				switch candidate := value.(type) {
@@ -12737,7 +13011,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 222:
+		case 225:
 			{
 				var canonical tg.MessagesTranslateResult
 				switch candidate := value.(type) {
@@ -12758,7 +13032,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 223:
+		case 226:
 			{
 				canonical, ok := value.(tg.EncryptedFileClass)
 				if !ok {
@@ -12770,7 +13044,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 224:
+		case 227:
 			{
 				canonical, ok := value.(tg.MessageMediaClass)
 				if !ok {
@@ -12782,7 +13056,40 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 225:
+		case 228:
+			{
+				var canonical tg.PaymentsStarGiftOnchainOfferTx
+				switch candidate := value.(type) {
+				case tg.PaymentsStarGiftOnchainOfferTx:
+					canonical = candidate
+				case *tg.PaymentsStarGiftOnchainOfferTx:
+					if candidate == nil {
+						return fmt.Errorf("nil RPC result PaymentsStarGiftOnchainOfferTx")
+					}
+					canonical = *candidate
+				default:
+					return fmt.Errorf("RPC result expected PaymentsStarGiftOnchainOfferTx, got %T", value)
+				}
+				b.PutID(0xfe5681cf)
+				if err := layerEncodeWirefe5681cfBareBody(profile, &(canonical), b, state); err != nil {
+					return fmt.Errorf("encode RPC result: %w", err)
+				}
+				return nil
+
+			}
+		case 229:
+			{
+				canonical, ok := value.(tg.PaymentsStarGiftOnchainSalePayloadClass)
+				if !ok {
+					return fmt.Errorf("RPC result expected PaymentsStarGiftOnchainSalePayloadClass, got %T", value)
+				}
+				if err := layerEncodeClassPaymentsStarGiftOnchainSalePayloadBody(profile, canonical, b, state); err != nil {
+					return fmt.Errorf("encode RPC result: %w", err)
+				}
+				return nil
+
+			}
+		case 230:
 			{
 				canonical, ok := value.(tg.PaymentsCheckCanSendGiftResultClass)
 				if !ok {
@@ -12794,7 +13101,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 226:
+		case 231:
 			{
 				var canonical tg.PaymentsCheckedGiftCode
 				switch candidate := value.(type) {
@@ -12815,7 +13122,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 227:
+		case 232:
 			{
 				var canonical tg.PaymentsConnectedStarRefBots
 				switch candidate := value.(type) {
@@ -12836,7 +13143,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 228:
+		case 233:
 			{
 				var canonical tg.OnrampSession
 				switch candidate := value.(type) {
@@ -12857,7 +13164,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 229:
+		case 234:
 			{
 				var canonical tg.StarGiftCollection
 				switch candidate := value.(type) {
@@ -12878,7 +13185,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 230:
+		case 235:
 			{
 				var canonical tg.PaymentsStarGiftDepositPayload
 				switch candidate := value.(type) {
@@ -12899,7 +13206,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 231:
+		case 236:
 			{
 				var canonical tg.PaymentsExportedInvoice
 				switch candidate := value.(type) {
@@ -12920,7 +13227,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 232:
+		case 237:
 			{
 				var canonical tg.PaymentsBankCardData
 				switch candidate := value.(type) {
@@ -12941,7 +13248,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 233:
+		case 238:
 			{
 				var canonical tg.PaymentsSavedStarGifts
 				switch candidate := value.(type) {
@@ -12962,7 +13269,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 234:
+		case 239:
 			{
 				var canonical tg.PaymentsCurrencyRates
 				switch candidate := value.(type) {
@@ -12983,7 +13290,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 235:
+		case 240:
 			{
 				canonical, ok := value.(tg.PaymentsGiveawayInfoClass)
 				if !ok {
@@ -12995,7 +13302,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 236:
+		case 241:
 			{
 				var canonical tg.OnrampAvailability
 				switch candidate := value.(type) {
@@ -13016,7 +13323,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 237:
+		case 242:
 			{
 				var canonical tg.OnrampLimits
 				switch candidate := value.(type) {
@@ -13037,7 +13344,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 238:
+		case 243:
 			{
 				canonical, ok := value.([]tg.OnrampProviderInfo)
 				if !ok {
@@ -13076,7 +13383,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 239:
+		case 244:
 			{
 				var canonical tg.OnrampQuote
 				switch candidate := value.(type) {
@@ -13097,7 +13404,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 240:
+		case 245:
 			{
 				canonical, ok := value.(tg.PaymentsPaymentFormClass)
 				if !ok {
@@ -13109,7 +13416,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 241:
+		case 246:
 			{
 				canonical, ok := value.(tg.PaymentsPaymentReceiptClass)
 				if !ok {
@@ -13121,7 +13428,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 242:
+		case 247:
 			{
 				canonical, ok := value.([]tg.PremiumGiftCodeOption)
 				if !ok {
@@ -13160,7 +13467,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 243:
+		case 248:
 			{
 				var canonical tg.PaymentsResaleStarGifts
 				switch candidate := value.(type) {
@@ -13181,7 +13488,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 244:
+		case 249:
 			{
 				var canonical tg.PaymentsSavedInfo
 				switch candidate := value.(type) {
@@ -13202,7 +13509,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 245:
+		case 250:
 			{
 				canonical, ok := value.(tg.PaymentsStarGiftActiveAuctionsClass)
 				if !ok {
@@ -13214,7 +13521,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 246:
+		case 251:
 			{
 				var canonical tg.PaymentsStarGiftAuctionAcquiredGifts
 				switch candidate := value.(type) {
@@ -13235,7 +13542,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 247:
+		case 252:
 			{
 				var canonical tg.PaymentsStarGiftAuctionState
 				switch candidate := value.(type) {
@@ -13256,7 +13563,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 248:
+		case 253:
 			{
 				canonical, ok := value.(tg.PaymentsStarGiftCollectionsClass)
 				if !ok {
@@ -13268,7 +13575,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 249:
+		case 254:
 			{
 				var canonical tg.PaymentsStarGiftUpgradeAttributes
 				switch candidate := value.(type) {
@@ -13289,7 +13596,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 250:
+		case 255:
 			{
 				var canonical tg.PaymentsStarGiftUpgradePreview
 				switch candidate := value.(type) {
@@ -13310,7 +13617,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 251:
+		case 256:
 			{
 				var canonical tg.PaymentsStarGiftWithdrawalURL
 				switch candidate := value.(type) {
@@ -13331,7 +13638,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 252:
+		case 257:
 			{
 				canonical, ok := value.(tg.PaymentsStarGiftsClass)
 				if !ok {
@@ -13343,7 +13650,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 253:
+		case 258:
 			{
 				canonical, ok := value.([]tg.StarsGiftOption)
 				if !ok {
@@ -13382,7 +13689,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 254:
+		case 259:
 			{
 				canonical, ok := value.([]tg.StarsGiveawayOption)
 				if !ok {
@@ -13421,7 +13728,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 255:
+		case 260:
 			{
 				var canonical tg.PaymentsStarsRevenueAdsAccountURL
 				switch candidate := value.(type) {
@@ -13442,7 +13749,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 256:
+		case 261:
 			{
 				var canonical tg.PaymentsStarsRevenueStats
 				switch candidate := value.(type) {
@@ -13463,7 +13770,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 257:
+		case 262:
 			{
 				var canonical tg.PaymentsStarsRevenueWithdrawalURL
 				switch candidate := value.(type) {
@@ -13484,7 +13791,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 258:
+		case 263:
 			{
 				var canonical tg.PaymentsStarsStatus
 				switch candidate := value.(type) {
@@ -13505,7 +13812,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 259:
+		case 264:
 			{
 				canonical, ok := value.([]tg.StarsTopupOption)
 				if !ok {
@@ -13544,7 +13851,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 260:
+		case 265:
 			{
 				var canonical tg.PaymentsSuggestedStarRefBots
 				switch candidate := value.(type) {
@@ -13565,7 +13872,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 261:
+		case 266:
 			{
 				var canonical tg.PaymentsUniqueStarGift
 				switch candidate := value.(type) {
@@ -13586,7 +13893,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 262:
+		case 267:
 			{
 				var canonical tg.PaymentsUniqueStarGiftValueInfo
 				switch candidate := value.(type) {
@@ -13607,7 +13914,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 263:
+		case 268:
 			{
 				canonical, ok := value.(tg.PaymentsPaymentResultClass)
 				if !ok {
@@ -13619,7 +13926,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 264:
+		case 269:
 			{
 				var canonical tg.PaymentsValidatedRequestedInfo
 				switch candidate := value.(type) {
@@ -13640,7 +13947,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 265:
+		case 270:
 			{
 				var canonical tg.PhonePhoneCall
 				switch candidate := value.(type) {
@@ -13661,7 +13968,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 266:
+		case 271:
 			{
 				var canonical tg.PhoneExportedGroupCallInvite
 				switch candidate := value.(type) {
@@ -13682,7 +13989,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 267:
+		case 272:
 			{
 				var canonical tg.PhoneGroupCall
 				switch candidate := value.(type) {
@@ -13703,7 +14010,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 268:
+		case 273:
 			{
 				var canonical tg.PhoneJoinAsPeers
 				switch candidate := value.(type) {
@@ -13724,7 +14031,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 269:
+		case 274:
 			{
 				var canonical tg.PhoneGroupCallStars
 				switch candidate := value.(type) {
@@ -13745,7 +14052,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 270:
+		case 275:
 			{
 				var canonical tg.PhoneGroupCallStreamChannels
 				switch candidate := value.(type) {
@@ -13766,7 +14073,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 271:
+		case 276:
 			{
 				var canonical tg.PhoneGroupCallStreamRtmpURL
 				switch candidate := value.(type) {
@@ -13787,7 +14094,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 272:
+		case 277:
 			{
 				var canonical tg.PhoneGroupParticipants
 				switch candidate := value.(type) {
@@ -13808,7 +14115,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 273:
+		case 278:
 			{
 				canonical, ok := value.(tg.PhotosPhotosClass)
 				if !ok {
@@ -13820,7 +14127,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 274:
+		case 279:
 			{
 				var canonical tg.PhotosPhoto
 				switch candidate := value.(type) {
@@ -13841,7 +14148,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 275:
+		case 280:
 			{
 				var canonical tg.PremiumMyBoosts
 				switch candidate := value.(type) {
@@ -13862,7 +14169,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 276:
+		case 281:
 			{
 				var canonical tg.PremiumBoostsList
 				switch candidate := value.(type) {
@@ -13883,7 +14190,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 277:
+		case 282:
 			{
 				var canonical tg.PremiumBoostsStatus
 				switch candidate := value.(type) {
@@ -13904,7 +14211,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 278:
+		case 283:
 			{
 				var canonical tg.SMSJob
 				switch candidate := value.(type) {
@@ -13925,7 +14232,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 279:
+		case 284:
 			{
 				var canonical tg.SMSJobsStatus
 				switch candidate := value.(type) {
@@ -13946,7 +14253,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 280:
+		case 285:
 			{
 				var canonical tg.SMSJobsEligibleToJoin
 				switch candidate := value.(type) {
@@ -13967,7 +14274,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 281:
+		case 286:
 			{
 				var canonical tg.StatsBroadcastStats
 				switch candidate := value.(type) {
@@ -13988,7 +14295,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 282:
+		case 287:
 			{
 				var canonical tg.StatsMegagroupStats
 				switch candidate := value.(type) {
@@ -14009,7 +14316,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 283:
+		case 288:
 			{
 				var canonical tg.StatsPublicForwards
 				switch candidate := value.(type) {
@@ -14030,7 +14337,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 284:
+		case 289:
 			{
 				var canonical tg.StatsMessageStats
 				switch candidate := value.(type) {
@@ -14051,7 +14358,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 285:
+		case 290:
 			{
 				var canonical tg.StatsPollStats
 				switch candidate := value.(type) {
@@ -14072,7 +14379,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 286:
+		case 291:
 			{
 				var canonical tg.StatsStoryStats
 				switch candidate := value.(type) {
@@ -14093,7 +14400,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 287:
+		case 292:
 			{
 				canonical, ok := value.(tg.StatsGraphClass)
 				if !ok {
@@ -14105,7 +14412,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 288:
+		case 293:
 			{
 				var canonical tg.StickersSuggestedShortName
 				switch candidate := value.(type) {
@@ -14126,7 +14433,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 289:
+		case 294:
 			{
 				var canonical tg.StoriesCanSendStoryCount
 				switch candidate := value.(type) {
@@ -14147,7 +14454,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 290:
+		case 295:
 			{
 				var canonical tg.StoryAlbum
 				switch candidate := value.(type) {
@@ -14168,7 +14475,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 291:
+		case 296:
 			{
 				var canonical tg.ExportedStoryLink
 				switch candidate := value.(type) {
@@ -14189,7 +14496,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 292:
+		case 297:
 			{
 				var canonical tg.StoriesStories
 				switch candidate := value.(type) {
@@ -14210,7 +14517,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 293:
+		case 298:
 			{
 				canonical, ok := value.(tg.StoriesAlbumsClass)
 				if !ok {
@@ -14222,7 +14529,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 294:
+		case 299:
 			{
 				canonical, ok := value.(tg.StoriesAllStoriesClass)
 				if !ok {
@@ -14234,7 +14541,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 295:
+		case 300:
 			{
 				canonical, ok := value.([]tg.RecentStory)
 				if !ok {
@@ -14273,7 +14580,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 296:
+		case 301:
 			{
 				var canonical tg.StoriesPeerStories
 				switch candidate := value.(type) {
@@ -14294,7 +14601,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 297:
+		case 302:
 			{
 				var canonical tg.StoriesStoryViews
 				switch candidate := value.(type) {
@@ -14315,7 +14622,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 298:
+		case 303:
 			{
 				var canonical tg.StoriesStoryReactionsList
 				switch candidate := value.(type) {
@@ -14336,7 +14643,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 299:
+		case 304:
 			{
 				var canonical tg.StoriesStoryViewsList
 				switch candidate := value.(type) {
@@ -14357,7 +14664,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 300:
+		case 305:
 			{
 				var canonical tg.StoriesFoundStories
 				switch candidate := value.(type) {
@@ -14378,7 +14685,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 301:
+		case 306:
 			{
 				var canonical tg.HelpConfigSimple
 				switch candidate := value.(type) {
@@ -14399,7 +14706,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 302:
+		case 307:
 			{
 				var canonical tg.Error
 				switch candidate := value.(type) {
@@ -14420,7 +14727,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 303:
+		case 308:
 			{
 				var canonical tg.ToncenterStreamingURL
 				switch candidate := value.(type) {
@@ -14441,7 +14748,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 304:
+		case 309:
 			{
 				var canonical tg.ToncenterAPIResponse
 				switch candidate := value.(type) {
@@ -14462,7 +14769,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 305:
+		case 310:
 			{
 				canonical, ok := value.(tg.UpdatesChannelDifferenceClass)
 				if !ok {
@@ -14474,7 +14781,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 306:
+		case 311:
 			{
 				canonical, ok := value.(tg.UpdatesDifferenceClass)
 				if !ok {
@@ -14486,7 +14793,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 307:
+		case 312:
 			{
 				var canonical tg.UpdatesState
 				switch candidate := value.(type) {
@@ -14507,7 +14814,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 308:
+		case 313:
 			{
 				canonical, ok := value.(tg.UploadCDNFileClass)
 				if !ok {
@@ -14519,7 +14826,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 309:
+		case 314:
 			{
 				canonical, ok := value.([]tg.FileHash)
 				if !ok {
@@ -14558,7 +14865,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 310:
+		case 315:
 			{
 				canonical, ok := value.(tg.UploadFileClass)
 				if !ok {
@@ -14570,7 +14877,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 311:
+		case 316:
 			{
 				var canonical tg.UploadWebFile
 				switch candidate := value.(type) {
@@ -14591,7 +14898,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 312:
+		case 317:
 			{
 				var canonical tg.UsersUserFull
 				switch candidate := value.(type) {
@@ -14612,7 +14919,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 313:
+		case 318:
 			{
 				canonical, ok := value.([]tg.RequirementToContactClass)
 				if !ok {
@@ -14650,7 +14957,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 314:
+		case 319:
 			{
 				canonical, ok := value.(tg.UsersSavedMusicClass)
 				if !ok {
@@ -14662,7 +14969,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 315:
+		case 320:
 			{
 				canonical, ok := value.(tg.WalletStateClass)
 				if !ok {
@@ -14674,7 +14981,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 316:
+		case 321:
 			{
 				var canonical tg.WalletSecretPhraseParts
 				switch candidate := value.(type) {
@@ -14695,7 +15002,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 317:
+		case 322:
 			{
 				var canonical tg.WalletEncryptedSecretPhrasePart
 				switch candidate := value.(type) {
@@ -14716,7 +15023,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 318:
+		case 323:
 			{
 				canonical, ok := value.([]tg.WalletHolderDC)
 				if !ok {
@@ -14755,7 +15062,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 319:
+		case 324:
 			{
 				var canonical tg.WalletExistingBalance
 				switch candidate := value.(type) {
@@ -14776,7 +15083,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 320:
+		case 325:
 			{
 				var canonical tg.WalletNftItems
 				switch candidate := value.(type) {
@@ -14797,7 +15104,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 321:
+		case 326:
 			{
 				var canonical tg.WalletProofChallenge
 				switch candidate := value.(type) {
@@ -14818,7 +15125,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 322:
+		case 327:
 			{
 				var canonical tg.WalletTransactions
 				switch candidate := value.(type) {
@@ -14839,7 +15146,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 323:
+		case 328:
 			{
 				var canonical tg.WalletUserAddresses
 				switch candidate := value.(type) {
@@ -14860,7 +15167,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 324:
+		case 329:
 			{
 				var canonical tg.WalletCard
 				switch candidate := value.(type) {
@@ -14881,7 +15188,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 325:
+		case 330:
 			{
 				var canonical tg.TonConnectSession
 				switch candidate := value.(type) {
@@ -14902,7 +15209,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 326:
+		case 331:
 			{
 				var canonical tg.WalletTonConnectPending
 				switch candidate := value.(type) {
@@ -14923,7 +15230,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 327:
+		case 332:
 			{
 				var canonical tg.WalletTonConnectSessions
 				switch candidate := value.(type) {
@@ -14944,7 +15251,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 328:
+		case 333:
 			{
 				var canonical tg.TonConnectNextEventID
 				switch candidate := value.(type) {
@@ -14965,7 +15272,7 @@ func tlEncodeResultPlan(plan int, profile Profile, value any, b *bin.Buffer) err
 				return nil
 
 			}
-		case 329:
+		case 334:
 			{
 				var canonical tg.WalletTonConnectChallenge
 				switch candidate := value.(type) {

@@ -45,7 +45,8 @@ const (
 	Profile231       Profile = 231
 	Profile232       Profile = 232
 	Profile233       Profile = 233
-	ProfileCanonical Profile = 233
+	Profile234       Profile = 234
+	ProfileCanonical Profile = 234
 )
 
 // ResolveProfile accepts only exact generated profiles.
@@ -69,6 +70,8 @@ func ResolveProfile(layer int) (Profile, bool) {
 		return Profile232, true
 	case Profile233:
 		return Profile233, true
+	case Profile234:
+		return Profile234, true
 	default:
 		return 0, false
 	}
@@ -521,6 +524,7 @@ const (
 	SemanticTypeInlineQueryPeerTypeMegagroup                                      SemanticID = 0xf1b860dfc0f09236
 	SemanticTypeInlineQueryPeerTypePM                                             SemanticID = 0x7a9280a334f33d9e
 	SemanticTypeInlineQueryPeerTypeSameBotPM                                      SemanticID = 0xc0afffa99c686bba
+	SemanticTypeInputAiComposeStyle                                               SemanticID = 0x19b0b20f7257310d
 	SemanticTypeInputAiComposeToneDefault                                         SemanticID = 0xd1f5bf9df6cf2438
 	SemanticTypeInputAiComposeToneID                                              SemanticID = 0x7dd2c06fc8aef972
 	SemanticTypeInputAiComposeToneSingleUse                                       SemanticID = 0x4bd32667b5a4a250
@@ -851,6 +855,7 @@ const (
 	SemanticTypeMessage                                                           SemanticID = 0x69c8e34961a5e3df
 	SemanticTypeMessageActionBoostApply                                           SemanticID = 0xfb43a1e01e09f2c4
 	SemanticTypeMessageActionBotAllowed                                           SemanticID = 0xb07fa6a9dba5d376
+	SemanticTypeMessageActionBotInvite                                            SemanticID = 0xbef23d74a824d720
 	SemanticTypeMessageActionChangeCommunity                                      SemanticID = 0x6dde12c6537842ba
 	SemanticTypeMessageActionChangeCreator                                        SemanticID = 0xd5f3ded4b99ce8cd
 	SemanticTypeMessageActionChannelCreate                                        SemanticID = 0xcf1eeecc78308148
@@ -906,6 +911,7 @@ const (
 	SemanticTypeMessageActionSetChatWallPaper                                     SemanticID = 0xc1d90c4e5479b0cb
 	SemanticTypeMessageActionSetMessagesTTL                                       SemanticID = 0x710f30ebe1d4de17
 	SemanticTypeMessageActionStarGift                                             SemanticID = 0x5ed9aa91e3274eea
+	SemanticTypeMessageActionStarGiftOnchainOffer                                 SemanticID = 0x5304430f52f51731
 	SemanticTypeMessageActionStarGiftPurchaseOffer                                SemanticID = 0x5e2aa86f1099fec0
 	SemanticTypeMessageActionStarGiftPurchaseOfferDeclined                        SemanticID = 0xb26d39530bd5bf44
 	SemanticTypeMessageActionStarGiftUnique                                       SemanticID = 0x7e67b6443ee86e0f
@@ -1190,6 +1196,11 @@ const (
 	SemanticTypePaymentsStarGiftCollections                                       SemanticID = 0x612367d2fdaadd1d
 	SemanticTypePaymentsStarGiftCollectionsNotModified                            SemanticID = 0x243e34fb10d1b63f
 	SemanticTypePaymentsStarGiftDepositPayload                                    SemanticID = 0x76a58c85bf7d92a1
+	SemanticTypePaymentsStarGiftOnchainFixedSalePayload                           SemanticID = 0xf4668684e801e6ec
+	SemanticTypePaymentsStarGiftOnchainOfferTx                                    SemanticID = 0x982015ba0a7d620e
+	SemanticTypePaymentsStarGiftOnchainOfferTxInitState                           SemanticID = 0xbadbf50f53d8a0cd
+	SemanticTypePaymentsStarGiftOnchainOfferTxMessage                             SemanticID = 0x8aa0725ced66c198
+	SemanticTypePaymentsStarGiftOnchainSalePayload                                SemanticID = 0x42ae153d3aeb4873
 	SemanticTypePaymentsStarGiftUpgradeAttributes                                 SemanticID = 0x28ac1ce966ab7f75
 	SemanticTypePaymentsStarGiftUpgradePreview                                    SemanticID = 0x8cff33c924880ce2
 	SemanticTypePaymentsStarGiftWithdrawalURL                                     SemanticID = 0x0e1d1fd92b56e136
@@ -1577,6 +1588,7 @@ const (
 	SemanticTypeTopPeerCategoryGroups                                             SemanticID = 0x19930d28475535fb
 	SemanticTypeTopPeerCategoryPeers                                              SemanticID = 0xc7584644c6a855f8
 	SemanticTypeTopPeerCategoryPhoneCalls                                         SemanticID = 0x2b10448ba82ce8a3
+	SemanticTypeTranscriptionModel                                                SemanticID = 0x3aecd528ff5cd801
 	SemanticTypeTrue                                                              SemanticID = 0x04d1762842e5f13f
 	SemanticTypeUpdateAiComposeTones                                              SemanticID = 0xdc48cc38635854a8
 	SemanticTypeUpdateAttachMenuBots                                              SemanticID = 0x0d7521f18f516250
@@ -1816,12 +1828,21 @@ const (
 	SemanticTypeWalletTonConnectSessions                                          SemanticID = 0x9857da8e3031b1d0
 	SemanticTypeWalletTransactions                                                SemanticID = 0xe7bd998794cd95d5
 	SemanticTypeWalletUserAddresses                                               SemanticID = 0x404efc092759f767
+	SemanticTypeWalletOnchainGiftActionBuy                                        SemanticID = 0x9101b5981332c090
+	SemanticTypeWalletOnchainGiftActionChangePrice                                SemanticID = 0x9b140235ac498852
+	SemanticTypeWalletOnchainGiftActionDelist                                     SemanticID = 0xc1e34389943f8b82
+	SemanticTypeWalletOnchainGiftActionOfferAccept                                SemanticID = 0x973bb51e2ab77744
+	SemanticTypeWalletOnchainGiftActionOfferCancel                                SemanticID = 0x16cdfa9e4b12d2ea
+	SemanticTypeWalletOnchainGiftActionOfferCreate                                SemanticID = 0xac5dafe56deffc4f
+	SemanticTypeWalletOnchainGiftActionOfferDecline                               SemanticID = 0xd288c18c366db629
+	SemanticTypeWalletOnchainGiftActionOfferExpire                                SemanticID = 0x91afcb8269b476d6
 	SemanticTypeWalletOwnershipProof                                              SemanticID = 0xe0265347802638f8
 	SemanticTypeWalletState                                                       SemanticID = 0x371fad5758f0ff2d
 	SemanticTypeWalletStateEmpty                                                  SemanticID = 0xecda484b64e6b9bb
 	SemanticTypeWalletTransaction                                                 SemanticID = 0xad740c8c51d6a41e
 	SemanticTypeWalletTransactionPeerAddress                                      SemanticID = 0xae0a8b05b4999860
 	SemanticTypeWalletTransactionPeerChannel                                      SemanticID = 0x908efe2362d14cf9
+	SemanticTypeWalletTransactionPeerOnchainGift                                  SemanticID = 0x9727e63a074f182c
 	SemanticTypeWalletTransactionPeerOnramp                                       SemanticID = 0xcba8f4ae6e7074f3
 	SemanticTypeWalletTransactionPeerTelegramGift                                 SemanticID = 0xc67ab0a533338766
 	SemanticTypeWalletTransactionPeerUnsupported                                  SemanticID = 0x0a64d40aef721e20
@@ -1981,6 +2002,7 @@ const (
 	SemanticMethodAicomposeGetToneExample                                         SemanticID = 0xb0ea5393ac50835d
 	SemanticMethodAicomposeGetTones                                               SemanticID = 0xb72d8c38874a9252
 	SemanticMethodAicomposeSaveTone                                               SemanticID = 0x03dba22b29d56380
+	SemanticMethodAicomposeSetChatStyle                                           SemanticID = 0xafa62007aa71fbe3
 	SemanticMethodAicomposeUpdateTone                                             SemanticID = 0x7b0754d6ecf3b15a
 	SemanticMethodAuthAcceptLoginToken                                            SemanticID = 0x16a94ed781af946e
 	SemanticMethodAuthBindTempAuthKey                                             SemanticID = 0xc668321aba0e230f
@@ -2360,6 +2382,7 @@ const (
 	SemanticMethodMessagesGetSuggestedDialogFilters                               SemanticID = 0xe4ef069f18698ce3
 	SemanticMethodMessagesGetTopReactions                                         SemanticID = 0xd92cd027d4b4959f
 	SemanticMethodMessagesGetTranscriptionLangs                                   SemanticID = 0x5d7344ae5c54d332
+	SemanticMethodMessagesGetTranscriptionModels                                  SemanticID = 0x3e0cd152f29f3108
 	SemanticMethodMessagesGetUnreadMentions                                       SemanticID = 0x5835d0af8da24607
 	SemanticMethodMessagesGetUnreadPollVotes                                      SemanticID = 0x5ac54065ec3f1f64
 	SemanticMethodMessagesGetUnreadReactions                                      SemanticID = 0xbb9f4a1623043fa4
@@ -2372,6 +2395,7 @@ const (
 	SemanticMethodMessagesImportChatInvite                                        SemanticID = 0x8fca43e3e167cffe
 	SemanticMethodMessagesInitHistoryImport                                       SemanticID = 0x4ec29b70569b880b
 	SemanticMethodMessagesInstallStickerSet                                       SemanticID = 0x6b30a6c869d896a3
+	SemanticMethodMessagesInviteUsersToBot                                        SemanticID = 0x685644546bdba4d6
 	SemanticMethodMessagesMarkDialogUnread                                        SemanticID = 0x799b296fd901737b
 	SemanticMethodMessagesMigrateChat                                             SemanticID = 0x80371c1a77ef53e6
 	SemanticMethodMessagesProlongWebView                                          SemanticID = 0x8252647dc7abc11a
@@ -2480,11 +2504,15 @@ const (
 	SemanticMethodMessagesUploadImportedMedia                                     SemanticID = 0xecb21d6d1762d4d9
 	SemanticMethodMessagesUploadMedia                                             SemanticID = 0x27d64d123135b525
 	SemanticMethodMessagesViewSponsoredMessage                                    SemanticID = 0x7a096b60fa83084f
+	SemanticMethodPaymentsAcceptStarGiftOnchainOffer                              SemanticID = 0x800f8a09d6406e5e
 	SemanticMethodPaymentsApplyGiftCode                                           SemanticID = 0xc23b884a38089e79
 	SemanticMethodPaymentsAssignAppStoreTransaction                               SemanticID = 0x558f554c0e0b0b35
 	SemanticMethodPaymentsAssignPlayMarketTransaction                             SemanticID = 0x5daf3babf325c500
 	SemanticMethodPaymentsBotCancelStarsSubscription                              SemanticID = 0x68d8da807f9216f6
+	SemanticMethodPaymentsBuyStarGiftOnchain                                      SemanticID = 0x938bc5c303fb1860
 	SemanticMethodPaymentsCanPurchaseStore                                        SemanticID = 0x5aa9627a7ba2bd12
+	SemanticMethodPaymentsCancelStarGiftOnchainOffer                              SemanticID = 0xb70a67a2407993d8
+	SemanticMethodPaymentsCancelStarGiftOnchainSale                               SemanticID = 0xb79bc7863333c6e4
 	SemanticMethodPaymentsChangeStarsSubscription                                 SemanticID = 0x6a174348cd24542e
 	SemanticMethodPaymentsCheckCanSendGift                                        SemanticID = 0x2452c95d1676db5b
 	SemanticMethodPaymentsCheckGiftCode                                           SemanticID = 0x281f3737d1897d71
@@ -2494,6 +2522,7 @@ const (
 	SemanticMethodPaymentsCraftStarGift                                           SemanticID = 0xc0436f117a3edd5b
 	SemanticMethodPaymentsCreateOnrampSession                                     SemanticID = 0xbcad5ad7c0860a5e
 	SemanticMethodPaymentsCreateStarGiftCollection                                SemanticID = 0xc4e057d298dd8462
+	SemanticMethodPaymentsDeclineStarGiftOnchainOffer                             SemanticID = 0xb81ef4a267dbb598
 	SemanticMethodPaymentsDeleteStarGift                                          SemanticID = 0x210e69f214ec2b8e
 	SemanticMethodPaymentsDeleteStarGiftCollection                                SemanticID = 0x373fb2f8a486839c
 	SemanticMethodPaymentsDepositStarGift                                         SemanticID = 0x5c53ee19db6431a3
@@ -2548,15 +2577,18 @@ const (
 	SemanticMethodPaymentsSaveStarGift                                            SemanticID = 0x75dc09996e5db7c6
 	SemanticMethodPaymentsSendPaymentForm                                         SemanticID = 0xe8f18fd73adcdf04
 	SemanticMethodPaymentsSendStarGiftOffer                                       SemanticID = 0x47bf976f602914fb
+	SemanticMethodPaymentsSendStarGiftOnchainOffer                                SemanticID = 0x72356802b15b1f4d
 	SemanticMethodPaymentsSendStarsForm                                           SemanticID = 0xe25c2d967f2030d8
 	SemanticMethodPaymentsToggleChatStarGiftNotifications                         SemanticID = 0xc441bc8e1416fc6e
 	SemanticMethodPaymentsToggleStarGiftsPinnedToTop                              SemanticID = 0x64a4f27b2200961a
 	SemanticMethodPaymentsTransferStarGift                                        SemanticID = 0x4be870346e985603
 	SemanticMethodPaymentsUpdateStarGiftCollection                                SemanticID = 0x3d9cb8e3159ddd8b
+	SemanticMethodPaymentsUpdateStarGiftOnchainPrice                              SemanticID = 0xa0a56b007aee7a54
 	SemanticMethodPaymentsUpdateStarGiftPrice                                     SemanticID = 0xea0e700d593f792a
 	SemanticMethodPaymentsUpgradeStarGift                                         SemanticID = 0x071e40994d416e21
 	SemanticMethodPaymentsValidateRequestedInfo                                   SemanticID = 0x9958d82dd094eee9
 	SemanticMethodPaymentsWithdrawStarGift                                        SemanticID = 0x1edf45931c889f0b
+	SemanticMethodPaymentsWithdrawStarsRevenueToWallet                            SemanticID = 0x1db59ba9237139fe
 	SemanticMethodPhoneAcceptCall                                                 SemanticID = 0xa6b85a0fce4e46cd
 	SemanticMethodPhoneCheckGroupCall                                             SemanticID = 0xdd913d48c99f737a
 	SemanticMethodPhoneConfirmCall                                                SemanticID = 0xe6b7199ddbd89779
@@ -3185,6 +3217,7 @@ const (
 	FieldMessagesGetStickerSetHash                          FieldID = 0x22293b5ced2ba7eb
 	FieldMessagesGetStickersEmoticon                        FieldID = 0x34780da61d43a51d
 	FieldMessagesGetTopReactionsLimit                       FieldID = 0x284d42e85d586472
+	FieldMessagesGetTranscriptionModelsVersion              FieldID = 0x4ab2270724e2d0b9
 	FieldMessagesGetUnreadMentionsAddOffset                 FieldID = 0x41ffde00ec90050e
 	FieldMessagesGetUnreadMentionsLimit                     FieldID = 0x9dbcff31ec945a72
 	FieldMessagesGetUnreadMentionsMaxID                     FieldID = 0x68a577d053d1aca4
@@ -3211,6 +3244,7 @@ const (
 	FieldMessagesHideAllChatJoinRequestsLink                FieldID = 0x9be73ec694613296
 	FieldMessagesImportChatInviteHash                       FieldID = 0xdce07a83fa8aa786
 	FieldMessagesInitHistoryImportMediaCount                FieldID = 0x314a787d873ef469
+	FieldMessagesInviteUsersToBotUsers                      FieldID = 0x42e9ee31d1b37e95
 	FieldMessagesRateTranscribedAudioMsgID                  FieldID = 0x6ebbfa3ff06655ab
 	FieldMessagesReadDiscussionMsgID                        FieldID = 0xaf335e04c3c6fa85
 	FieldMessagesReadDiscussionReadMaxID                    FieldID = 0x7789eaf9fb008af5
@@ -3367,9 +3401,13 @@ const (
 	FieldMessagesUploadImportedMediaFileName                FieldID = 0xdeda68e291088cec
 	FieldMessagesUploadMediaBusinessConnectionID            FieldID = 0x700490c081689a0e
 	FieldMessagesViewSponsoredMessageRandomID               FieldID = 0xf9031994ac4772db
+	FieldPaymentsAcceptStarGiftOnchainOfferOfferMsgID       FieldID = 0x2a47dbe62d5cc545
 	FieldPaymentsApplyGiftCodeSlug                          FieldID = 0xcb51fc3c97957ec3
 	FieldPaymentsAssignAppStoreTransactionReceipt           FieldID = 0x702af9acfdc3a504
 	FieldPaymentsBotCancelStarsSubscriptionChargeID         FieldID = 0x078d2687f1e141f8
+	FieldPaymentsBuyStarGiftOnchainSlug                     FieldID = 0x9b002164fa7232fc
+	FieldPaymentsCancelStarGiftOnchainOfferOfferMsgID       FieldID = 0x8df06c6a19447883
+	FieldPaymentsCancelStarGiftOnchainSaleSlug              FieldID = 0xb7f2b535600a1ddd
 	FieldPaymentsChangeStarsSubscriptionSubscriptionID      FieldID = 0x83f745c8bfc263aa
 	FieldPaymentsCheckGiftCodeSlug                          FieldID = 0xd486b6217cf84711
 	FieldPaymentsCraftStarGiftStargift                      FieldID = 0x949c98e891afd53a
@@ -3386,6 +3424,7 @@ const (
 	FieldPaymentsCreateOnrampSessionTheme                   FieldID = 0xf9df94e494934b51
 	FieldPaymentsCreateStarGiftCollectionStargift           FieldID = 0x0a08c394ac46804e
 	FieldPaymentsCreateStarGiftCollectionTitle              FieldID = 0x3adcf95ae1ab032d
+	FieldPaymentsDeclineStarGiftOnchainOfferOfferMsgID      FieldID = 0x8a738610105cbf80
 	FieldPaymentsDeleteStarGiftCollectionCollectionID       FieldID = 0xd2e712bd260f111a
 	FieldPaymentsDepositStarGiftSlug                        FieldID = 0x4fd54c0b4e318bcf
 	FieldPaymentsDisplayStarGiftSlug                        FieldID = 0x30f04f3b18c196c0
@@ -3441,13 +3480,17 @@ const (
 	FieldPaymentsSendPaymentFormShippingOptionID            FieldID = 0xc6ffdf954236f836
 	FieldPaymentsSendStarGiftOfferDuration                  FieldID = 0xa9bdb988723efd8e
 	FieldPaymentsSendStarGiftOfferSlug                      FieldID = 0x4599ca8142b2bfa1
+	FieldPaymentsSendStarGiftOnchainOfferDuration           FieldID = 0xf394a8e04478326a
+	FieldPaymentsSendStarGiftOnchainOfferSlug               FieldID = 0xf0daa09847265856
 	FieldPaymentsToggleStarGiftsPinnedToTopStargift         FieldID = 0x7c43dfb8f7dcdce5
 	FieldPaymentsUpdateStarGiftCollectionAddStargift        FieldID = 0xf0a30fad0b3bf996
 	FieldPaymentsUpdateStarGiftCollectionCollectionID       FieldID = 0x0f134fac6932ecb2
 	FieldPaymentsUpdateStarGiftCollectionDeleteStargift     FieldID = 0x73166bad73e9535d
 	FieldPaymentsUpdateStarGiftCollectionOrder              FieldID = 0x1049a2b4b68038b1
 	FieldPaymentsUpdateStarGiftCollectionTitle              FieldID = 0xa24ec95960f5de25
+	FieldPaymentsUpdateStarGiftOnchainPriceSlug             FieldID = 0xe21abd58a4918e4f
 	FieldPaymentsWithdrawStarGiftTmpPassword                FieldID = 0xf49c86942829cd31
+	FieldPaymentsWithdrawStarsRevenueToWalletTmpPassword    FieldID = 0x1f36713ca8b25292
 	FieldPhoneAcceptCallGB                                  FieldID = 0xc20129783867cf2b
 	FieldPhoneCheckGroupCallSources                         FieldID = 0xe91b5f677630ff85
 	FieldPhoneConfirmCallGA                                 FieldID = 0x73ed44e0e8040efb
@@ -4515,6 +4558,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "inlineQueryPeerTypePM", true
 	case SemanticTypeInlineQueryPeerTypeSameBotPM:
 		return "type", "inlineQueryPeerTypeSameBotPM", true
+	case SemanticTypeInputAiComposeStyle:
+		return "type", "inputAiComposeStyle", true
 	case SemanticTypeInputAiComposeToneDefault:
 		return "type", "inputAiComposeToneDefault", true
 	case SemanticTypeInputAiComposeToneID:
@@ -5175,6 +5220,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "messageActionBoostApply", true
 	case SemanticTypeMessageActionBotAllowed:
 		return "type", "messageActionBotAllowed", true
+	case SemanticTypeMessageActionBotInvite:
+		return "type", "messageActionBotInvite", true
 	case SemanticTypeMessageActionChangeCommunity:
 		return "type", "messageActionChangeCommunity", true
 	case SemanticTypeMessageActionChangeCreator:
@@ -5285,6 +5332,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "messageActionSetMessagesTTL", true
 	case SemanticTypeMessageActionStarGift:
 		return "type", "messageActionStarGift", true
+	case SemanticTypeMessageActionStarGiftOnchainOffer:
+		return "type", "messageActionStarGiftOnchainOffer", true
 	case SemanticTypeMessageActionStarGiftPurchaseOffer:
 		return "type", "messageActionStarGiftPurchaseOffer", true
 	case SemanticTypeMessageActionStarGiftPurchaseOfferDeclined:
@@ -5853,6 +5902,16 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "payments.starGiftCollectionsNotModified", true
 	case SemanticTypePaymentsStarGiftDepositPayload:
 		return "type", "payments.starGiftDepositPayload", true
+	case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+		return "type", "payments.starGiftOnchainFixedSalePayload", true
+	case SemanticTypePaymentsStarGiftOnchainOfferTx:
+		return "type", "payments.starGiftOnchainOfferTx", true
+	case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+		return "type", "payments.starGiftOnchainOfferTxInitState", true
+	case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+		return "type", "payments.starGiftOnchainOfferTxMessage", true
+	case SemanticTypePaymentsStarGiftOnchainSalePayload:
+		return "type", "payments.starGiftOnchainSalePayload", true
 	case SemanticTypePaymentsStarGiftUpgradeAttributes:
 		return "type", "payments.starGiftUpgradeAttributes", true
 	case SemanticTypePaymentsStarGiftUpgradePreview:
@@ -6627,6 +6686,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "topPeerCategoryPeers", true
 	case SemanticTypeTopPeerCategoryPhoneCalls:
 		return "type", "topPeerCategoryPhoneCalls", true
+	case SemanticTypeTranscriptionModel:
+		return "type", "transcriptionModel", true
 	case SemanticTypeTrue:
 		return "type", "true", true
 	case SemanticTypeUpdateAiComposeTones:
@@ -7105,6 +7166,22 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "wallet.transactions", true
 	case SemanticTypeWalletUserAddresses:
 		return "type", "wallet.userAddresses", true
+	case SemanticTypeWalletOnchainGiftActionBuy:
+		return "type", "walletOnchainGiftActionBuy", true
+	case SemanticTypeWalletOnchainGiftActionChangePrice:
+		return "type", "walletOnchainGiftActionChangePrice", true
+	case SemanticTypeWalletOnchainGiftActionDelist:
+		return "type", "walletOnchainGiftActionDelist", true
+	case SemanticTypeWalletOnchainGiftActionOfferAccept:
+		return "type", "walletOnchainGiftActionOfferAccept", true
+	case SemanticTypeWalletOnchainGiftActionOfferCancel:
+		return "type", "walletOnchainGiftActionOfferCancel", true
+	case SemanticTypeWalletOnchainGiftActionOfferCreate:
+		return "type", "walletOnchainGiftActionOfferCreate", true
+	case SemanticTypeWalletOnchainGiftActionOfferDecline:
+		return "type", "walletOnchainGiftActionOfferDecline", true
+	case SemanticTypeWalletOnchainGiftActionOfferExpire:
+		return "type", "walletOnchainGiftActionOfferExpire", true
 	case SemanticTypeWalletOwnershipProof:
 		return "type", "walletOwnershipProof", true
 	case SemanticTypeWalletState:
@@ -7117,6 +7194,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "walletTransactionPeerAddress", true
 	case SemanticTypeWalletTransactionPeerChannel:
 		return "type", "walletTransactionPeerChannel", true
+	case SemanticTypeWalletTransactionPeerOnchainGift:
+		return "type", "walletTransactionPeerOnchainGift", true
 	case SemanticTypeWalletTransactionPeerOnramp:
 		return "type", "walletTransactionPeerOnramp", true
 	case SemanticTypeWalletTransactionPeerTelegramGift:
@@ -7435,6 +7514,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "aicompose.getTones", true
 	case SemanticMethodAicomposeSaveTone:
 		return "function", "aicompose.saveTone", true
+	case SemanticMethodAicomposeSetChatStyle:
+		return "function", "aicompose.setChatStyle", true
 	case SemanticMethodAicomposeUpdateTone:
 		return "function", "aicompose.updateTone", true
 	case SemanticMethodAuthAcceptLoginToken:
@@ -8193,6 +8274,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "messages.getTopReactions", true
 	case SemanticMethodMessagesGetTranscriptionLangs:
 		return "function", "messages.getTranscriptionLangs", true
+	case SemanticMethodMessagesGetTranscriptionModels:
+		return "function", "messages.getTranscriptionModels", true
 	case SemanticMethodMessagesGetUnreadMentions:
 		return "function", "messages.getUnreadMentions", true
 	case SemanticMethodMessagesGetUnreadPollVotes:
@@ -8217,6 +8300,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "messages.initHistoryImport", true
 	case SemanticMethodMessagesInstallStickerSet:
 		return "function", "messages.installStickerSet", true
+	case SemanticMethodMessagesInviteUsersToBot:
+		return "function", "messages.inviteUsersToBot", true
 	case SemanticMethodMessagesMarkDialogUnread:
 		return "function", "messages.markDialogUnread", true
 	case SemanticMethodMessagesMigrateChat:
@@ -8433,6 +8518,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "messages.uploadMedia", true
 	case SemanticMethodMessagesViewSponsoredMessage:
 		return "function", "messages.viewSponsoredMessage", true
+	case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+		return "function", "payments.acceptStarGiftOnchainOffer", true
 	case SemanticMethodPaymentsApplyGiftCode:
 		return "function", "payments.applyGiftCode", true
 	case SemanticMethodPaymentsAssignAppStoreTransaction:
@@ -8441,8 +8528,14 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.assignPlayMarketTransaction", true
 	case SemanticMethodPaymentsBotCancelStarsSubscription:
 		return "function", "payments.botCancelStarsSubscription", true
+	case SemanticMethodPaymentsBuyStarGiftOnchain:
+		return "function", "payments.buyStarGiftOnchain", true
 	case SemanticMethodPaymentsCanPurchaseStore:
 		return "function", "payments.canPurchaseStore", true
+	case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+		return "function", "payments.cancelStarGiftOnchainOffer", true
+	case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+		return "function", "payments.cancelStarGiftOnchainSale", true
 	case SemanticMethodPaymentsChangeStarsSubscription:
 		return "function", "payments.changeStarsSubscription", true
 	case SemanticMethodPaymentsCheckCanSendGift:
@@ -8461,6 +8554,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.createOnrampSession", true
 	case SemanticMethodPaymentsCreateStarGiftCollection:
 		return "function", "payments.createStarGiftCollection", true
+	case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
+		return "function", "payments.declineStarGiftOnchainOffer", true
 	case SemanticMethodPaymentsDeleteStarGift:
 		return "function", "payments.deleteStarGift", true
 	case SemanticMethodPaymentsDeleteStarGiftCollection:
@@ -8569,6 +8664,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.sendPaymentForm", true
 	case SemanticMethodPaymentsSendStarGiftOffer:
 		return "function", "payments.sendStarGiftOffer", true
+	case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+		return "function", "payments.sendStarGiftOnchainOffer", true
 	case SemanticMethodPaymentsSendStarsForm:
 		return "function", "payments.sendStarsForm", true
 	case SemanticMethodPaymentsToggleChatStarGiftNotifications:
@@ -8579,6 +8676,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.transferStarGift", true
 	case SemanticMethodPaymentsUpdateStarGiftCollection:
 		return "function", "payments.updateStarGiftCollection", true
+	case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+		return "function", "payments.updateStarGiftOnchainPrice", true
 	case SemanticMethodPaymentsUpdateStarGiftPrice:
 		return "function", "payments.updateStarGiftPrice", true
 	case SemanticMethodPaymentsUpgradeStarGift:
@@ -8587,6 +8686,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.validateRequestedInfo", true
 	case SemanticMethodPaymentsWithdrawStarGift:
 		return "function", "payments.withdrawStarGift", true
+	case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
+		return "function", "payments.withdrawStarsRevenueToWallet", true
 	case SemanticMethodPhoneAcceptCall:
 		return "function", "phone.acceptCall", true
 	case SemanticMethodPhoneCheckGroupCall:
@@ -9477,7 +9578,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeCommunityForbidden:
 		return 0xfd3cdab8, true
 	case SemanticTypeCommunityFull:
-		return 0xcbb7a507, true
+		return 0x706702fb, true
 	case SemanticTypeCommunityPeer:
 		return 0x76141ebd, true
 	case SemanticTypeCommunityPeerRequest:
@@ -9573,9 +9674,9 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeDouble:
 		return 0x2210c154, true
 	case SemanticTypeDraftMessage:
-		return 0x60fe3294, true
+		return 0x9cb1d4fa, true
 	case SemanticTypeDraftMessageEmpty:
-		return 0x1b0c841a, true
+		return 0x22c44bc8, true
 	case SemanticTypeEmailVerificationApple:
 		return 0x96d074fd, true
 	case SemanticTypeEmailVerificationCode:
@@ -9796,6 +9897,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x833c0fac, true
 	case SemanticTypeInlineQueryPeerTypeSameBotPM:
 		return 0x3081ed9d, true
+	case SemanticTypeInputAiComposeStyle:
+		return 0xa82101f0, true
 	case SemanticTypeInputAiComposeToneDefault:
 		return 0x1fe9a9bf, true
 	case SemanticTypeInputAiComposeToneID:
@@ -10420,6 +10523,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xcc02aa6d, true
 	case SemanticTypeMessageActionBotAllowed:
 		return 0xc516d679, true
+	case SemanticTypeMessageActionBotInvite:
+		return 0xe509b17b, true
 	case SemanticTypeMessageActionChangeCommunity:
 		return 0x5d20bae8, true
 	case SemanticTypeMessageActionChangeCreator:
@@ -10473,7 +10578,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMessageActionGiveawayResults:
 		return 0x87e2f155, true
 	case SemanticTypeMessageActionGramTransfer:
-		return 0x9329ea33, true
+		return 0x34f87469, true
 	case SemanticTypeMessageActionGroupCall:
 		return 0x7a0d7f42, true
 	case SemanticTypeMessageActionGroupCallScheduled:
@@ -10530,6 +10635,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x3c134d7b, true
 	case SemanticTypeMessageActionStarGift:
 		return 0xea2c31d3, true
+	case SemanticTypeMessageActionStarGiftOnchainOffer:
+		return 0x444a6568, true
 	case SemanticTypeMessageActionStarGiftPurchaseOffer:
 		return 0x774278d4, true
 	case SemanticTypeMessageActionStarGiftPurchaseOfferDeclined:
@@ -10743,11 +10850,11 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMessagesDialogFilters:
 		return 0x2ad93719, true
 	case SemanticTypeMessagesDialogs:
-		return 0x15ba6c40, true
+		return 0x2dfdd993, true
 	case SemanticTypeMessagesDialogsNotModified:
 		return 0xf0e3e596, true
 	case SemanticTypeMessagesDialogsSlice:
-		return 0x71e094f3, true
+		return 0xd1747044, true
 	case SemanticTypeMessagesDiscussionMessage:
 		return 0xa6341782, true
 	case SemanticTypeMessagesEmojiGameDiceInfo:
@@ -10775,7 +10882,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMessagesFeaturedStickersNotModified:
 		return 0xc6dc0c66, true
 	case SemanticTypeMessagesForumTopics:
-		return 0x367617d3, true
+		return 0xa9ce6e95, true
 	case SemanticTypeMessagesFoundStickerSets:
 		return 0x8af09dd2, true
 	case SemanticTypeMessagesFoundStickerSetsNotModified:
@@ -10809,7 +10916,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMessagesMyStickers:
 		return 0xfaff629d, true
 	case SemanticTypeMessagesPeerDialogs:
-		return 0x3371c354, true
+		return 0xa749f3e5, true
 	case SemanticTypeMessagesPeerSettings:
 		return 0x6880b94d, true
 	case SemanticTypeMessagesPreparedInlineMessage:
@@ -10937,7 +11044,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypePageBlockBlockquote:
 		return 0x66d1670b, true
 	case SemanticTypePageBlockBlockquoteBlocks:
-		return 0x0e6e47c4, true
+		return 0x2613f896, true
 	case SemanticTypePageBlockButtonRow:
 		return 0x6d640318, true
 	case SemanticTypePageBlockChannel:
@@ -11098,6 +11205,16 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xa0ba4f17, true
 	case SemanticTypePaymentsStarGiftDepositPayload:
 		return 0x725bb4eb, true
+	case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+		return 0x82f9c2b7, true
+	case SemanticTypePaymentsStarGiftOnchainOfferTx:
+		return 0xfe5681cf, true
+	case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+		return 0x08d6e475, true
+	case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+		return 0x889c8615, true
+	case SemanticTypePaymentsStarGiftOnchainSalePayload:
+		return 0x3d1356f0, true
 	case SemanticTypePaymentsStarGiftUpgradeAttributes:
 		return 0x46c6e36f, true
 	case SemanticTypePaymentsStarGiftUpgradePreview:
@@ -11141,7 +11258,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypePeerSelfLocated:
 		return 0xf8ec284b, true
 	case SemanticTypePeerSettings:
-		return 0xf47741f7, true
+		return 0x2441c84b, true
 	case SemanticTypePeerStories:
 		return 0x9a35e999, true
 	case SemanticTypePeerUser:
@@ -11595,7 +11712,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeStarGiftCollection:
 		return 0x9d6b13b0, true
 	case SemanticTypeStarGiftUnique:
-		return 0x85f0a9cd, true
+		return 0x87214192, true
 	case SemanticTypeStarGiftUpgradePrice:
 		return 0x99ea331d, true
 	case SemanticTypeStarRefProgram:
@@ -11872,6 +11989,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xfb834291, true
 	case SemanticTypeTopPeerCategoryPhoneCalls:
 		return 0x1e76a78c, true
+	case SemanticTypeTranscriptionModel:
+		return 0x00c16f15, true
 	case SemanticTypeTrue:
 		return 0x3fedd339, true
 	case SemanticTypeUpdateAiComposeTones:
@@ -11941,7 +12060,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeUpdateChannelReadMessagesContents:
 		return 0x25f324f7, true
 	case SemanticTypeUpdateChannelTooLong:
-		return 0x108d941f, true
+		return 0x0f4e4e5a, true
 	case SemanticTypeUpdateChannelUserTyping:
 		return 0x8c88c923, true
 	case SemanticTypeUpdateChannelViewForumAsMessages:
@@ -12237,17 +12356,17 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeUpdates:
 		return 0x74ae4240, true
 	case SemanticTypeUpdatesChannelDifference:
-		return 0x2064674e, true
+		return 0xd29de13d, true
 	case SemanticTypeUpdatesChannelDifferenceEmpty:
 		return 0x3e11affb, true
 	case SemanticTypeUpdatesChannelDifferenceTooLong:
-		return 0xa4bcc6fe, true
+		return 0x15b37781, true
 	case SemanticTypeUpdatesDifference:
-		return 0x00f49ca0, true
+		return 0xb78fca40, true
 	case SemanticTypeUpdatesDifferenceEmpty:
 		return 0x5d75a138, true
 	case SemanticTypeUpdatesDifferenceSlice:
-		return 0xa8fb1981, true
+		return 0x07c52f53, true
 	case SemanticTypeUpdatesDifferenceTooLong:
 		return 0x4afe8f6d, true
 	case SemanticTypeUpdatesState:
@@ -12350,6 +12469,22 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x4322d5a5, true
 	case SemanticTypeWalletUserAddresses:
 		return 0x928e7b55, true
+	case SemanticTypeWalletOnchainGiftActionBuy:
+		return 0xf932b52d, true
+	case SemanticTypeWalletOnchainGiftActionChangePrice:
+		return 0x480a59bd, true
+	case SemanticTypeWalletOnchainGiftActionDelist:
+		return 0x9a082f8e, true
+	case SemanticTypeWalletOnchainGiftActionOfferAccept:
+		return 0xf4d60e48, true
+	case SemanticTypeWalletOnchainGiftActionOfferCancel:
+		return 0x65c8b78d, true
+	case SemanticTypeWalletOnchainGiftActionOfferCreate:
+		return 0xe50fd20e, true
+	case SemanticTypeWalletOnchainGiftActionOfferDecline:
+		return 0xc5a854ec, true
+	case SemanticTypeWalletOnchainGiftActionOfferExpire:
+		return 0xda858ed0, true
 	case SemanticTypeWalletOwnershipProof:
 		return 0x60bccb0d, true
 	case SemanticTypeWalletState:
@@ -12362,6 +12497,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x062cc1bc, true
 	case SemanticTypeWalletTransactionPeerChannel:
 		return 0x54e70c31, true
+	case SemanticTypeWalletTransactionPeerOnchainGift:
+		return 0x4af4aff8, true
 	case SemanticTypeWalletTransactionPeerOnramp:
 		return 0xe595186e, true
 	case SemanticTypeWalletTransactionPeerTelegramGift:
@@ -12680,6 +12817,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xabd59201, true
 	case SemanticMethodAicomposeSaveTone:
 		return 0x1782cbb1, true
+	case SemanticMethodAicomposeSetChatStyle:
+		return 0x5d9939c0, true
 	case SemanticMethodAicomposeUpdateTone:
 		return 0x903bcf59, true
 	case SemanticMethodAuthAcceptLoginToken:
@@ -13333,7 +13472,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodMessagesGetFeaturedStickers:
 		return 0x64780b14, true
 	case SemanticMethodMessagesGetForumTopics:
-		return 0x3ba47bff, true
+		return 0xc68c219a, true
 	case SemanticMethodMessagesGetForumTopicsByID:
 		return 0xaf0a4a08, true
 	case SemanticMethodMessagesGetFullChat:
@@ -13438,6 +13577,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xbb8125ba, true
 	case SemanticMethodMessagesGetTranscriptionLangs:
 		return 0xba6cd9aa, true
+	case SemanticMethodMessagesGetTranscriptionModels:
+		return 0x081f6321, true
 	case SemanticMethodMessagesGetUnreadMentions:
 		return 0xf107e790, true
 	case SemanticMethodMessagesGetUnreadPollVotes:
@@ -13462,6 +13603,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x34090c3b, true
 	case SemanticMethodMessagesInstallStickerSet:
 		return 0xc78fe460, true
+	case SemanticMethodMessagesInviteUsersToBot:
+		return 0x1db7effb, true
 	case SemanticMethodMessagesMarkDialogUnread:
 		return 0x8c5006f8, true
 	case SemanticMethodMessagesMigrateChat:
@@ -13678,6 +13821,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x14967978, true
 	case SemanticMethodMessagesViewSponsoredMessage:
 		return 0x269e3643, true
+	case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+		return 0xfbba9ede, true
 	case SemanticMethodPaymentsApplyGiftCode:
 		return 0xf6e26854, true
 	case SemanticMethodPaymentsAssignAppStoreTransaction:
@@ -13686,8 +13831,14 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xdffd50d3, true
 	case SemanticMethodPaymentsBotCancelStarsSubscription:
 		return 0x6dfa0622, true
+	case SemanticMethodPaymentsBuyStarGiftOnchain:
+		return 0x5c76a369, true
 	case SemanticMethodPaymentsCanPurchaseStore:
 		return 0x4fdc5ea7, true
+	case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+		return 0x1c12babc, true
+	case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+		return 0xa24f493a, true
 	case SemanticMethodPaymentsChangeStarsSubscription:
 		return 0xc7770878, true
 	case SemanticMethodPaymentsCheckCanSendGift:
@@ -13706,6 +13857,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xa2197cf6, true
 	case SemanticMethodPaymentsCreateStarGiftCollection:
 		return 0x1f4a0e87, true
+	case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
+		return 0x5a1186a6, true
 	case SemanticMethodPaymentsDeleteStarGift:
 		return 0x3cdaf8aa, true
 	case SemanticMethodPaymentsDeleteStarGiftCollection:
@@ -13814,6 +13967,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x2d03522f, true
 	case SemanticMethodPaymentsSendStarGiftOffer:
 		return 0x8fb86b41, true
+	case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+		return 0xb57d903e, true
 	case SemanticMethodPaymentsSendStarsForm:
 		return 0x7998c914, true
 	case SemanticMethodPaymentsToggleChatStarGiftNotifications:
@@ -13824,6 +13979,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x7f18176a, true
 	case SemanticMethodPaymentsUpdateStarGiftCollection:
 		return 0x4fddbee7, true
+	case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+		return 0xc240e3cf, true
 	case SemanticMethodPaymentsUpdateStarGiftPrice:
 		return 0xedbe6ccb, true
 	case SemanticMethodPaymentsUpgradeStarGift:
@@ -13832,6 +13989,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xb6c8f12b, true
 	case SemanticMethodPaymentsWithdrawStarGift:
 		return 0xec2030ae, true
+	case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
+		return 0x5717e709, true
 	case SemanticMethodPhoneAcceptCall:
 		return 0x3bd2b4a0, true
 	case SemanticMethodPhoneCheckGroupCall:
@@ -14220,6 +14379,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDraftMessage:
 			return 0x96eaa5eb, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeEphemeralWelcomeMessages:
 			return 0, false
 		case SemanticTypeEphemeralWelcomeMessagesNotModified:
@@ -14247,6 +14408,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInlineButtonTypeUserProfile:
 			return 0, false
 		case SemanticTypeInlineButtonTypeWebView:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputAiComposeToneSingleUse:
 			return 0, false
@@ -14354,6 +14517,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeMessage:
 			return 0x95ef6f2b, true
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
 		case SemanticTypeMessageActionChangeCommunity:
 			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
@@ -14361,6 +14526,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeMessageActionGramTransfer:
 			return 0, false
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageActionStarGiftUnique:
 			return 0xe6c31522, true
@@ -14380,6 +14547,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeMessagesComposedRichMessageWithAI:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -14440,6 +14615,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -14464,6 +14651,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
 		case SemanticTypeTextAutoEmail:
 			return 0, false
 		case SemanticTypeTextAutoPhone:
@@ -14510,6 +14699,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTopPeerCategoryBotsGuestChat:
 			return 0, false
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotChatInviteRequester:
 			return 0x11dfa986, true
 		case SemanticTypeUpdateBotStarsSubscription:
@@ -14518,6 +14709,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
@@ -14552,6 +14745,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateWebBrowserSettings:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUser:
@@ -14590,6 +14791,22 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletUserAddresses:
 			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletOwnershipProof:
 			return 0, false
 		case SemanticTypeWalletState:
@@ -14601,6 +14818,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletTransactionPeerAddress:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerOnramp:
 			return 0, false
@@ -14629,6 +14848,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0, false
 		case SemanticMethodAccountUpdateWebBrowserSettings:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
 			return 0, false
@@ -14710,6 +14931,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetPersonalChannelHistory:
 			return 0, false
 		case SemanticMethodMessagesGetRichMessage:
@@ -14718,10 +14941,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
 			return 0, false
 		case SemanticMethodMessagesImportChatInvite:
 			return 0x6c50051c, true
+		case SemanticMethodMessagesInviteUsersToBot:
+			return 0, false
 		case SemanticMethodMessagesRequestChatJoinWebView:
 			return 0, false
 		case SemanticMethodMessagesSaveDraft:
@@ -14740,7 +14967,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
 		case SemanticMethodPaymentsCreateOnrampSession:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -14762,7 +14999,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodToncenterGetStreamingURL:
 			return 0, false
@@ -14873,6 +15116,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDraftMessage:
 			return 0x96eaa5eb, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeEphemeralWelcomeMessages:
 			return 0, false
 		case SemanticTypeEphemeralWelcomeMessagesNotModified:
@@ -14900,6 +15145,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInlineButtonTypeUserProfile:
 			return 0, false
 		case SemanticTypeInlineButtonTypeWebView:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputAiComposeToneSingleUse:
 			return 0, false
@@ -14997,6 +15244,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeMessage:
 			return 0x95ef6f2b, true
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
 		case SemanticTypeMessageActionChangeCommunity:
 			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
@@ -15004,6 +15253,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeMessageActionGramTransfer:
 			return 0, false
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageActionStarGiftUnique:
 			return 0xe6c31522, true
@@ -15021,6 +15272,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x774bbdf4, true
 		case SemanticTypeMessagesComposedRichMessageWithAI:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -15081,6 +15340,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -15105,6 +15376,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
 		case SemanticTypeTextAutoEmail:
 			return 0, false
 		case SemanticTypeTextAutoPhone:
@@ -15149,12 +15422,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeToncenterStreamingURL:
 			return 0, false
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotStarsSubscription:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
@@ -15181,6 +15458,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateWalletTonConnectSession:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUser:
@@ -15219,6 +15504,22 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletUserAddresses:
 			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletOwnershipProof:
 			return 0, false
 		case SemanticTypeWalletState:
@@ -15230,6 +15531,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletTransactionPeerAddress:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerOnramp:
 			return 0, false
@@ -15249,6 +15552,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0x2d0a0571, true
+		case SemanticMethodAicomposeSetChatStyle:
+			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
 			return 0, false
 		case SemanticMethodAuthFinishFirebasePnvLogin:
@@ -15323,13 +15628,19 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetRichMessage:
 			return 0, false
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesRequestChatJoinWebView:
 			return 0, false
@@ -15347,7 +15658,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
 		case SemanticMethodPaymentsCreateOnrampSession:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -15369,7 +15690,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodToncenterGetStreamingURL:
 			return 0, false
@@ -15476,6 +15803,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDialogPeerCommunity:
 			return 0, false
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeEphemeralWelcomeMessages:
 			return 0, false
 		case SemanticTypeEphemeralWelcomeMessagesNotModified:
@@ -15503,6 +15834,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInlineButtonTypeUserProfile:
 			return 0, false
 		case SemanticTypeInlineButtonTypeWebView:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputAiComposeToneSingleUse:
 			return 0, false
@@ -15584,6 +15917,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardInlineButtonRow:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
 		case SemanticTypeMessageActionChangeCommunity:
 			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
@@ -15591,6 +15926,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeMessageActionGramTransfer:
 			return 0, false
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageActionStarGiftUnique:
 			return 0xe6c31522, true
@@ -15608,6 +15945,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x2f51c337, true
 		case SemanticTypeMessagesComposedRichMessageWithAI:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -15630,6 +15975,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePageBlockBlockquote:
 			return 0x263d7c26, true
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
 		case SemanticTypePageBlockButtonRow:
 			return 0, false
 		case SemanticTypePageBlockDocument:
@@ -15640,6 +15987,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -15662,6 +16021,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
 		case SemanticTypeTextButton:
 			return 0, false
 		case SemanticTypeTextDiff:
@@ -15680,12 +16041,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeToncenterStreamingURL:
 			return 0, false
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotStarsSubscription:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
@@ -15712,6 +16077,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateWalletTonConnectSession:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUser:
@@ -15750,6 +16123,22 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletUserAddresses:
 			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletOwnershipProof:
 			return 0, false
 		case SemanticTypeWalletState:
@@ -15761,6 +16150,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletTransactionPeerAddress:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerOnramp:
 			return 0, false
@@ -15777,6 +16168,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
 			return 0, false
@@ -15846,11 +16239,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesRequestChatJoinWebView:
 			return 0, false
@@ -15864,7 +16263,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
 		case SemanticMethodPaymentsCreateOnrampSession:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -15886,7 +16295,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodToncenterGetStreamingURL:
 			return 0, false
@@ -15971,8 +16386,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
 		case SemanticTypeCurrencyRate:
 			return 0, false
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeEphemeralWelcomeMessages:
 			return 0, false
 		case SemanticTypeEphemeralWelcomeMessagesNotModified:
@@ -16000,6 +16421,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInlineButtonTypeUserProfile:
 			return 0, false
 		case SemanticTypeInlineButtonTypeWebView:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
@@ -16073,11 +16496,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardInlineButtonRow:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
 			return 0, false
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageActionStarGiftUnique:
 			return 0xe6c31522, true
@@ -16091,6 +16518,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1b97dd66, true
 		case SemanticTypeMessagesBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
@@ -16109,6 +16544,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePageBlockBlockquote:
 			return 0x263d7c26, true
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
 		case SemanticTypePageBlockButtonRow:
 			return 0, false
 		case SemanticTypePageBlockDocument:
@@ -16119,6 +16556,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -16141,6 +16590,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
 		case SemanticTypeTextButton:
 			return 0, false
 		case SemanticTypeTextTonAddress:
@@ -16157,10 +16608,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeToncenterStreamingURL:
 			return 0, false
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
@@ -16181,6 +16636,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateWalletTonConnectSession:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUserFull:
@@ -16217,6 +16680,22 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletUserAddresses:
 			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletOwnershipProof:
 			return 0, false
 		case SemanticTypeWalletState:
@@ -16228,6 +16707,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletTransactionPeerAddress:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerOnramp:
 			return 0, false
@@ -16244,6 +16725,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
 			return 0, false
@@ -16289,11 +16772,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
@@ -16301,7 +16790,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
 		case SemanticMethodPaymentsCreateOnrampSession:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -16323,7 +16822,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodToncenterGetStreamingURL:
 			return 0, false
@@ -16394,9 +16899,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
 		case SemanticTypeCurrencyRate:
 			return 0, false
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeExportedNoPaidMessagesToken:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
@@ -16454,11 +16967,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
 			return 0, false
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageActionWalletTonConnectRequest:
 			return 0, false
@@ -16470,6 +16987,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1b97dd66, true
 		case SemanticTypeMessagesBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
@@ -16486,10 +17011,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeOnrampSession:
 			return 0, false
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -16502,6 +17041,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
 		case SemanticTypeTextTonAddress:
 			return 0, false
 		case SemanticTypeTonConnectManifest:
@@ -16516,10 +17057,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeToncenterStreamingURL:
 			return 0, false
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
@@ -16538,6 +17083,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateWalletTonConnectSession:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUserFull:
@@ -16574,6 +17127,22 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletUserAddresses:
 			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletOwnershipProof:
 			return 0, false
 		case SemanticTypeWalletState:
@@ -16585,6 +17154,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletTransactionPeerAddress:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerOnramp:
 			return 0, false
@@ -16601,6 +17172,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
 			return 0, false
@@ -16630,11 +17203,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
@@ -16642,7 +17221,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
 		case SemanticMethodPaymentsCreateOnrampSession:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -16664,7 +17253,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodToncenterGetStreamingURL:
 			return 0, false
@@ -16731,7 +17326,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeExportedNoPaidMessagesToken:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
@@ -16785,7 +17388,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
+		case SemanticTypeMessageActionGramTransfer:
+			return 0x9329ea33, true
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageMediaWidget:
 			return 0, false
@@ -16793,12 +17402,34 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1b97dd66, true
 		case SemanticTypeMessagesBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
 			return 0, false
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -16811,10 +17442,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
@@ -16823,6 +17460,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeURLAuthResultRequest:
 			return 0x3cd623ec, true
 		case SemanticTypeUserFull:
@@ -16835,7 +17480,25 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletNftItem:
 			return 0x3441fd1c, true
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerTelegramGift:
 			return 0, false
@@ -16844,6 +17507,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
@@ -16861,17 +17526,33 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
+			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -16881,7 +17562,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodWalletSetCardStickers:
 			return 0, false
@@ -16894,7 +17581,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
 		case SemanticTypeExportedNoPaidMessagesToken:
+			return 0, false
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
@@ -16946,7 +17641,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
+		case SemanticTypeMessageActionGramTransfer:
+			return 0x9329ea33, true
 		case SemanticTypeMessageActionNoPaidMessagesTokenUsed:
+			return 0, false
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
 			return 0, false
 		case SemanticTypeMessageMediaWidget:
 			return 0, false
@@ -16954,12 +17655,34 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1b97dd66, true
 		case SemanticTypeMessagesBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
 			return 0, false
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -16972,10 +17695,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
+		case SemanticTypeTranscriptionModel:
+			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
@@ -16984,6 +17713,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
@@ -16994,7 +17731,25 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletNftItem:
 			return 0x3441fd1c, true
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
 		case SemanticTypeWalletTransactionPeerChannel:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerTelegramGift:
 			return 0, false
@@ -17003,6 +17758,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
@@ -17018,17 +17775,33 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetShareThemeBackdrops:
 			return 0, false
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
+			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsDeleteStarGift:
 			return 0, false
@@ -17038,7 +17811,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
 			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
 		case SemanticMethodPaymentsWithdrawStarGift:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		case SemanticMethodWalletSetCardStickers:
 			return 0, false
@@ -17046,6 +17825,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 	case Profile232:
 		switch semantic {
 		case SemanticTypeBotInlineMessageWidget:
+			return 0, false
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
+		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
@@ -17091,18 +17878,52 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
+		case SemanticTypeMessageActionGramTransfer:
+			return 0x9329ea33, true
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
+			return 0, false
 		case SemanticTypeMessageMediaWidget:
 			return 0, false
 		case SemanticTypeMessagesBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
+			return 0, false
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
+		case SemanticTypeTranscriptionModel:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetCopyQuery:
 			return 0, false
 		case SemanticTypeUpdateBotWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
@@ -17111,13 +17932,41 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeData:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSentTransaction:
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
@@ -17129,15 +17978,170 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesGetBotWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetTranscriptionLangs:
 			return 0, false
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
 		case SemanticMethodMessagesGetWidgetPublicData:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
 			return 0, false
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
+			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
+			return 0, false
+		}
+	case Profile233:
+		switch semantic {
+		case SemanticTypeCommunityFull:
+			return 0xcbb7a507, true
+		case SemanticTypeDraftMessage:
+			return 0x60fe3294, true
+		case SemanticTypeDraftMessageEmpty:
+			return 0x1b0c841a, true
+		case SemanticTypeInputAiComposeStyle:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeKeyboardButtonBuy:
+			return 0, false
+		case SemanticTypeKeyboardButtonCallback:
+			return 0, false
+		case SemanticTypeKeyboardButtonCopy:
+			return 0, false
+		case SemanticTypeKeyboardButtonGame:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestGeoLocation:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPhone:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPoll:
+			return 0, false
+		case SemanticTypeKeyboardButtonSimpleWebView:
+			return 0, false
+		case SemanticTypeKeyboardButtonSwitchInline:
+			return 0, false
+		case SemanticTypeKeyboardButtonURL:
+			return 0, false
+		case SemanticTypeKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeKeyboardButtonWebView:
+			return 0, false
+		case SemanticTypeMessageActionBotInvite:
+			return 0, false
+		case SemanticTypeMessageActionGramTransfer:
+			return 0x9329ea33, true
+		case SemanticTypeMessageActionStarGiftOnchainOffer:
+			return 0, false
+		case SemanticTypeMessagesDialogs:
+			return 0x15ba6c40, true
+		case SemanticTypeMessagesDialogsSlice:
+			return 0x71e094f3, true
+		case SemanticTypeMessagesForumTopics:
+			return 0x367617d3, true
+		case SemanticTypeMessagesPeerDialogs:
+			return 0x3371c354, true
+		case SemanticTypePageBlockBlockquoteBlocks:
+			return 0x0e6e47c4, true
+		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTx:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxInitState:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainOfferTxMessage:
+			return 0, false
+		case SemanticTypePaymentsStarGiftOnchainSalePayload:
+			return 0, false
+		case SemanticTypePeerSettings:
+			return 0xf47741f7, true
+		case SemanticTypeStarGiftUnique:
+			return 0x85f0a9cd, true
+		case SemanticTypeTranscriptionModel:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x108d941f, true
+		case SemanticTypeUpdatesChannelDifference:
+			return 0x2064674e, true
+		case SemanticTypeUpdatesChannelDifferenceTooLong:
+			return 0xa4bcc6fe, true
+		case SemanticTypeUpdatesDifference:
+			return 0x00f49ca0, true
+		case SemanticTypeUpdatesDifferenceSlice:
+			return 0xa8fb1981, true
+		case SemanticTypeWalletOnchainGiftActionBuy:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionChangePrice:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionDelist:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferAccept:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCancel:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferCreate:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferDecline:
+			return 0, false
+		case SemanticTypeWalletOnchainGiftActionOfferExpire:
+			return 0, false
+		case SemanticTypeWalletTransactionPeerOnchainGift:
+			return 0, false
+		case SemanticMethodAicomposeSetChatStyle:
+			return 0, false
+		case SemanticMethodMessagesGetForumTopics:
+			return 0x3ba47bff, true
+		case SemanticMethodMessagesGetTranscriptionModels:
+			return 0, false
+		case SemanticMethodMessagesInviteUsersToBot:
+			return 0, false
+		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsBuyStarGiftOnchain:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsCancelStarGiftOnchainSale:
+			return 0, false
+		case SemanticMethodPaymentsDeclineStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
+			return 0, false
+		case SemanticMethodPaymentsUpdateStarGiftOnchainPrice:
+			return 0, false
+		case SemanticMethodPaymentsWithdrawStarsRevenueToWallet:
 			return 0, false
 		}
 	case ProfileCanonical:
@@ -17163,6 +18167,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAuthSentCodeTypeFirebaseSMS, true
 	case 0x00be3dfa:
 		return SemanticTypeSecureValueErrorFrontSide, true
+	case 0x00c16f15:
+		return SemanticTypeTranscriptionModel, true
 	case 0x00f49ca0:
 		return SemanticTypeUpdatesDifference, true
 	case 0x00f8ed08:
@@ -17305,12 +18311,16 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountGetWallPapers, true
 	case 0x07b68920:
 		return SemanticTypeUpdateChannelViewForumAsMessages, true
+	case 0x07c52f53:
+		return SemanticTypeUpdatesDifferenceSlice, true
 	case 0x07df587c:
 		return SemanticTypeUpdateBotEditBusinessMessage, true
 	case 0x081202c9:
 		return SemanticMethodMessagesSetChatTheme, true
 	case 0x081ccf4f:
 		return SemanticTypeTextImage, true
+	case 0x081f6321:
+		return SemanticMethodMessagesGetTranscriptionModels, true
 	case 0x08736a09:
 		return SemanticMethodChannelsGetFullChannel, true
 	case 0x087fc5e7:
@@ -17319,6 +18329,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeHelpPromoData, true
 	case 0x08cbec07:
 		return SemanticTypeMessageMediaDice, true
+	case 0x08d6e475:
+		return SemanticTypePaymentsStarGiftOnchainOfferTxInitState, true
 	case 0x08fc711d:
 		return SemanticMethodAccountGetAccountTTL, true
 	case 0x0923d8d1:
@@ -17443,6 +18455,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodSMSJobsIsEligibleToJoin, true
 	case 0x0efa0194:
 		return SemanticTypeJoinChatBotResultDeclined, true
+	case 0x0f4e4e5a:
+		return SemanticTypeUpdateChannelTooLong, true
 	case 0x0f578105:
 		return SemanticMethodAccountGetRecentEmojiStatuses, true
 	case 0x0f635e1b:
@@ -17563,6 +18577,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateWebViewResultSent, true
 	case 0x15ad9f64:
 		return SemanticMethodMessagesSetInlineGameScore, true
+	case 0x15b37781:
+		return SemanticTypeUpdatesChannelDifferenceTooLong, true
 	case 0x15ba6c40:
 		return SemanticTypeMessagesDialogs, true
 	case 0x15cefd00:
@@ -17713,6 +18729,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateStoryID, true
 	case 0x1bf89d74:
 		return SemanticMethodMessagesSendMultiMedia, true
+	case 0x1c12babc:
+		return SemanticMethodPaymentsCancelStarGiftOnchainOffer, true
 	case 0x1c199183:
 		return SemanticTypeAccountWallPapersNotModified, true
 	case 0x1c32b11c:
@@ -17755,6 +18773,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputUserFromMessage, true
 	case 0x1dab80b7:
 		return SemanticTypePaymentsStarsRevenueWithdrawalURL, true
+	case 0x1db7effb:
+		return SemanticMethodMessagesInviteUsersToBot, true
 	case 0x1dbfeca0:
 		return SemanticMethodPhoneDeleteGroupCallParticipantMessages, true
 	case 0x1dd840f5:
@@ -17875,6 +18895,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputMediaAreaChannelPost, true
 	case 0x227d824b:
 		return SemanticMethodPaymentsGetSavedInfo, true
+	case 0x22c44bc8:
+		return SemanticTypeDraftMessageEmpty, true
 	case 0x22ddd30c:
 		return SemanticMethodMessagesGetReplies, true
 	case 0x23209745:
@@ -17895,6 +18917,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPaymentsGetStarsRevenueWithdrawalURL, true
 	case 0x243e1c66:
 		return SemanticTypeSendMessageUploadRoundAction, true
+	case 0x2441c84b:
+		return SemanticTypePeerSettings, true
 	case 0x2442485e:
 		return SemanticMethodAccountSetAccountTTL, true
 	case 0x24596d41:
@@ -17923,6 +18947,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePageListItemBlocks, true
 	case 0x25f324f7:
 		return SemanticTypeUpdateChannelReadMessagesContents, true
+	case 0x2613f896:
+		return SemanticTypePageBlockBlockquoteBlocks, true
 	case 0x26219a58:
 		return SemanticTypeHelpPeerColorSet, true
 	case 0x2633421b:
@@ -18053,6 +19079,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeEmojiStatusEmpty, true
 	case 0x2df5fc0a:
 		return SemanticTypeChannelAdminLogEventActionDefaultBannedRights, true
+	case 0x2dfdd993:
+		return SemanticTypeMessagesDialogs, true
 	case 0x2e2e8734:
 		return SemanticMethodContactsBlock, true
 	case 0x2e59d922:
@@ -18193,6 +19221,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannelParticipantAdmin, true
 	case 0x34e793f1:
 		return SemanticTypeInputInvoiceChatInviteSubscription, true
+	case 0x34f87469:
+		return SemanticTypeMessageActionGramTransfer, true
 	case 0x34fdc5c3:
 		return SemanticMethodMessagesGetBotApp, true
 	case 0x3501c08a:
@@ -18369,6 +19399,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodChannelsSetEmojiStickers, true
 	case 0x3cdaf8aa:
 		return SemanticMethodPaymentsDeleteStarGift, true
+	case 0x3d1356f0:
+		return SemanticTypePaymentsStarGiftOnchainSalePayload, true
 	case 0x3d662b7b:
 		return SemanticTypePrivacyKeyPhoneCall, true
 	case 0x3d6ce850:
@@ -18543,6 +19575,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesCheckHistoryImport, true
 	case 0x4423e6c5:
 		return SemanticMethodMessagesGetHistory, true
+	case 0x444a6568:
+		return SemanticTypeMessageActionStarGiftOnchainOffer, true
 	case 0x445663a7:
 		return SemanticTypeMessagesChatInviteJoinResultOk, true
 	case 0x446972fd:
@@ -18601,6 +19635,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeStatsURL, true
 	case 0x47dd8079:
 		return SemanticTypeMessageActionWebViewDataSentMe, true
+	case 0x480a59bd:
+		return SemanticTypeWalletOnchainGiftActionChangePrice, true
 	case 0x481eadfa:
 		return SemanticTypeEmojiListNotModified, true
 	case 0x48222faf:
@@ -18659,6 +19695,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPaymentsDisplayStarGift, true
 	case 0x4aa83913:
 		return SemanticMethodAicomposeCreateTone, true
+	case 0x4af4aff8:
+		return SemanticTypeWalletTransactionPeerOnchainGift, true
 	case 0x4afe8f6d:
 		return SemanticTypeUpdatesDifferenceTooLong, true
 	case 0x4b00e066:
@@ -18919,6 +19957,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputMessagesFilterPhotoVideo, true
 	case 0x570d6f6f:
 		return SemanticMethodMessagesGetWebPagePreview, true
+	case 0x5717e709:
+		return SemanticMethodPaymentsWithdrawStarsRevenueToWallet, true
 	case 0x5719bacc:
 		return SemanticTypeInputPrivacyKeyProfilePhoto, true
 	case 0x571d2742:
@@ -18989,6 +20029,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeEphemeralWelcomeMessagesNotModified, true
 	case 0x5a0a066d:
 		return SemanticTypeBusinessIntro, true
+	case 0x5a1186a6:
+		return SemanticMethodPaymentsDeclineStarGiftOnchainOffer, true
 	case 0x5a17b5e5:
 		return SemanticTypeInputEncryptedFile, true
 	case 0x5a4fcce5:
@@ -19023,6 +20065,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputNotifyForumTopic, true
 	case 0x5c550579:
 		return SemanticMethodMessagesGetBotWidgetQueryAnswer, true
+	case 0x5c76a369:
+		return SemanticMethodPaymentsBuyStarGiftOnchain, true
 	case 0x5c9d3702:
 		return SemanticTypeChatInvite, true
 	case 0x5c9ff4d6:
@@ -19041,6 +20085,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdatesDifferenceEmpty, true
 	case 0x5d8d353b:
 		return SemanticTypeChannelAdminLogEventActionPinTopic, true
+	case 0x5d9939c0:
+		return SemanticMethodAicomposeSetChatStyle, true
 	case 0x5da674b7:
 		return SemanticTypeBotAppNotModified, true
 	case 0x5dab1af4:
@@ -19203,6 +20249,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePageBlockCollage, true
 	case 0x65ad71dc:
 		return SemanticMethodAccountGetMultiWallPapers, true
+	case 0x65c8b78d:
+		return SemanticTypeWalletOnchainGiftActionOfferCancel, true
 	case 0x65efe954:
 		return SemanticTypeCommunity, true
 	case 0x65f00ce3:
@@ -19405,6 +20453,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageMediaContact, true
 	case 0x7063c3db:
 		return SemanticTypeUpdatePendingJoinRequests, true
+	case 0x706702fb:
+		return SemanticTypeCommunityFull, true
 	case 0x7084a7be:
 		return SemanticTypeUpdateContactsReset, true
 	case 0x709b2405:
@@ -19781,6 +20831,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUserProfilePhoto, true
 	case 0x82f1e39f:
 		return SemanticMethodContactsGetSaved, true
+	case 0x82f9c2b7:
+		return SemanticTypePaymentsStarGiftOnchainFixedSalePayload, true
 	case 0x830b9ae4:
 		return SemanticTypeNotificationSoundLocal, true
 	case 0x8317c0c3:
@@ -19869,6 +20921,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodEphemeralReportMessage, true
 	case 0x871fb939:
 		return SemanticTypeUpdateGeoLiveViewed, true
+	case 0x87214192:
+		return SemanticTypeStarGiftUnique, true
 	case 0x8763d3e1:
 		return SemanticTypeChatParticipantsForbidden, true
 	case 0x87704394:
@@ -19893,6 +20947,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountCreateBusinessChatLink, true
 	case 0x889b59ef:
 		return SemanticTypeMessagesSavedReactionTagsNotModified, true
+	case 0x889c8615:
+		return SemanticTypePaymentsStarGiftOnchainOfferTxMessage, true
 	case 0x88bf9319:
 		return SemanticTypeInputBotInlineResult, true
 	case 0x88d37c56:
@@ -20269,6 +21325,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeWalletProofChallenge, true
 	case 0x99ea331d:
 		return SemanticTypeStarGiftUpgradePrice, true
+	case 0x9a082f8e:
+		return SemanticTypeWalletOnchainGiftActionDelist, true
 	case 0x9a0b48b8:
 		return SemanticTypeInputInvoiceStarGiftPrepaidUpgrade, true
 	case 0x9a23af21:
@@ -20333,6 +21391,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesGetSearchResultsPositions, true
 	case 0x9c9abcb1:
 		return SemanticMethodPaymentsGetStarGiftUpgradePreview, true
+	case 0x9cb1d4fa:
+		return SemanticTypeDraftMessage, true
 	case 0x9cb9b2ec:
 		return SemanticTypeWalletStateEmpty, true
 	case 0x9cc123c7:
@@ -20465,6 +21525,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChatInviteExported, true
 	case 0xa24de717:
 		return SemanticTypeMessagesCheckedHistoryImportPeer, true
+	case 0xa24f493a:
+		return SemanticMethodPaymentsCancelStarGiftOnchainSale, true
 	case 0xa26156c0:
 		return SemanticTypeTextCustomEmoji, true
 	case 0xa26a7fa5:
@@ -20587,6 +21649,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeWebAuthorization, true
 	case 0xa731e257:
 		return SemanticMethodMessagesToggleDialogPin, true
+	case 0xa749f3e5:
+		return SemanticTypeMessagesPeerDialogs, true
 	case 0xa74ece2d:
 		return SemanticMethodSMSJobsJoin, true
 	case 0xa76a5392:
@@ -20599,6 +21663,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeEncryptedFile, true
 	case 0xa80f51e4:
 		return SemanticTypeMessageActionGiveawayLaunch, true
+	case 0xa82101f0:
+		return SemanticTypeInputAiComposeStyle, true
 	case 0xa8406ca9:
 		return SemanticTypeTopPeerCategoryForwardUsers, true
 	case 0xa8509bda:
@@ -20637,6 +21703,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannelParticipantSelf, true
 	case 0xa99fca4f:
 		return SemanticTypeUploadCDNFile, true
+	case 0xa9ce6e95:
+		return SemanticTypeMessagesForumTopics, true
 	case 0xa9d6db1f:
 		return SemanticTypeURLAuthResultDefault, true
 	case 0xaa073beb:
@@ -20901,6 +21969,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInlineBotWebView, true
 	case 0xb574b16b:
 		return SemanticMethodAccountSetContentSettings, true
+	case 0xb57d903e:
+		return SemanticMethodPaymentsSendStarGiftOnchainOffer, true
 	case 0xb59cf977:
 		return SemanticMethodPhoneCheckGroupCall, true
 	case 0xb5a1ce5a:
@@ -20943,6 +22013,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeContactsContactsNotModified, true
 	case 0xb75f99a9:
 		return SemanticTypeUpdateReadChannelOutbox, true
+	case 0xb78fca40:
+		return SemanticTypeUpdatesDifference, true
 	case 0xb7b31ea8:
 		return SemanticTypeBaseThemeNight, true
 	case 0xb7d998f0:
@@ -21223,6 +22295,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAccountPasswordInputSettings, true
 	case 0xc239d686:
 		return SemanticTypeInputWebFileLocation, true
+	case 0xc240e3cf:
+		return SemanticMethodPaymentsUpdateStarGiftOnchainPrice, true
 	case 0xc2510192:
 		return SemanticMethodBotsGetPopularAppBots, true
 	case 0xc27ac8c7:
@@ -21297,6 +22371,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPhoneGetGroupParticipants, true
 	case 0xc563c1e4:
 		return SemanticMethodMessagesUpdateDialogFiltersOrder, true
+	case 0xc5a854ec:
+		return SemanticTypeWalletOnchainGiftActionOfferDecline, true
 	case 0xc5b56859:
 		return SemanticTypeInputInvoiceMessage, true
 	case 0xc5ba3d86:
@@ -21307,6 +22383,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodHelpGetPassportConfig, true
 	case 0xc6701900:
 		return SemanticMethodPhoneSendConferenceCallBroadcast, true
+	case 0xc68c219a:
+		return SemanticMethodMessagesGetForumTopics, true
 	case 0xc68d6695:
 		return SemanticTypeMessagesQuickReplies, true
 	case 0xc69708d3:
@@ -21497,6 +22575,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputPrivacyKeyAddedByPhone, true
 	case 0xd1451883:
 		return SemanticTypePaymentsValidatedRequestedInfo, true
+	case 0xd1747044:
+		return SemanticTypeMessagesDialogsSlice, true
 	case 0xd179d494:
 		return SemanticMethodWalletGetBackupHolderDCs, true
 	case 0xd1810907:
@@ -21525,6 +22605,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesDeleteTopicHistory, true
 	case 0xd29a27f4:
 		return SemanticTypeUpdateChannelMessageForwards, true
+	case 0xd29de13d:
+		return SemanticTypeUpdatesChannelDifference, true
 	case 0xd2aaf7ec:
 		return SemanticMethodMessagesUpdatePinnedMessage, true
 	case 0xd30d78d4:
@@ -21667,6 +22749,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessagesEmojiGameOutcome, true
 	case 0xda80f42f:
 		return SemanticMethodHelpGetPeerColors, true
+	case 0xda858ed0:
+		return SemanticTypeWalletOnchainGiftActionOfferExpire, true
 	case 0xda9b0d0d:
 		return SemanticMethodInvokeWithLayer, true
 	case 0xdabab2ef:
@@ -21899,6 +22983,10 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePageBlockList, true
 	case 0xe4fca4a3:
 		return SemanticMethodPaymentsEditConnectedStarRefBot, true
+	case 0xe509b17b:
+		return SemanticTypeMessageActionBotInvite, true
+	case 0xe50fd20e:
+		return SemanticTypeWalletOnchainGiftActionOfferCreate, true
 	case 0xe511996d:
 		return SemanticTypeUpdateFavedStickers, true
 	case 0xe519abab:
@@ -22269,6 +23357,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannelsSendAsPeers, true
 	case 0xf4997e42:
 		return SemanticTypeInputInvoiceBusinessBotTransferStars, true
+	case 0xf4d60e48:
+		return SemanticTypeWalletOnchainGiftActionOfferAccept, true
 	case 0xf50dbaa1:
 		return SemanticMethodHelpDismissSuggestion, true
 	case 0xf51006f9:
@@ -22361,6 +23451,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePeerSelfLocated, true
 	case 0xf92424d2:
 		return SemanticTypeChannelAdminLogEventActionParticipantMute, true
+	case 0xf932b52d:
+		return SemanticTypeWalletOnchainGiftActionBuy, true
 	case 0xf93cd45c:
 		return SemanticTypeBotVerification, true
 	case 0xf9470ab2:
@@ -22425,6 +23517,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePaymentsSavedInfo, true
 	case 0xfb9c547a:
 		return SemanticTypeUpdateEmojiGameInfo, true
+	case 0xfbba9ede:
+		return SemanticMethodPaymentsAcceptStarGiftOnchainOffer, true
 	case 0xfbd2c296:
 		return SemanticTypeInputFolderPeer, true
 	case 0xfbd3de6b:
@@ -22487,6 +23581,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeStarGiftAuctionStateNotModified, true
 	case 0xfe41b34f:
 		return SemanticTypeGlobalPrivacySettings, true
+	case 0xfe5681cf:
+		return SemanticTypePaymentsStarGiftOnchainOfferTx, true
 	case 0xfe78eecc:
 		return SemanticTypeWalletUserAddress, true
 	case 0xfe8b792b:

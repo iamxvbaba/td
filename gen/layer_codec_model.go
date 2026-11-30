@@ -1198,7 +1198,11 @@ func (e *layerCodecEmitter) emitFieldProjectionGate(conversion *LayerFamilyConve
 		fmt.Fprintf(&b, "if %s {\n", presence)
 		switch obligation.Resolution.Action {
 		case LayerResolveDrop:
-			fmt.Fprintf(&b, "\t// %s explicitly permits dropping this field in the exact profile.\n", obligation.Key)
+			source := "the reviewed layer default"
+			if obligation.FromPolicy {
+				source = "the layer policy"
+			}
+			fmt.Fprintf(&b, "\t// %s drops this field in the exact profile (%s).\n", obligation.Key, source)
 		case LayerResolveReject, LayerResolveRejectIfPresent:
 			fmt.Fprintf(&b, "\t%s&LayerCodecError{Operation: %q, Profile: profile, Semantic: %s, Reason: %q}\n", errorReturn, operation, layerSemanticConstant(canonical.Key), "field projection rejected by policy "+string(obligation.Key))
 		case LayerResolveAdapter:

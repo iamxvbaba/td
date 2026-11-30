@@ -71,4 +71,7 @@ jobs:
         env:
           GOARCH: ${{ matrix.arch }}
           GOFLAGS: ${{ matrix.flags }}
-        run: go test --timeout 15m ./...
+        # The gen package builds every layer profile and is the slowest suite.
+        # A local -race run of gen took ~21m, so the old 15m budget left no
+        # headroom; allow a comfortable margin.
+        run: go test --timeout 25m ./...

@@ -246,6 +246,31 @@ func tlLookupWrapperParser(profile Profile, wireID uint32) (tlWrapperParser, boo
 		case 0xdd289f8e:
 			return tlParseWrapperBody4, true
 		}
+	case Profile234:
+		switch wireID {
+		case 0x0dae54f8:
+			return tlParseWrapperBody3, true
+		case 0x1df92984:
+			return tlParseWrapperBody5, true
+		case 0x365275f2:
+			return tlParseWrapperBody7, true
+		case 0x3dc4b4f0:
+			return tlParseWrapperBody2, true
+		case 0xaca9fd2e:
+			return tlParseWrapperBody9, true
+		case 0xadbb0f94:
+			return tlParseWrapperBody8, true
+		case 0xbf9459b7:
+			return tlParseWrapperBody10, true
+		case 0xc1cd5ea9:
+			return tlParseWrapperBody0, true
+		case 0xcb9f372d:
+			return tlParseWrapperBody1, true
+		case 0xda9b0d0d:
+			return tlParseWrapperBody6, true
+		case 0xdd289f8e:
+			return tlParseWrapperBody4, true
+		}
 	}
 	return nil, false
 }
@@ -848,8 +873,6 @@ func tlUnprofiledInvariant(wireID uint32) bool {
 		return true
 	case 0xc4a353ee:
 		return true
-	case 0xc4f9186b:
-		return true
 	case 0xc563c1e4:
 		return true
 	case 0xc5ba3d86:
@@ -1103,6 +1126,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0x081202c9:
 		return true
+	case 0x081f6321:
+		return true
 	case 0x08736a09:
 		return true
 	case 0x087fc5e7:
@@ -1239,6 +1264,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0x1bf89d74:
 		return true
+	case 0x1c12babc:
+		return true
 	case 0x1c3db333:
 		return true
 	case 0x1c50d144:
@@ -1250,6 +1277,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 	case 0x1cff7e08:
 		return true
 	case 0x1d2652ee:
+		return true
+	case 0x1db7effb:
 		return true
 	case 0x1dbfeca0:
 		return true
@@ -1643,6 +1672,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0x570d6f6f:
 		return true
+	case 0x5717e709:
+		return true
 	case 0x575e1f8c:
 		return true
 	case 0x5774ca74:
@@ -1669,6 +1700,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0x59ead627:
 		return true
+	case 0x5a1186a6:
+		return true
 	case 0x5a6d7395:
 		return true
 	case 0x5af4c73a:
@@ -1681,9 +1714,13 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0x5c550579:
 		return true
+	case 0x5c76a369:
+		return true
 	case 0x5c9ff4d6:
 		return true
 	case 0x5cf09635:
+		return true
+	case 0x5d9939c0:
 		return true
 	case 0x5dc60f03:
 		return true
@@ -2151,6 +2188,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0xa2197cf6:
 		return true
+	case 0xa24f493a:
+		return true
 	case 0xa26a7fa5:
 		return true
 	case 0xa2875319:
@@ -2309,6 +2348,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0xb574b16b:
 		return true
+	case 0xb57d903e:
+		return true
 	case 0xb59cf977:
 		return true
 	case 0xb60f5918:
@@ -2407,6 +2448,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 		return true
 	case 0xc1cd5ea9:
 		return true
+	case 0xc240e3cf:
+		return true
 	case 0xc2510192:
 		return true
 	case 0xc27dfa68:
@@ -2430,6 +2473,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 	case 0xc661ad08:
 		return true
 	case 0xc6701900:
+		return true
+	case 0xc68c219a:
 		return true
 	case 0xc704147d:
 		return true
@@ -2806,6 +2851,8 @@ func tlKnownRPCWireID(wireID uint32) bool {
 	case 0xfac67d3c:
 		return true
 	case 0xfb7e8ca7:
+		return true
+	case 0xfbba9ede:
 		return true
 	case 0xfbd3de6b:
 		return true
