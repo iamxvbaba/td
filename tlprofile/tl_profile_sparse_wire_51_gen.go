@@ -782,7 +782,7 @@ func layerEncodeWire71e094f3BareBody(profile LayerProfile, value *tg.MessagesDia
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessagesDialogsSlice, Reason: "malformed canonical value: explicit flag has nil interface field topics"}
 			}
 			if value.Flags.Has(0) || value.Topics != nil {
-				// layer-obligation/v1/field-projection/8be39b91da4b4859a727b520450bd7a6c7608c6515346e39a5b3450a0dec3afe explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/8be39b91da4b4859a727b520450bd7a6c7608c6515346e39a5b3450a0dec3afe drops this field in the exact profile (the reviewed layer default).
 			}
 			b.PutInt(value.Count)
 			if len(value.Dialogs) > layerCodecMaxVectorElements {
@@ -1573,7 +1573,7 @@ func layerEncodeWire9329ea33BareBody(profile LayerProfile, value *tg.MessageActi
 	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(2) || value.OnrampProviderName != "" {
-				// layer-obligation/v1/field-projection/2829a0a69695a768eee02cdb53003fe525fa833ca0aeec7463efe5acf3149a50 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2829a0a69695a768eee02cdb53003fe525fa833ca0aeec7463efe5acf3149a50 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Comment != "" {

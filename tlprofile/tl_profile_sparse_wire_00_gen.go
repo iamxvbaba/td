@@ -59,7 +59,7 @@ func layerEncodeWire15ba6c40BareBody(profile LayerProfile, value *tg.MessagesDia
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessagesDialogs, Reason: "malformed canonical value: explicit flag has nil interface field topics"}
 			}
 			if value.Flags.Has(0) || value.Topics != nil {
-				// layer-obligation/v1/field-projection/935db1e1fe1f5fd9d77f59b0c88b0277636a7161cab313746abe37cbf2955763 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/935db1e1fe1f5fd9d77f59b0c88b0277636a7161cab313746abe37cbf2955763 drops this field in the exact profile (the reviewed layer default).
 			}
 			if len(value.Dialogs) > layerCodecMaxVectorElements {
 				return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}
@@ -961,7 +961,7 @@ func layerEncodeWire7ad15240BareBody(profile LayerProfile, value *tg.Channel, b 
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannel, Reason: "malformed canonical value: explicit flag has nil interface field emoji_status"}
 			}
 			if value.Flags2.Has(23) || value.ForumSidebar {
-				// layer-obligation/v1/field-projection/ac0493ac271ab7009daff6edc4c38342e8a6c2cb5c35e71de0a53eec52872048 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ac0493ac271ab7009daff6edc4c38342e8a6c2cb5c35e71de0a53eec52872048 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded13 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(9) || value.Restricted) || (value.Flags.Has(9) || value.RestrictionReason != nil)

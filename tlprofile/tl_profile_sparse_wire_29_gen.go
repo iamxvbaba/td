@@ -1410,13 +1410,13 @@ func layerEncodeWiree4e0b29dBareBody(profile LayerProfile, value *tg.ChannelFull
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannelFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(24) || value.HasWelcomeMessages {
-				// layer-obligation/v1/field-projection/10ac5405dc40530819d516700f2dec1038200c172a84e78419a5a39ba1af3881 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/10ac5405dc40530819d516700f2dec1038200c172a84e78419a5a39ba1af3881 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(25) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/591df0b59cb3c94a9ab9f504d1ed07c32b639522d36a0cfccfe8be6323242abd explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/591df0b59cb3c94a9ab9f504d1ed07c32b639522d36a0cfccfe8be6323242abd drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(23) || value.GuardBotID != 0 {
-				// layer-obligation/v1/field-projection/f6d004f5674a535c2d48f2d4c720fbeee25bd9b85b9e6f8eb8d8145b0ec1fab8 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f6d004f5674a535c2d48f2d4c720fbeee25bd9b85b9e6f8eb8d8145b0ec1fab8 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded19 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(23) || value.ExportedInvite != nil)

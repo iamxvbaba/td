@@ -682,10 +682,10 @@ func layerEncodeWire3ba47bffBareBody(profile LayerProfile, value *tg.MessagesGet
 	case LayerProfile225, LayerProfile227, LayerProfile229, LayerProfile231, LayerProfile233:
 		{
 			if value.Flags.Has(2) || value.Closed {
-				// layer-obligation/v1/field-projection/00fa5745a269440f255f979de0d898cec01a40c0b57fd90ec7f15104a9650904 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/00fa5745a269440f255f979de0d898cec01a40c0b57fd90ec7f15104a9650904 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.IconEmojiID != 0 {
-				// layer-obligation/v1/field-projection/fc68d29173c4c63d6cd437a8617314258ff652fb5557fae247ca9db45b187178 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/fc68d29173c4c63d6cd437a8617314258ff652fb5557fae247ca9db45b187178 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Q != "" {
@@ -712,10 +712,10 @@ func layerEncodeWire3ba47bffBareBody(profile LayerProfile, value *tg.MessagesGet
 	case LayerProfile226, LayerProfile228, LayerProfile230, LayerProfile232:
 		{
 			if value.Flags.Has(1) || value.IconEmojiID != 0 {
-				// layer-obligation/v1/field-projection/1ca4fb8285d900abf6301e1b14d30528043bb02e22a15a42870bc4da5a49c0c0 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/1ca4fb8285d900abf6301e1b14d30528043bb02e22a15a42870bc4da5a49c0c0 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(2) || value.Closed {
-				// layer-obligation/v1/field-projection/4dbd5e5a16c89e6a1e2e23483a2a431b5084d5eef5d765188a2ae68c9879c2d7 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/4dbd5e5a16c89e6a1e2e23483a2a431b5084d5eef5d765188a2ae68c9879c2d7 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Q != "" {

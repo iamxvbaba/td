@@ -1151,7 +1151,7 @@ func layerEncodeWire952dc143BareBody(profile LayerProfile, value *tg.WalletTrans
 	case LayerProfile230, LayerProfile231:
 		{
 			if value.Flags.Has(8) || value.SuspectedSpam {
-				// layer-obligation/v1/field-projection/e919aad19b1d53169715977e6a6a1fe1e31f9180e04c0f5452de2cf718b255ea explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/e919aad19b1d53169715977e6a6a1fe1e31f9180e04c0f5452de2cf718b255ea drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded3 *bin.Buffer
 			layerPresent5 := (value.Flags.Has(7) || !value.Nft.Zero())
@@ -1229,7 +1229,7 @@ func layerEncodeWire952dc143BareBody(profile LayerProfile, value *tg.WalletTrans
 	case LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(8) || value.SuspectedSpam {
-				// layer-obligation/v1/field-projection/ee8cd6b9a425a628f54f646795ef607dbf0265b5275feeb130d4fa8309c4a9f2 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ee8cd6b9a425a628f54f646795ef607dbf0265b5275feeb130d4fa8309c4a9f2 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded3 *bin.Buffer
 			layerPresent5 := (value.Flags.Has(7) || !value.Nft.Zero())
@@ -1990,7 +1990,7 @@ func layerEncodeWireb1b8cc83BareBody(profile LayerProfile, value *tg.User, b *bi
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUser, Reason: "malformed canonical value: explicit flag has nil interface field profile_color"}
 			}
 			if value.Flags2.Has(22) || value.BotForumSidebar {
-				// layer-obligation/v1/field-projection/0215be7c1057dfc62d725d9fc092bb89d6af7e94785c051c1ae555c626a6e4ed explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/0215be7c1057dfc62d725d9fc092bb89d6af7e94785c051c1ae555c626a6e4ed drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded11 *bin.Buffer
 			layerPresent13 := (value.Flags.Has(5) || value.Photo != nil)

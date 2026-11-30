@@ -544,7 +544,7 @@ func layerEncodeWire3ff75734BareBody(profile LayerProfile, value *tg.ChannelsTog
 	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232:
 		{
 			if true {
-				// layer-obligation/v1/field-projection/203238183d2d21d06d5261d7ee7e29a6104650ae8dd92c23b3ff421ffe56216c explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/203238183d2d21d06d5261d7ee7e29a6104650ae8dd92c23b3ff421ffe56216c drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := layerEncodeClassInputChannelBody(profile, value.Channel, b, state); err != nil {
 				return fmt.Errorf("encode field channel: %w", err)

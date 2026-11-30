@@ -2673,7 +2673,7 @@ func layerEncodeWiref8b036afBareBody(profile LayerProfile, value *tg.ChannelsGet
 	case LayerProfile225, LayerProfile226, LayerProfile227:
 		{
 			if value.Flags.Has(3) || value.ForCommunityPeer {
-				// layer-obligation/v1/field-projection/481036efb87ca1bbb01222de597a2110014aa1f6b22eab688e014033d47b20aa explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/481036efb87ca1bbb01222de597a2110014aa1f6b22eab688e014033d47b20aa drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ByLocation {

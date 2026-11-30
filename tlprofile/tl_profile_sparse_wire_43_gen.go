@@ -722,7 +722,7 @@ func layerEncodeWire95ef6f2bBareBody(profile LayerProfile, value *tg.Message, b 
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessage, Reason: "malformed canonical value: explicit flag has nil interface field entities"}
 			}
 			if value.Flags2.Has(13) || !value.RichMessage.Zero() {
-				// layer-obligation/v1/field-projection/1a22701b5ed74f056914903db4635e7176ab5556c3d1e7ba1cea4d374f5174d7 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/1a22701b5ed74f056914903db4635e7176ab5556c3d1e7ba1cea4d374f5174d7 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded17 *bin.Buffer
 			layerPresent19 := (value.Flags.Has(8) || value.FromID != nil)
@@ -1837,10 +1837,10 @@ func layerEncodeWire96eaa5ebBareBody(profile LayerProfile, value *tg.DraftMessag
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeDraftMessage, Reason: "malformed canonical value: explicit flag has nil interface field media"}
 			}
 			if value.Flags.Has(9) || !value.RichMessage.Zero() {
-				// layer-obligation/v1/field-projection/9536e1a838a4c636f742fbd5c725b557322209ebf87b63b61266d7c247efcd21 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9536e1a838a4c636f742fbd5c725b557322209ebf87b63b61266d7c247efcd21 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(10) || !value.AiStyle.Zero() {
-				// layer-obligation/v1/field-projection/bb2ca51225371ace5e4967cad4a46d23a5c6e16987354244f94585de80ad632e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/bb2ca51225371ace5e4967cad4a46d23a5c6e16987354244f94585de80ad632e drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(4) || value.ReplyTo != nil)
@@ -2004,10 +2004,10 @@ func layerEncodeWire96eaa5ebBareBody(profile LayerProfile, value *tg.DraftMessag
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeDraftMessage, Reason: "malformed canonical value: explicit flag has nil interface field media"}
 			}
 			if value.Flags.Has(10) || !value.AiStyle.Zero() {
-				// layer-obligation/v1/field-projection/7bf504954ec031bdc26668c7d79a11752911449dcae5d1ca8fcba0d466bd0fbf explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7bf504954ec031bdc26668c7d79a11752911449dcae5d1ca8fcba0d466bd0fbf drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(9) || !value.RichMessage.Zero() {
-				// layer-obligation/v1/field-projection/e9bda9bf5ea54eff144f72b77c1068336bbc97b77970301da6d204f3a52e31d2 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/e9bda9bf5ea54eff144f72b77c1068336bbc97b77970301da6d204f3a52e31d2 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(4) || value.ReplyTo != nil)

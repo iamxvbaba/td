@@ -841,16 +841,16 @@ func layerEncodeWire5e068047BareBody(profile LayerProfile, value *tg.PageListOrd
 	case LayerProfile225:
 		{
 			if value.Flags.Has(4) || value.Type != "" {
-				// layer-obligation/v1/field-projection/11912c8a852c0a8597011e8ca81ff4f9e5ad0cc1444585bc7ad6fc3bb19826ae explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/11912c8a852c0a8597011e8ca81ff4f9e5ad0cc1444585bc7ad6fc3bb19826ae drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(0) || value.Checkbox {
-				// layer-obligation/v1/field-projection/2fc7ca8e18175d53cb1c3facc70b7ea8397367ee1f2eb5add7b7495876e79b3f explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2fc7ca8e18175d53cb1c3facc70b7ea8397367ee1f2eb5add7b7495876e79b3f drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.Checked {
-				// layer-obligation/v1/field-projection/5320fac857d9448477bf52be4ea58d7ce8e1dd9648d31f7bff63db8243fcf5f9 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/5320fac857d9448477bf52be4ea58d7ce8e1dd9648d31f7bff63db8243fcf5f9 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(3) || value.Value != 0 {
-				// layer-obligation/v1/field-projection/9295e01e4177f684b43b55e02c9c611503dbba8a7192ce3b6f2f9cf4d0a84930 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9295e01e4177f684b43b55e02c9c611503dbba8a7192ce3b6f2f9cf4d0a84930 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := b.PutStringChecked(value.Num); err != nil {
 				return fmt.Errorf("encode field num: %w", err)
@@ -864,16 +864,16 @@ func layerEncodeWire5e068047BareBody(profile LayerProfile, value *tg.PageListOrd
 	case LayerProfile226:
 		{
 			if value.Flags.Has(4) || value.Type != "" {
-				// layer-obligation/v1/field-projection/44e851cebb66ec166a571c7f25be4c16e00ffa4dea5e17db0979ccd88b6bea88 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/44e851cebb66ec166a571c7f25be4c16e00ffa4dea5e17db0979ccd88b6bea88 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(3) || value.Value != 0 {
-				// layer-obligation/v1/field-projection/566e271b71e6845c329e9cb8b9beea97f0711b6821c2ea59a6a3741ef8f2ee60 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/566e271b71e6845c329e9cb8b9beea97f0711b6821c2ea59a6a3741ef8f2ee60 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.Checked {
-				// layer-obligation/v1/field-projection/621cfa3235fd68077a62b1ca36c9f30887728cb3810cb2e4123b3c196aff8ecc explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/621cfa3235fd68077a62b1ca36c9f30887728cb3810cb2e4123b3c196aff8ecc drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(0) || value.Checkbox {
-				// layer-obligation/v1/field-projection/c8d01cd85f75ea28d68a62ef3eb92ac6db41e7315fdc432cfee7f7eb4586b6c3 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/c8d01cd85f75ea28d68a62ef3eb92ac6db41e7315fdc432cfee7f7eb4586b6c3 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := b.PutStringChecked(value.Num); err != nil {
 				return fmt.Errorf("encode field num: %w", err)
@@ -2197,7 +2197,7 @@ func layerEncodeWirecbb7a507BareBody(profile LayerProfile, value *tg.CommunityFu
 	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(3) || !value.NotifySettings.Zero() {
-				// layer-obligation/v1/field-projection/78c31e48c096aa8583a8cd0c74ba3719e0ca0d82a0c717eb172d5f77ea88bb0b explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/78c31e48c096aa8583a8cd0c74ba3719e0ca0d82a0c717eb172d5f77ea88bb0b drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.PeerLinkRequestsPending != 0 {

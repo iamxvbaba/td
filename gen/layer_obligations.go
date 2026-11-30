@@ -97,6 +97,10 @@ type LayerObligation struct {
 	// Resolution is copied from an exact matching policy entry. A zero Action
 	// means the obligation is unresolved.
 	Resolution LayerObligationResolution
+	// FromPolicy is true when Resolution was copied from an explicit policy
+	// entry rather than a generated default (for example the generic
+	// optional-field drop for canonical-to-profile field projections).
+	FromPolicy bool
 }
 
 // LayerObligationPolicyEntry resolves exactly one generated key.
@@ -688,6 +692,7 @@ func applyLayerObligationPolicy(obligations []LayerObligation, policy LayerOblig
 			}
 		}
 		obligations[obligationIndex].Resolution = entry.Resolution
+		obligations[obligationIndex].FromPolicy = true
 	}
 	return LayerObligationReport{Obligations: obligations}, nil
 }

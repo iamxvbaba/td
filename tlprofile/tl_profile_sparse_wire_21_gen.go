@@ -323,10 +323,10 @@ func layerEncodeWire5fb224d5BareBody(profile LayerProfile, value *tg.ChatAdminRi
 	case LayerProfile225:
 		{
 			if value.Flags.Has(19) || value.ManageLinkedPeers {
-				// layer-obligation/v1/field-projection/b052cddc49578cd5c78de2d284e932e2274c63ccb6e2c40f21eec3b9408f0cfd explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b052cddc49578cd5c78de2d284e932e2274c63ccb6e2c40f21eec3b9408f0cfd drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.ManageWelcomeMessages {
-				// layer-obligation/v1/field-projection/c79339ca8d41276e04506c3d630c5d73446ba0252367fe02d6f1373e625c9114 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/c79339ca8d41276e04506c3d630c5d73446ba0252367fe02d6f1373e625c9114 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ChangeInfo {
@@ -389,10 +389,10 @@ func layerEncodeWire5fb224d5BareBody(profile LayerProfile, value *tg.ChatAdminRi
 	case LayerProfile226, LayerProfile227:
 		{
 			if value.Flags.Has(20) || value.ManageWelcomeMessages {
-				// layer-obligation/v1/field-projection/729a9fcf360c397be6c760f700407d6b905b839de4508fb819894bf846540f9e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/729a9fcf360c397be6c760f700407d6b905b839de4508fb819894bf846540f9e drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.ManageLinkedPeers {
-				// layer-obligation/v1/field-projection/7b722e471aaac2c4660bfa3bb03b614d09fbbaf8756b1fae9a9bd8077bccabb0 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7b722e471aaac2c4660bfa3bb03b614d09fbbaf8756b1fae9a9bd8077bccabb0 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ChangeInfo {
@@ -455,7 +455,7 @@ func layerEncodeWire5fb224d5BareBody(profile LayerProfile, value *tg.ChatAdminRi
 	case LayerProfile228:
 		{
 			if value.Flags.Has(20) || value.ManageWelcomeMessages {
-				// layer-obligation/v1/field-projection/9d34e389fbb408d44f1edeb412580025ce19f7429ac4cfc91aecb23482766b90 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9d34e389fbb408d44f1edeb412580025ce19f7429ac4cfc91aecb23482766b90 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ChangeInfo {

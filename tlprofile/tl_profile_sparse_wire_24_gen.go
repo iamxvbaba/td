@@ -218,10 +218,10 @@ func layerEncodeWire11f812d8BareBody(profile LayerProfile, value *tg.ContactsSea
 	case LayerProfile225:
 		{
 			if value.Flags.Has(1) || value.Bots {
-				// layer-obligation/v1/field-projection/d0859dc17aa126f2d6f0829a1d3ee83045f1320a7e9740e1399a9c9c17d3013e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d0859dc17aa126f2d6f0829a1d3ee83045f1320a7e9740e1399a9c9c17d3013e drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(0) || value.Broadcasts {
-				// layer-obligation/v1/field-projection/f97fa8c8d268b723ac50d902a2239f19eea1b552fc58865ee478026cdf5139c4 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f97fa8c8d268b723ac50d902a2239f19eea1b552fc58865ee478026cdf5139c4 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := b.PutStringChecked(value.Q); err != nil {
 				return fmt.Errorf("encode field q: %w", err)
@@ -233,10 +233,10 @@ func layerEncodeWire11f812d8BareBody(profile LayerProfile, value *tg.ContactsSea
 	case LayerProfile226:
 		{
 			if value.Flags.Has(0) || value.Broadcasts {
-				// layer-obligation/v1/field-projection/7fa17ae62f629edad5a6a1b579eeff004a98a9195302882051d65f71fbf3ccc1 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7fa17ae62f629edad5a6a1b579eeff004a98a9195302882051d65f71fbf3ccc1 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.Bots {
-				// layer-obligation/v1/field-projection/e3d9131d19dddb1320d17a9affeb9e764f43c61f9aa79e42f42fcbb31201df74 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/e3d9131d19dddb1320d17a9affeb9e764f43c61f9aa79e42f42fcbb31201df74 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := b.PutStringChecked(value.Q); err != nil {
 				return fmt.Errorf("encode field q: %w", err)
@@ -377,7 +377,7 @@ func layerEncodeWire4d22ff98BareBody(profile LayerProfile, value *tg.WebViewResu
 	case LayerProfile225, LayerProfile226:
 		{
 			if value.Flags.Has(3) || value.SameOrigin {
-				// layer-obligation/v1/field-projection/2f651d9ca867d7506529ebc2b1b68bf186f5487525bd208d5614e80672b3b36b explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2f651d9ca867d7506529ebc2b1b68bf186f5487525bd208d5614e80672b3b36b drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.QueryID != 0 {
@@ -1397,7 +1397,7 @@ func layerEncodeWire9f120418BareBody(profile LayerProfile, value *tg.ChatBannedR
 	case LayerProfile225, LayerProfile226, LayerProfile227:
 		{
 			if value.Flags.Has(28) || value.ManageLinkedPeers {
-				// layer-obligation/v1/field-projection/f748ca9f49af3eacb9d54adba977f767489a25451f044bc939825615819f66e4 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f748ca9f49af3eacb9d54adba977f767489a25451f044bc939825615819f66e4 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ViewMessages {

@@ -45,10 +45,10 @@ func layerEncodeWire108d941fBareBody(profile LayerProfile, value *tg.UpdateChann
 	case LayerProfile225, LayerProfile229, LayerProfile231, LayerProfile232:
 		{
 			if value.Flags.Has(1) || value.LastMsgDate != 0 {
-				// layer-obligation/v1/field-projection/799a2dfce523dbf64986186e33b766669c3ad779a79413b48e6940b646b59e84 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/799a2dfce523dbf64986186e33b766669c3ad779a79413b48e6940b646b59e84 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.LastMsgID != 0 {
-				// layer-obligation/v1/field-projection/d43be797f9edb6711db6df9caf1a238dafc46ac6f1dfb0d5198587eee101348e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d43be797f9edb6711db6df9caf1a238dafc46ac6f1dfb0d5198587eee101348e drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Pts != 0 {
@@ -67,10 +67,10 @@ func layerEncodeWire108d941fBareBody(profile LayerProfile, value *tg.UpdateChann
 	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile230, LayerProfile233:
 		{
 			if value.Flags.Has(1) || value.LastMsgID != 0 {
-				// layer-obligation/v1/field-projection/2e544a4a8dc18319379d07c3113b6f2a9bebd0fa908ea6d39253c931daedc8af explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2e544a4a8dc18319379d07c3113b6f2a9bebd0fa908ea6d39253c931daedc8af drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.LastMsgDate != 0 {
-				// layer-obligation/v1/field-projection/b602edaf5b92b4ed97cc047dc98eb78ea54e779d67ecec66929f7edbc5033c93 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b602edaf5b92b4ed97cc047dc98eb78ea54e779d67ecec66929f7edbc5033c93 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Pts != 0 {

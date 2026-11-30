@@ -115,10 +115,10 @@ func layerEncodeWire1b97dd66BareBody(profile LayerProfile, value *tg.MessageRepl
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessageReplyHeader, Reason: "malformed canonical value: explicit flag has nil interface field quote_rich"}
 			}
 			if value.Flags.Has(14) || value.QuoteRich != nil {
-				// layer-obligation/v1/field-projection/06a9d3ea6a76c6b184670ef0d8b4bea44488f10a31ab603978c8df6e46fdd1b3 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/06a9d3ea6a76c6b184670ef0d8b4bea44488f10a31ab603978c8df6e46fdd1b3 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(13) || value.ReplyToEphemeral {
-				// layer-obligation/v1/field-projection/a6bb3e3763c1d000087dbfec845081d9e3a4d48f81ac9852e2c1c1dea200334a explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/a6bb3e3763c1d000087dbfec845081d9e3a4d48f81ac9852e2c1c1dea200334a drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(0) || value.ReplyToPeerID != nil)
@@ -318,10 +318,10 @@ func layerEncodeWire1b97dd66BareBody(profile LayerProfile, value *tg.MessageRepl
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessageReplyHeader, Reason: "malformed canonical value: explicit flag has nil interface field quote_rich"}
 			}
 			if value.Flags.Has(13) || value.ReplyToEphemeral {
-				// layer-obligation/v1/field-projection/7fb9338c3b72e55bda75f1861693abd848d22c3214da0c46b7a94a70e5d654a0 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7fb9338c3b72e55bda75f1861693abd848d22c3214da0c46b7a94a70e5d654a0 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(14) || value.QuoteRich != nil {
-				// layer-obligation/v1/field-projection/fd342e013dde8c8536d6c7ebf0ada1426bdef0d5ff30058b719bc78343ec57a1 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/fd342e013dde8c8536d6c7ebf0ada1426bdef0d5ff30058b719bc78343ec57a1 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(0) || value.ReplyToPeerID != nil)
@@ -521,7 +521,7 @@ func layerEncodeWire1b97dd66BareBody(profile LayerProfile, value *tg.MessageRepl
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeMessageReplyHeader, Reason: "malformed canonical value: explicit flag has nil interface field quote_rich"}
 			}
 			if value.Flags.Has(14) || value.QuoteRich != nil {
-				// layer-obligation/v1/field-projection/880016bea3590e6f5aa4e4bb3bf0e7534752483c2ed472c119b9af72af5bcf19 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/880016bea3590e6f5aa4e4bb3bf0e7534752483c2ed472c119b9af72af5bcf19 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(0) || value.ReplyToPeerID != nil)
@@ -1106,7 +1106,7 @@ func layerEncodeWire263d7c26BareBody(profile LayerProfile, value *tg.PageBlockBl
 	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228:
 		{
 			if value.Flags.Has(0) || value.Collapsed {
-				// layer-obligation/v1/field-projection/4c63dea88b7836a1e5ec49d3f5d7dab083e89b229af5bee7ff34e281df5f5568 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/4c63dea88b7836a1e5ec49d3f5d7dab083e89b229af5bee7ff34e281df5f5568 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := layerEncodeClassRichTextBody(profile, value.Text, b, state); err != nil {
 				return fmt.Errorf("encode field text: %w", err)

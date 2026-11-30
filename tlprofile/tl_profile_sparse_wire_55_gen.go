@@ -860,10 +860,10 @@ func layerEncodeWiref47741f7BareBody(profile LayerProfile, value *tg.PeerSetting
 	case LayerProfile225, LayerProfile227, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232:
 		{
 			if value.Flags.Has(20) || value.BotOwnerID != 0 {
-				// layer-obligation/v1/field-projection/36eccfd6696aa27c7f3ea9a328aa82b89f1073c715944dd9737df26e75f10639 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/36eccfd6696aa27c7f3ea9a328aa82b89f1073c715944dd9737df26e75f10639 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.BotInviterID != 0 {
-				// layer-obligation/v1/field-projection/a2068588613f5845266e17c44c577d77102a2c6269e9cdc7f599c775417af2e0 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/a2068588613f5845266e17c44c577d77102a2c6269e9cdc7f599c775417af2e0 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ReportSpam {
@@ -970,10 +970,10 @@ func layerEncodeWiref47741f7BareBody(profile LayerProfile, value *tg.PeerSetting
 	case LayerProfile226, LayerProfile228, LayerProfile233:
 		{
 			if value.Flags.Has(19) || value.BotInviterID != 0 {
-				// layer-obligation/v1/field-projection/6d6af362024d6107c19b881d7dd33ae2835f4df5c0f3bef1f4ff903629721dfb explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6d6af362024d6107c19b881d7dd33ae2835f4df5c0f3bef1f4ff903629721dfb drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.BotOwnerID != 0 {
-				// layer-obligation/v1/field-projection/d4487d7da8149e5d6dfc95ada8e51e7f4103b9871fd97707059a032d2d56c457 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d4487d7da8149e5d6dfc95ada8e51e7f4103b9871fd97707059a032d2d56c457 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ReportSpam {

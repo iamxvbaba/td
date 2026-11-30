@@ -136,13 +136,13 @@ func layerEncodeWire31774388BareBody(profile LayerProfile, value *tg.User, b *bi
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUser, Reason: "malformed canonical value: explicit flag has nil interface field profile_color"}
 			}
 			if value.Flags2.Has(22) || value.BotForumSidebar {
-				// layer-obligation/v1/field-projection/6fbbd8b2ac213b3418f11e46f98586064476283a83031cec1bb6686866faf658 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6fbbd8b2ac213b3418f11e46f98586064476283a83031cec1bb6686866faf658 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(20) || value.BotGuard {
-				// layer-obligation/v1/field-projection/988b6306c9968e926700f56f18fbbe3c0d60ab333a75a3cf32c7f5b3484bd583 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/988b6306c9968e926700f56f18fbbe3c0d60ab333a75a3cf32c7f5b3484bd583 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(21) || value.LinkedCommunityID != 0 {
-				// layer-obligation/v1/field-projection/fd7128acc71a209876471085f275e05aa493b1168783e414191269878fe33268 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/fd7128acc71a209876471085f275e05aa493b1168783e414191269878fe33268 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded11 *bin.Buffer
 			layerPresent13 := (value.Flags.Has(5) || value.Photo != nil)
@@ -591,10 +591,10 @@ func layerEncodeWire31774388BareBody(profile LayerProfile, value *tg.User, b *bi
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUser, Reason: "malformed canonical value: explicit flag has nil interface field profile_color"}
 			}
 			if value.Flags2.Has(22) || value.BotForumSidebar {
-				// layer-obligation/v1/field-projection/3a554319e7d5ea02b996bd4c8d6cd5577ea77443381875eb3930df5346006ef4 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/3a554319e7d5ea02b996bd4c8d6cd5577ea77443381875eb3930df5346006ef4 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(21) || value.LinkedCommunityID != 0 {
-				// layer-obligation/v1/field-projection/93bbab990d76b7315fe6ceb0b26f3a95f1a8e8595031226c83906478dd1ebd0d explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/93bbab990d76b7315fe6ceb0b26f3a95f1a8e8595031226c83906478dd1ebd0d drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded11 *bin.Buffer
 			layerPresent13 := (value.Flags.Has(5) || value.Photo != nil)
@@ -1046,10 +1046,10 @@ func layerEncodeWire31774388BareBody(profile LayerProfile, value *tg.User, b *bi
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUser, Reason: "malformed canonical value: explicit flag has nil interface field profile_color"}
 			}
 			if value.Flags2.Has(21) || value.LinkedCommunityID != 0 {
-				// layer-obligation/v1/field-projection/488c0a77fc17805bf781614537df1712d6358d6713298e1cf64f003287183869 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/488c0a77fc17805bf781614537df1712d6358d6713298e1cf64f003287183869 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(22) || value.BotForumSidebar {
-				// layer-obligation/v1/field-projection/645e6cee166738515b66a7f3c526bea8b15bcea9a6fc4d3117e213eb58cc55de explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/645e6cee166738515b66a7f3c526bea8b15bcea9a6fc4d3117e213eb58cc55de drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded11 *bin.Buffer
 			layerPresent13 := (value.Flags.Has(5) || value.Photo != nil)

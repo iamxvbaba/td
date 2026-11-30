@@ -397,7 +397,7 @@ func layerEncodeWire1b0c841aBareBody(profile LayerProfile, value *tg.DraftMessag
 	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(1) || !value.AiStyle.Zero() {
-				// layer-obligation/v1/field-projection/3f29a30ad37df6ccd3603196ffb4b575bfb1e625b18cd3fc53bd2a5e5367d009 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/3f29a30ad37df6ccd3603196ffb4b575bfb1e625b18cd3fc53bd2a5e5367d009 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Date != 0 {
@@ -729,7 +729,7 @@ func layerEncodeWire4bc6589aBareBody(profile LayerProfile, value *tg.MessagesSea
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticMethodMessagesSearchGlobal, Reason: "malformed canonical value: explicit flag has nil interface field community"}
 			}
 			if value.Flags.Has(4) || value.Community != nil {
-				// layer-obligation/v1/field-projection/0758dccddcfa47fd5b62f53f3adbe59190dca9a7d27c12f8e05e217ae4dd3626 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/0758dccddcfa47fd5b62f53f3adbe59190dca9a7d27c12f8e05e217ae4dd3626 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.FolderID != 0 {
@@ -973,7 +973,7 @@ func layerEncodeWire545cd15aBareBody(profile LayerProfile, value *tg.MessagesSen
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticMethodMessagesSendMessage, Reason: "malformed canonical value: explicit flag has nil interface field rich_message"}
 			}
 			if value.Flags.Has(23) || value.RichMessage != nil {
-				// layer-obligation/v1/field-projection/b3aad7dd4140d3609f215a2bfb1eb5f526cb71f096a3d402b5de53dfc7cd677a explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b3aad7dd4140d3609f215a2bfb1eb5f526cb71f096a3d402b5de53dfc7cd677a drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded9 *bin.Buffer
 			layerPresent11 := (value.Flags.Has(0) || value.ReplyTo != nil)

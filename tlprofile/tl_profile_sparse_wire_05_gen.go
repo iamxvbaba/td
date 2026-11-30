@@ -69,10 +69,10 @@ func layerEncodeWire06cbe645BareBody(profile LayerProfile, value *tg.UserFull, b
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUserFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(27) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/1513daf2e710985f8c182131d9c2b2a355d74d588b5b53bdf1f2c016e0b419c1 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/1513daf2e710985f8c182131d9c2b2a355d74d588b5b53bdf1f2c016e0b419c1 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(19) || !value.WalletCard.Zero() {
-				// layer-obligation/v1/field-projection/d8ce13412bed669462280da727a61fc943e93ef9c6c24eb6a3cb346338a2b15c explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d8ce13412bed669462280da727a61fc943e93ef9c6c24eb6a3cb346338a2b15c drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded26 *bin.Buffer
 			layerPresent28 := (value.Flags.Has(21) || value.PersonalPhoto != nil)
@@ -840,10 +840,10 @@ func layerEncodeWire06cbe645BareBody(profile LayerProfile, value *tg.UserFull, b
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUserFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(19) || !value.WalletCard.Zero() {
-				// layer-obligation/v1/field-projection/66d6ead9294262e787306e1f93293ef4c8b2c4c87754d5ec6bf22996fa765789 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/66d6ead9294262e787306e1f93293ef4c8b2c4c87754d5ec6bf22996fa765789 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(27) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/9ed869eb28f8efe6c9612ee4d083d426308fbca70a2295c6fd007f20110843b7 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9ed869eb28f8efe6c9612ee4d083d426308fbca70a2295c6fd007f20110843b7 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded26 *bin.Buffer
 			layerPresent28 := (value.Flags.Has(21) || value.PersonalPhoto != nil)
@@ -1611,10 +1611,10 @@ func layerEncodeWire06cbe645BareBody(profile LayerProfile, value *tg.UserFull, b
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUserFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(27) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/4e158f1c90d45bbaf024689c6d79ba597f6cc452c5fa517a4dfcd457d15bd7a9 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/4e158f1c90d45bbaf024689c6d79ba597f6cc452c5fa517a4dfcd457d15bd7a9 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(19) || !value.WalletCard.Zero() {
-				// layer-obligation/v1/field-projection/da005175355dc5304b92d46efd8b606e41240cfd4d36beb9ef27ba265c8ed99d explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/da005175355dc5304b92d46efd8b606e41240cfd4d36beb9ef27ba265c8ed99d drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded26 *bin.Buffer
 			layerPresent28 := (value.Flags.Has(21) || value.PersonalPhoto != nil)

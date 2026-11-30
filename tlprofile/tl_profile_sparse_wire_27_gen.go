@@ -151,7 +151,7 @@ func layerEncodeWire2633421bBareBody(profile LayerProfile, value *tg.ChatFull, b
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChatFull, Reason: "malformed canonical value: explicit flag has nil interface field available_reactions"}
 			}
 			if value.Flags.Has(21) || value.HasWelcomeMessages {
-				// layer-obligation/v1/field-projection/9613f2ac6db01e6483b6be9e096eebeee71633ced7a64ef90e26ce3bceca0b25 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9613f2ac6db01e6483b6be9e096eebeee71633ced7a64ef90e26ce3bceca0b25 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded11 *bin.Buffer
 			layerPresent13 := (value.Flags.Has(2) || value.ChatPhoto != nil)

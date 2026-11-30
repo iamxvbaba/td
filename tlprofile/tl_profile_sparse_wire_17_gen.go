@@ -2736,10 +2736,10 @@ func layerEncodeWiree2b23b51BareBody(profile LayerProfile, value *tg.InputSendMe
 	case LayerProfile227, LayerProfile228:
 		{
 			if value.Flags.Has(0) || value.CanStop {
-				// layer-obligation/v1/field-projection/d1a4bbe8e5daaa4321bbffa82635132bd69bd8d6193ef8ad09ca53f0d1aac034 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d1a4bbe8e5daaa4321bbffa82635132bd69bd8d6193ef8ad09ca53f0d1aac034 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.KeepOnStop {
-				// layer-obligation/v1/field-projection/ffc432ebd534501ed489c2da21ae3b0c62e215a27038f596987d6465d9e18231 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ffc432ebd534501ed489c2da21ae3b0c62e215a27038f596987d6465d9e18231 drops this field in the exact profile (the reviewed layer default).
 			}
 			b.PutLong(value.RandomID)
 			if err := layerEncodeClassInputRichMessageBody(profile, value.RichMessage, b, state); err != nil {

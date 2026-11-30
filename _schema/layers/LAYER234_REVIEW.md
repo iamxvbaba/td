@@ -39,7 +39,11 @@ moves to 234; exact profiles 225–233 remain generated.
 
 Three constructors keep their wire ID and only add optional flags; the other
 seventeen are retagged and gain optional flags or lists. No field is removed or
-retyped, and no `Update` constructor is added in this layer.
+retyped, and no `Update` constructor is added in this layer. Reusing an ID is
+safe for the three same-ID constructors because each already carries a `flags:#`
+word and every added member is optional (`?`-gated): a historical reader ignores
+the unknown flag bits and keeps its own body, and the sparse codec enforces the
+same by projecting the added bit away for 225–233.
 
 ## Added definitions
 
@@ -131,6 +135,9 @@ On Windows/amd64, Go 1.27.3:
   and 398 unprofiled wrapper invariants.
 - `go test ./... -count=1` and `go vet ./gen/... ./cmd/gotdgen ./tlprofile`
   pass, including the updated layer tests.
+- Field-projection drop annotations now name their source (`the layer policy`
+  vs `the reviewed layer default`) so a generic-default key is not misread as an
+  explicit policy entry.
 
 As with the Layer 233 import, the Windows checkout had a CRLF `gen/_template`,
 so `go/printer` skipped doc-comment reformatting and the generated comment

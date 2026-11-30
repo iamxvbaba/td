@@ -1507,7 +1507,7 @@ func layerEncodeWirecc1a241eBareBody(profile LayerProfile, value *tg.Config, b *
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeConfig, Reason: "malformed canonical value: explicit flag has nil interface field reactions_default"}
 			}
 			if value.Flags.Has(17) || value.FpnvAllowed {
-				// layer-obligation/v1/field-projection/efda921f022dc29b5f9947706ee1b288fbb365e02a07375e8b80e3ca3fe6d00b explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/efda921f022dc29b5f9947706ee1b288fbb365e02a07375e8b80e3ca3fe6d00b drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded4 *bin.Buffer
 			layerPresent6 := (value.Flags.Has(15) || value.ReactionsDefault != nil)

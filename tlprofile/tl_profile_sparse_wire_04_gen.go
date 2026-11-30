@@ -45,7 +45,7 @@ func layerEncodeWire0e6e47c4BareBody(profile LayerProfile, value *tg.PageBlockBl
 	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(0) || value.Collapsed {
-				// layer-obligation/v1/field-projection/079308fd671e139ac9955dc4fbddde088f9234d3122132ab2f84e717bc4d35d9 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/079308fd671e139ac9955dc4fbddde088f9234d3122132ab2f84e717bc4d35d9 drops this field in the exact profile (the reviewed layer default).
 			}
 			if len(value.Blocks) > layerCodecMaxVectorElements {
 				return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}

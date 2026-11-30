@@ -551,7 +551,7 @@ func layerEncodeWirea4bcc6feBareBody(profile LayerProfile, value *tg.UpdatesChan
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUpdatesChannelDifferenceTooLong, Reason: "malformed canonical value: explicit flag has nil interface field topics"}
 			}
 			if value.Flags.Has(2) || value.Topics != nil {
-				// layer-obligation/v1/field-projection/906e40c0ba0916ebe3fae13e6c36a0957e63b5c0c61232a7d878d58e57bd83e7 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/906e40c0ba0916ebe3fae13e6c36a0957e63b5c0c61232a7d878d58e57bd83e7 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Final {

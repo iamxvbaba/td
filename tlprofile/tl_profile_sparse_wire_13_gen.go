@@ -1157,19 +1157,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/2c1e0236c4bdf23432b3a63bcb3868a6f81483314999483c808b3bf38e270c5e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2c1e0236c4bdf23432b3a63bcb3868a6f81483314999483c808b3bf38e270c5e drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/6a9a7069492d7fb58709b3e4c9113b1dabe00454e49fb42f21971b6d12938b84 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6a9a7069492d7fb58709b3e4c9113b1dabe00454e49fb42f21971b6d12938b84 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/7a284fe0f0e9865ecf9c2de4f2afe9443accfd9bca789a3b76fac0d80cc4f940 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7a284fe0f0e9865ecf9c2de4f2afe9443accfd9bca789a3b76fac0d80cc4f940 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/b73029350310ef8e1e066484a28c9aee44f630eb5b15eeb97df80fcfae052b22 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b73029350310ef8e1e066484a28c9aee44f630eb5b15eeb97df80fcfae052b22 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/f84e93a2f9829a2296f41062d778e39a8b23d47bfd0000ccfc6bb9b963ed9c83 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f84e93a2f9829a2296f41062d778e39a8b23d47bfd0000ccfc6bb9b963ed9c83 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -1480,19 +1480,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/0b3f2884d9342ff88ad003a0dcc7383a1b09ca82633c114226d7a658d37ba8bd explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/0b3f2884d9342ff88ad003a0dcc7383a1b09ca82633c114226d7a658d37ba8bd drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/12afc5bc31fd566a3ec17b0a1ad41e4e905ae3fd98af8a0ea9ea60e3a68a93e6 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/12afc5bc31fd566a3ec17b0a1ad41e4e905ae3fd98af8a0ea9ea60e3a68a93e6 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/6e07e24a8b12ab2aafcdbb9d8e897e1174736f9517b43915fa549289d45b0747 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6e07e24a8b12ab2aafcdbb9d8e897e1174736f9517b43915fa549289d45b0747 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/ba7f7fc94139e31e71ca57d91b7d2372358da9fc4a462b7269c67ceddef490c4 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ba7f7fc94139e31e71ca57d91b7d2372358da9fc4a462b7269c67ceddef490c4 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/c4d6a4deb22fd77457b9e521c63fb351f9fa930f0cde84393c4039a662d17057 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/c4d6a4deb22fd77457b9e521c63fb351f9fa930f0cde84393c4039a662d17057 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -1803,19 +1803,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/6c5aa1777545986805dbe4172d0f21cfa1680500596f145a9b5617e6dc350c0c explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6c5aa1777545986805dbe4172d0f21cfa1680500596f145a9b5617e6dc350c0c drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/85fa68279dd762bba00372047d10ef921c2b2a679eabb8520ed2b4bebfefe943 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/85fa68279dd762bba00372047d10ef921c2b2a679eabb8520ed2b4bebfefe943 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/9ef63170ccaa4488fd8a7b519b8a5aa8b12eed0f158b3768589306eed9d358bc explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9ef63170ccaa4488fd8a7b519b8a5aa8b12eed0f158b3768589306eed9d358bc drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/de56995f54d956a01f81a6bdc0e8c3574736fd9333c1b359bd71536664dd26c5 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/de56995f54d956a01f81a6bdc0e8c3574736fd9333c1b359bd71536664dd26c5 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/f909671e7aaaf6c1f66c0d017fcc722d67fc7336b037b2bcf66163116e3152f5 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f909671e7aaaf6c1f66c0d017fcc722d67fc7336b037b2bcf66163116e3152f5 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -2126,19 +2126,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/05eb83b7d2643b51a690c8cd6d29d61871be39f525583d06550f2e5ac7984d79 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/05eb83b7d2643b51a690c8cd6d29d61871be39f525583d06550f2e5ac7984d79 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/370b977872276b829e993fa283f8afae7dbfe91a7a9b23acb7cfa282c5446c46 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/370b977872276b829e993fa283f8afae7dbfe91a7a9b23acb7cfa282c5446c46 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/57a965632601efae0aa382366075deb5489d44baf8618efda38a3280e08c4947 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/57a965632601efae0aa382366075deb5489d44baf8618efda38a3280e08c4947 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/76575910d8dca0e86d995efac9314a36791db73b68621c14ff622f8f4534ceed explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/76575910d8dca0e86d995efac9314a36791db73b68621c14ff622f8f4534ceed drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/808f9747343c98b9ac1db972382793d7e5d827a3fff0f72bc6cb59b2c291075e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/808f9747343c98b9ac1db972382793d7e5d827a3fff0f72bc6cb59b2c291075e drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -2449,19 +2449,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/15ea3060bd57e9897ba66a559c25d8ada89c83a43b0bb9dd048e4f756e4da382 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/15ea3060bd57e9897ba66a559c25d8ada89c83a43b0bb9dd048e4f756e4da382 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/513e4d35258956deba96f007612a4561724efbc463d90abb4c08a6906bbafae0 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/513e4d35258956deba96f007612a4561724efbc463d90abb4c08a6906bbafae0 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/6c421a406a1865805798e67494c23f6e6cf7ef155dbb1896fdff9d155fb245f2 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6c421a406a1865805798e67494c23f6e6cf7ef155dbb1896fdff9d155fb245f2 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/79e4df1b63fa344d3b3ac3b653106414a280baccde3c88811cf3ece56b489376 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/79e4df1b63fa344d3b3ac3b653106414a280baccde3c88811cf3ece56b489376 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/b746da40940b11bffe389db5fd31d1276501ac0d2e2ad79eaec41bf96bd74c8f explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b746da40940b11bffe389db5fd31d1276501ac0d2e2ad79eaec41bf96bd74c8f drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -2772,19 +2772,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/2ba7427bb6a75d630307ef135895aebade5cb70d874acad8064028215366a822 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2ba7427bb6a75d630307ef135895aebade5cb70d874acad8064028215366a822 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/7a02aeea055be1ba317fc0d312c9093cffb2588e6c9a402e226877b897616249 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/7a02aeea055be1ba317fc0d312c9093cffb2588e6c9a402e226877b897616249 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/9c40c302eb9c52980a1ace2a033d406424572deed88f5da1e22fb617820a3620 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9c40c302eb9c52980a1ace2a033d406424572deed88f5da1e22fb617820a3620 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/afe07b0501effaccc9ae095d7533c4f43479e0adca9860edbae0b24abd69cba4 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/afe07b0501effaccc9ae095d7533c4f43479e0adca9860edbae0b24abd69cba4 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/d02dd089d1ed0e7e505cc2170784692a3dbc8abaa03ef66cd2da10c2a7b0db75 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/d02dd089d1ed0e7e505cc2170784692a3dbc8abaa03ef66cd2da10c2a7b0db75 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -3095,19 +3095,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/10a73a3bd97fcfbad694517fd2cf8d879613686880432a301fb3383b2da72d54 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/10a73a3bd97fcfbad694517fd2cf8d879613686880432a301fb3383b2da72d54 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/600e96133d37955d1649a0d2c327f3f5ceaeb846ad73218b09bbebb59fe87161 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/600e96133d37955d1649a0d2c327f3f5ceaeb846ad73218b09bbebb59fe87161 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/95af23968be5a227f218e5462bc3a5da176f740e37a7fd7ee5b4fee7564eaa23 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/95af23968be5a227f218e5462bc3a5da176f740e37a7fd7ee5b4fee7564eaa23 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/bfe1b97f4d8a2f5e11322e1a2302709205cf74a6c949524295708fab717710cf explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/bfe1b97f4d8a2f5e11322e1a2302709205cf74a6c949524295708fab717710cf drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/cc3533f2077909e4be5d172cb51310bd6d899ee4ce87d5b6874d1bcec23c4e72 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/cc3533f2077909e4be5d172cb51310bd6d899ee4ce87d5b6874d1bcec23c4e72 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -3418,19 +3418,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/5d258d84b85590af7f7a686c0894dc54f9094a8dcb2a075bdfa071413d68f12a explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/5d258d84b85590af7f7a686c0894dc54f9094a8dcb2a075bdfa071413d68f12a drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/6f82ce34152ff4e9510e155548eb0ef9d287985d4538ecb45afa16cbc5e245bc explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/6f82ce34152ff4e9510e155548eb0ef9d287985d4538ecb45afa16cbc5e245bc drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/870659c81a175b482d81b134b3f55cd87a6cf0d0fa10273328847d4b67374f4e explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/870659c81a175b482d81b134b3f55cd87a6cf0d0fa10273328847d4b67374f4e drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/b00ae1fffa57f297d8560b3bbd617b8e3f64ffec2540083131e7b5be0bed4d67 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/b00ae1fffa57f297d8560b3bbd617b8e3f64ffec2540083131e7b5be0bed4d67 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/ffcd371ab355df6c419b52da78d9e741a000fab3eef8124db394f3039c28e944 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ffcd371ab355df6c419b52da78d9e741a000fab3eef8124db394f3039c28e944 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -3741,19 +3741,19 @@ func layerEncodeWire85f0a9cdBareBody(profile LayerProfile, value *tg.StarGiftUni
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeStarGiftUnique, Reason: "malformed canonical value: explicit flag has nil interface field host_id"}
 			}
 			if value.Flags.Has(20) || value.FeeBps != 0 {
-				// layer-obligation/v1/field-projection/1620d1876ff977e7b9f3c818562965e861151373a98637d4c8c7e2daf7c63099 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/1620d1876ff977e7b9f3c818562965e861151373a98637d4c8c7e2daf7c63099 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(17) || value.OnchainSale {
-				// layer-obligation/v1/field-projection/5ec1674f16acf514c92eecc6f89a7459c9a741f4c8781a2d7ce8afc1c959f112 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/5ec1674f16acf514c92eecc6f89a7459c9a741f4c8781a2d7ce8afc1c959f112 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(19) || value.FixedSale {
-				// layer-obligation/v1/field-projection/97d87a524ca352a79c34ce967139176b38e079b928163c26bb18d333eb2ee3f2 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/97d87a524ca352a79c34ce967139176b38e079b928163c26bb18d333eb2ee3f2 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(21) || value.MySale {
-				// layer-obligation/v1/field-projection/a279eac0a4cf140f6d5ce38bdeb1d1491f6fa1a054833b4c93578bd667ab9520 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/a279eac0a4cf140f6d5ce38bdeb1d1491f6fa1a054833b4c93578bd667ab9520 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(18) || value.OfferMinAmount != 0 {
-				// layer-obligation/v1/field-projection/ae1ea8854aa3176c096481a1d2097733ff3cb3d79a7048059b97ef0642f552ed explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/ae1ea8854aa3176c096481a1d2097733ff3cb3d79a7048059b97ef0642f552ed drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded10 *bin.Buffer
 			layerPresent12 := (value.Flags.Has(0) || value.OwnerID != nil)
@@ -5167,10 +5167,10 @@ func layerEncodeWireb92fb6cdBareBody(profile LayerProfile, value *tg.PageListIte
 	case LayerProfile225:
 		{
 			if value.Flags.Has(1) || value.Checked {
-				// layer-obligation/v1/field-projection/36c44ad75aeda6ed65a46b88667095d60b830f3cad88a5799b3202091fc17ecf explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/36c44ad75aeda6ed65a46b88667095d60b830f3cad88a5799b3202091fc17ecf drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(0) || value.Checkbox {
-				// layer-obligation/v1/field-projection/e69cd89ccea8bb2090cb9447fe90a3f5647884814475d066ecc51e030522d4bc explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/e69cd89ccea8bb2090cb9447fe90a3f5647884814475d066ecc51e030522d4bc drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := layerEncodeClassRichTextBody(profile, value.Text, b, state); err != nil {
 				return fmt.Errorf("encode field text: %w", err)
@@ -5181,10 +5181,10 @@ func layerEncodeWireb92fb6cdBareBody(profile LayerProfile, value *tg.PageListIte
 	case LayerProfile226:
 		{
 			if value.Flags.Has(0) || value.Checkbox {
-				// layer-obligation/v1/field-projection/2bcbb4060d8d3a42e67418e03a2f48593232c6ac47ac58115cc1b578f0bf92e9 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/2bcbb4060d8d3a42e67418e03a2f48593232c6ac47ac58115cc1b578f0bf92e9 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(1) || value.Checked {
-				// layer-obligation/v1/field-projection/c3685c31b4d28f4a50488eebb0101f202fd111a3a0c553417fcadb3953ed7306 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/c3685c31b4d28f4a50488eebb0101f202fd111a3a0c553417fcadb3953ed7306 drops this field in the exact profile (the reviewed layer default).
 			}
 			if err := layerEncodeClassRichTextBody(profile, value.Text, b, state); err != nil {
 				return fmt.Errorf("encode field text: %w", err)

@@ -450,7 +450,7 @@ func layerEncodeWire367617d3BareBody(profile LayerProfile, value *tg.MessagesFor
 	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(1) || value.TopIcons != nil {
-				// layer-obligation/v1/field-projection/f64f64f56da0835aedceaafc451587816a55c00ba7f96f688e19efcbc71dc5cc explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f64f64f56da0835aedceaafc451587816a55c00ba7f96f688e19efcbc71dc5cc drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.OrderByCreateDate {

@@ -1624,7 +1624,7 @@ func layerEncodeWirea8fb1981BareBody(profile LayerProfile, value *tg.UpdatesDiff
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUpdatesDifferenceSlice, Reason: "malformed canonical value: explicit flag has nil interface field topics"}
 			}
 			if value.Flags.Has(0) || value.Topics != nil {
-				// layer-obligation/v1/field-projection/f1fa926e5cdaf10d19dba6124e931c61cdbab85146651101db95bfcf8a14fe88 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/f1fa926e5cdaf10d19dba6124e931c61cdbab85146651101db95bfcf8a14fe88 drops this field in the exact profile (the reviewed layer default).
 			}
 			if len(value.NewMessages) > layerCodecMaxVectorElements {
 				return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}

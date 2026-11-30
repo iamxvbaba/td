@@ -871,7 +871,7 @@ func layerEncodeWire83557dbaBareBody(profile LayerProfile, value *tg.MessagesEdi
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticMethodMessagesEditInlineBotMessage, Reason: "malformed canonical value: explicit flag has nil interface field rich_message"}
 			}
 			if value.Flags.Has(23) || value.RichMessage != nil {
-				// layer-obligation/v1/field-projection/35c49119db2c99deb477177f1d3c729869af183acb1d2b060b243826db725f31 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/35c49119db2c99deb477177f1d3c729869af183acb1d2b060b243826db725f31 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded6 *bin.Buffer
 			layerPresent8 := (value.Flags.Has(14) || value.Media != nil)
@@ -1312,10 +1312,10 @@ func layerEncodeWirea04e8d3aBareBody(profile LayerProfile, value *tg.ChannelFull
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannelFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(24) || value.HasWelcomeMessages {
-				// layer-obligation/v1/field-projection/3252645919124aca270b5b6fd83f3c119a554e94382c364396717a5048bcc38a explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/3252645919124aca270b5b6fd83f3c119a554e94382c364396717a5048bcc38a drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(25) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/fb0e9fc6df94c6598b2591494005610774f65008afd9c438bbbd0d6592707afd explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/fb0e9fc6df94c6598b2591494005610774f65008afd9c438bbbd0d6592707afd drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded19 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(23) || value.ExportedInvite != nil)
@@ -1964,10 +1964,10 @@ func layerEncodeWirea04e8d3aBareBody(profile LayerProfile, value *tg.ChannelFull
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannelFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(25) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/af93a8bf01eb01b9397bece561023252bb5c457382eadb32e3ad8e4221ca9c90 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/af93a8bf01eb01b9397bece561023252bb5c457382eadb32e3ad8e4221ca9c90 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags2.Has(24) || value.HasWelcomeMessages {
-				// layer-obligation/v1/field-projection/bf09f1295e08040902607f5682b06cee09665cb0e9d0d7205aedb51f9faf04c6 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/bf09f1295e08040902607f5682b06cee09665cb0e9d0d7205aedb51f9faf04c6 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded19 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(23) || value.ExportedInvite != nil)
@@ -2616,7 +2616,7 @@ func layerEncodeWirea04e8d3aBareBody(profile LayerProfile, value *tg.ChannelFull
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannelFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(25) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/9344cace1cb18d6651bf7507acc1d98a796162d869d7b58b33bc09a564742073 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/9344cace1cb18d6651bf7507acc1d98a796162d869d7b58b33bc09a564742073 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded19 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(23) || value.ExportedInvite != nil)
@@ -3268,7 +3268,7 @@ func layerEncodeWirea04e8d3aBareBody(profile LayerProfile, value *tg.ChannelFull
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeChannelFull, Reason: "malformed canonical value: explicit flag has nil interface field share_theme"}
 			}
 			if value.Flags2.Has(25) || value.ShareTheme != nil {
-				// layer-obligation/v1/field-projection/017432d0372d039e9efce8792a98fce9c438cc0de9846bb1ac128a61486748d9 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/017432d0372d039e9efce8792a98fce9c438cc0de9846bb1ac128a61486748d9 drops this field in the exact profile (the reviewed layer default).
 			}
 			var layerEncoded19 *bin.Buffer
 			layerPresent21 := (value.Flags.Has(23) || value.ExportedInvite != nil)

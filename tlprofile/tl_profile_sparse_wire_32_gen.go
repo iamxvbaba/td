@@ -30,7 +30,7 @@ func layerEncodeWire00f49ca0BareBody(profile LayerProfile, value *tg.UpdatesDiff
 				return &LayerCodecError{Operation: "encode", Profile: profile, Semantic: LayerSemanticTypeUpdatesDifference, Reason: "malformed canonical value: explicit flag has nil interface field topics"}
 			}
 			if value.Flags.Has(0) || value.Topics != nil {
-				// layer-obligation/v1/field-projection/1409e3f009c7219b9373431dcccae00231ac209efaaebda1ca52c9a80c92a8e8 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/1409e3f009c7219b9373431dcccae00231ac209efaaebda1ca52c9a80c92a8e8 drops this field in the exact profile (the reviewed layer default).
 			}
 			if len(value.NewMessages) > layerCodecMaxVectorElements {
 				return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}
@@ -410,7 +410,7 @@ func layerEncodeWire1759c560BareBody(profile LayerProfile, value *tg.PageBlockPh
 	case LayerProfile225, LayerProfile226:
 		{
 			if value.Flags.Has(1) || value.Spoiler {
-				// layer-obligation/v1/field-projection/015932d3bead825950a0abcf25aa483f33fce6c096473ebdda93b81614cd7f82 explicitly permits dropping this field in the exact profile.
+				// layer-obligation/v1/field-projection/015932d3bead825950a0abcf25aa483f33fce6c096473ebdda93b81614cd7f82 drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if (value.Flags.Has(0) || value.URL != "") || (value.Flags.Has(0) || value.WebpageID != 0) {
