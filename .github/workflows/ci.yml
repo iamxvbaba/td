@@ -12,9 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Cover supported Go versions on Linux and portability once per
-        # non-Linux OS. A Cartesian Go x OS matrix only repeats the generated
-        # model suite and makes a cold macOS build take over an hour.
+        # Cover supported Go versions on Linux and run each non-Linux OS leg
+        # natively. The macOS runner is Apple silicon, so pinning amd64 there
+        # cross-compiled with cgo and executed every binary under Rosetta 2,
+        # turning a cold build into a multi-hour job. A Cartesian Go x OS
+        # matrix only repeats the generated model suite without adding
+        # coverage.
         include:
           - arch: amd64
             runner: ubuntu-latest
@@ -26,7 +29,7 @@ jobs:
             go: "stable"
             flags: ""
 
-          - arch: amd64
+          - arch: arm64
             runner: macos-latest
             go: "oldstable"
             flags: ""
