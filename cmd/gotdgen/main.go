@@ -2,6 +2,7 @@
 package main
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
 	"go/format"
@@ -29,7 +30,7 @@ func (t *formattedSource) WriteFile(name string, content []byte) error {
 	}
 	out := content
 	if t.Format {
-		buf, err := format.Source(content)
+		buf, err := formatSourceCanonical(content)
 		if err != nil {
 			return err
 		}
@@ -37,6 +38,48 @@ func (t *formattedSource) WriteFile(name string, content []byte) error {
 	}
 	t.files[name] = append([]byte(nil), out...)
 	return nil
+}
+
+// formatSourceCanonical renders content in the repository's canonical generated
+// form. go/format.Source is not idempotent for doc comments: a single pass can
+// leave the templates' link lists, numbered references and indented examples in
+// their raw layout. The committed generated files are the stable fixpoint, so
+// sources carrying those sections are formatted until the result stops
+// changing. Files without such sections (notably the tlprofile sidecar) are
+// formatted once, keeping the extra cost off the largest generated inputs.
+func formatSourceCanonical(content []byte) ([]byte, error) {
+	out, err := format.Source(content)
+	if err != nil {
+		return nil, err
+	}
+	if !hasReflowableDocComment(out) {
+		return out, nil
+	}
+	for i := 0; i < 3; i++ {
+		next, err := format.Source(out)
+		if err != nil {
+			return nil, err
+		}
+		if bytes.Equal(next, out) {
+			break
+		}
+		out = next
+	}
+	return out, nil
+}
+
+func hasReflowableDocComment(source []byte) bool {
+	for _, marker := range [][]byte{
+		[]byte("Possible errors:"),
+		[]byte("Links:"),
+		[]byte("Constructors:"),
+		[]byte("Example:"),
+	} {
+		if bytes.Contains(source, marker) {
+			return true
+		}
+	}
+	return false
 }
 
 // Commit writes only after every template has rendered and formatted

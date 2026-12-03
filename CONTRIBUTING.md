@@ -62,6 +62,14 @@ $ make download_schema generate
 Please don't do it too early, because it is possible to have multiple versions of
 layers.
 
+`gotdgen` writes generated files in the canonical `gofmt` form, so a plain
+`go generate` is enough: do not add a manual `gofmt`/`go fmt` step after it.
+Running the formatter over the whole module reformats hand-written files whose
+layout differs from the committed baseline and pollutes the diff. If generated
+output differs from the baseline by doc-comment whitespace, that is a generator
+bug — fix `formatSourceCanonical` in `cmd/gotdgen` rather than reformatting the
+tree by hand.
+
 ## Fuzzing
 
 This project uses fuzzing to increase overall stability and decrease
