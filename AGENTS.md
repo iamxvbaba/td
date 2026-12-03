@@ -288,8 +288,13 @@ go vet ./gen/... ./cmd/gotdgen ./tlprofile
 git diff --check
 ```
 
-CI runs `go test --timeout 25m ./...` (not `make check_generated`), but keep the
-generated tree reproducible anyway. Commit with a Conventional Commit such as
+CI runs the full `go test ./...` suite (not `make check_generated`), but keep the
+generated tree reproducible anyway. The `gen` suite builds a model per exact
+profile, so it scales with the layer window: a `-race` run that was ~21m at ten
+profiles exceeds the old budget at twelve. The `test` job's `--timeout` is
+per-matrix in `.github/workflows/ci.yml`; if the `-race` job times out, raise
+its `timeout` (`-race` needs roughly 3× the plain run). Commit with a
+Conventional Commit such as
 `feat(protocol): upgrade canonical schema to Layer NNN`, one focused PR. The
 commit body records provenance (commit, blob, SHA-256), the changed constructors,
 the compatibility decisions, and the re-measured budgets.
