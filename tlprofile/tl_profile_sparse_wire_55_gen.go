@@ -35,7 +35,7 @@ func layerEncodeWire1b3f4df7BareBody(profile LayerProfile, value *tg.UpdateEditC
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			if err := layerEncodeClassMessageBody(profile, value.Message, b, state); err != nil {
 				return fmt.Errorf("encode field message: %w", err)
@@ -52,7 +52,7 @@ func layerEncodeWire1b3f4df7BareBody(profile LayerProfile, value *tg.UpdateEditC
 
 func layerDecodeWire1b3f4df7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateEditChannelMessage, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeUpdateEditChannelMessage, WireID: 0x1b3f4df7, Reason: "wire ID is unavailable in exact profile"}
@@ -74,7 +74,7 @@ func layerDecodeWire1b3f4df7Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.UpdateEditChannelMessage)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var layerDecoded2 tg.MessageClass
 			layerClass3, err := layerDecodeClassMessage(profile, b, state)
@@ -299,7 +299,7 @@ func layerEncodeWire3b1adf37BareBody(profile LayerProfile, value *tg.MessagesReo
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Force {
@@ -348,7 +348,7 @@ func layerEncodeWire3b1adf37BareBody(profile LayerProfile, value *tg.MessagesReo
 
 func layerDecodeWire3b1adf37(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.MessagesReorderPinnedDialogsRequest, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticMethodMessagesReorderPinnedDialogs, WireID: 0x3b1adf37, Reason: "wire ID is unavailable in exact profile"}
@@ -370,7 +370,7 @@ func layerDecodeWire3b1adf37Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.MessagesReorderPinnedDialogsRequest)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -494,6 +494,24 @@ func layerEncodeWire82f9c2b7BareBody(profile LayerProfile, value *tg.PaymentsSta
 }
 
 // Canonical-direct exact wire; the scanner has validated its transitive graph.
+func layerEncodeWire9f7783f7Bare(profile LayerProfile, value *tg.WalletTransactionPeerStaking, b *bin.Buffer, state *layerCodecState) error {
+	if value == nil {
+		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeWalletTransactionPeerStaking, WireID: 0x9f7783f7, Reason: "nil canonical value"}
+	}
+	return value.EncodeBare(b)
+}
+func layerEncodeWire9f7783f7BareBody(profile LayerProfile, value *tg.WalletTransactionPeerStaking, b *bin.Buffer, state *layerCodecState) error {
+	return layerEncodeWire9f7783f7Bare(profile, value, b, state)
+}
+func layerDecodeWire9f7783f7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.WalletTransactionPeerStaking, error) {
+	value := new(tg.WalletTransactionPeerStaking)
+	if err := value.Decode(b); err != nil {
+		return nil, err
+	}
+	return value, nil
+}
+
+// Canonical-direct exact wire; the scanner has validated its transitive graph.
 func layerEncodeWirea0624cf7Bare(profile LayerProfile, value *tg.BusinessBotRights, b *bin.Buffer, state *layerCodecState) error {
 	if value == nil {
 		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeBusinessBotRights, WireID: 0xa0624cf7, Reason: "nil canonical value"}
@@ -554,7 +572,7 @@ func layerEncodeWiree2de7737BareBody(profile LayerProfile, value *tg.StoriesFoun
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.NextOffset != "" {
@@ -667,7 +685,7 @@ func layerEncodeWiree2de7737BareBody(profile LayerProfile, value *tg.StoriesFoun
 
 func layerDecodeWiree2de7737(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.StoriesFoundStories, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeStoriesFoundStories, WireID: 0xe2de7737, Reason: "wire ID is unavailable in exact profile"}
@@ -689,7 +707,7 @@ func layerDecodeWiree2de7737Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.StoriesFoundStories)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -857,13 +875,16 @@ func layerEncodeWiref47741f7BareBody(profile LayerProfile, value *tg.PeerSetting
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile227, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232:
+	case LayerProfile225:
 		{
-			if value.Flags.Has(20) || value.BotOwnerID != 0 {
-				// layer-obligation/v1/field-projection/36eccfd6696aa27c7f3ea9a328aa82b89f1073c715944dd9737df26e75f10639 drops this field in the exact profile (the reviewed layer default).
-			}
 			if value.Flags.Has(19) || value.BotInviterID != 0 {
-				// layer-obligation/v1/field-projection/a2068588613f5845266e17c44c577d77102a2c6269e9cdc7f599c775417af2e0 drops this field in the exact profile (the reviewed layer default).
+				// layer-obligation/v1/field-projection/0b750bbeedde52eea44418095cb57084180f3d7c34a2ab936ec723ffbdc288ff drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/2f50eb72a038b6290d4cd5facb91c38a04f4cd1a9b5e4226a38164d3ede44cdc drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/d572b644e350cd82690bf64557f16f92866a91bd448279d77931e308801c73fa drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ReportSpam {
@@ -967,13 +988,468 @@ func layerEncodeWiref47741f7BareBody(profile LayerProfile, value *tg.PeerSetting
 			return nil
 
 		}
-	case LayerProfile226, LayerProfile228, LayerProfile233:
+	case LayerProfile226:
+		{
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/17651569d8b6b0735e6b1e9169eb3749fdd15ff926d02ca5df4dba1f4e93269d drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/2e6f2a3bdf0baf543dc0c9c6e501d8d52367dee692de8423a9c4f0297fa1cd98 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/a76b9a200a321f0b1bf757774d8f50c94ed53bc20bcd7da09321486ef56f7ffa drops this field in the exact profile (the reviewed layer default).
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	case LayerProfile227, LayerProfile230:
+		{
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/11846e9fc407bd507cb5eaae5feb18703e9d717cd11975984c0d8533b316eb39 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/2893ca928248997e4a1919566ea53dcb2c5b898dcc367f4cf5a95f0144ba0ad9 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/b6c86d8d8034d4dc96a03ed9f4cd21ab951cc2504de0015bf1f239dc59824a1f drops this field in the exact profile (the reviewed layer default).
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	case LayerProfile228, LayerProfile232, LayerProfile233:
 		{
 			if value.Flags.Has(19) || value.BotInviterID != 0 {
-				// layer-obligation/v1/field-projection/6d6af362024d6107c19b881d7dd33ae2835f4df5c0f3bef1f4ff903629721dfb drops this field in the exact profile (the reviewed layer default).
+				// layer-obligation/v1/field-projection/10adae5498dcfade8e3df06a2fc87f745ceb982693182c7f5affad4f7bf9fd07 drops this field in the exact profile (the reviewed layer default).
 			}
 			if value.Flags.Has(20) || value.BotOwnerID != 0 {
-				// layer-obligation/v1/field-projection/d4487d7da8149e5d6dfc95ada8e51e7f4103b9871fd97707059a032d2d56c457 drops this field in the exact profile (the reviewed layer default).
+				// layer-obligation/v1/field-projection/39d1d0ff21f9324023da0bde2280d7fb882f018f951d179d0a27fb75a770dd6e drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/b87f8107608ddf9f0123f7d0cf8210250a373b61d699ccfebec1fc7905905764 drops this field in the exact profile (the reviewed layer default).
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	case LayerProfile229:
+		{
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/46b7f69bd1f8371ca3bfdf744ea0fe42c401714bb33be375070e66f56561c267 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/f3a54aed9004cfb297066fe88118d70ad8aab2ecb1e4d8151c636f1c3e4978a6 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/fb0289cb1dfc61513c190487cde4929943646424b8cb3c2439f492a9c2624220 drops this field in the exact profile (the reviewed layer default).
+			}
+			var wireFlags0 bin.Fields
+			if value.Flags.Has(0) || value.ReportSpam {
+				wireFlags0.Set(0)
+			}
+			if value.Flags.Has(1) || value.AddContact {
+				wireFlags0.Set(1)
+			}
+			if value.Flags.Has(2) || value.BlockContact {
+				wireFlags0.Set(2)
+			}
+			if value.Flags.Has(3) || value.ShareContact {
+				wireFlags0.Set(3)
+			}
+			if value.Flags.Has(4) || value.NeedContactsException {
+				wireFlags0.Set(4)
+			}
+			if value.Flags.Has(5) || value.ReportGeo {
+				wireFlags0.Set(5)
+			}
+			if value.Flags.Has(6) || value.GeoDistance != 0 {
+				wireFlags0.Set(6)
+			}
+			if value.Flags.Has(7) || value.Autoarchived {
+				wireFlags0.Set(7)
+			}
+			if value.Flags.Has(8) || value.InviteMembers {
+				wireFlags0.Set(8)
+			}
+			if (value.Flags.Has(9) || value.RequestChatTitle != "") || (value.Flags.Has(9) || value.RequestChatDate != 0) {
+				wireFlags0.Set(9)
+			}
+			if value.Flags.Has(10) || value.RequestChatBroadcast {
+				wireFlags0.Set(10)
+			}
+			if value.Flags.Has(11) || value.BusinessBotPaused {
+				wireFlags0.Set(11)
+			}
+			if value.Flags.Has(12) || value.BusinessBotCanReply {
+				wireFlags0.Set(12)
+			}
+			if (value.Flags.Has(13) || value.BusinessBotID != 0) || (value.Flags.Has(13) || value.BusinessBotManageURL != "") {
+				wireFlags0.Set(13)
+			}
+			if value.Flags.Has(14) || value.ChargePaidMessageStars != 0 {
+				wireFlags0.Set(14)
+			}
+			if value.Flags.Has(15) || value.RegistrationMonth != "" {
+				wireFlags0.Set(15)
+			}
+			if value.Flags.Has(16) || value.PhoneCountry != "" {
+				wireFlags0.Set(16)
+			}
+			if value.Flags.Has(17) || value.NameChangeDate != 0 {
+				wireFlags0.Set(17)
+			}
+			if value.Flags.Has(18) || value.PhotoChangeDate != 0 {
+				wireFlags0.Set(18)
+			}
+			if err := wireFlags0.Encode(b); err != nil {
+				return fmt.Errorf("encode flags flags: %w", err)
+			}
+			if wireFlags0.Has(6) {
+				b.PutInt(value.GeoDistance)
+			}
+			if wireFlags0.Has(9) {
+				if err := b.PutStringChecked(value.RequestChatTitle); err != nil {
+					return fmt.Errorf("encode field request_chat_title: %w", err)
+				}
+			}
+			if wireFlags0.Has(9) {
+				b.PutInt(value.RequestChatDate)
+			}
+			if wireFlags0.Has(13) {
+				b.PutLong(value.BusinessBotID)
+			}
+			if wireFlags0.Has(13) {
+				if err := b.PutStringChecked(value.BusinessBotManageURL); err != nil {
+					return fmt.Errorf("encode field business_bot_manage_url: %w", err)
+				}
+			}
+			if wireFlags0.Has(14) {
+				b.PutLong(value.ChargePaidMessageStars)
+			}
+			if wireFlags0.Has(15) {
+				if err := b.PutStringChecked(value.RegistrationMonth); err != nil {
+					return fmt.Errorf("encode field registration_month: %w", err)
+				}
+			}
+			if wireFlags0.Has(16) {
+				if err := b.PutStringChecked(value.PhoneCountry); err != nil {
+					return fmt.Errorf("encode field phone_country: %w", err)
+				}
+			}
+			if wireFlags0.Has(17) {
+				b.PutInt(value.NameChangeDate)
+			}
+			if wireFlags0.Has(18) {
+				b.PutInt(value.PhotoChangeDate)
+			}
+			return nil
+
+		}
+	case LayerProfile231:
+		{
+			if value.Flags.Has(21) || value.Spam {
+				// layer-obligation/v1/field-projection/56ceeeb1051c5e7469d74bc5e0aacb897ff67cab9bdfe109706af7dc91b3001f drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(20) || value.BotOwnerID != 0 {
+				// layer-obligation/v1/field-projection/a30684f0208bc069ec7e4a86e421d18b29e1263b394c0323623df551de41c539 drops this field in the exact profile (the reviewed layer default).
+			}
+			if value.Flags.Has(19) || value.BotInviterID != 0 {
+				// layer-obligation/v1/field-projection/f1bd994ecb523b5b81e154741be41a54680126e5a1e9ecd022880052d5475f8e drops this field in the exact profile (the reviewed layer default).
 			}
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.ReportSpam {
@@ -1302,7 +1778,7 @@ func layerEncodeWirefa89bef7BareBody(profile LayerProfile, value *tg.UpdateBotWi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile233, LayerProfile234:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var layerEncoded3 *bin.Buffer
 			layerPresent5 := (value.Flags.Has(1) || !value.WalletCard.Zero())
@@ -1353,7 +1829,7 @@ func layerEncodeWirefa89bef7BareBody(profile LayerProfile, value *tg.UpdateBotWi
 
 func layerDecodeWirefa89bef7(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateBotWidgetCopyQuery, error) {
 	switch profile {
-	case LayerProfile233, LayerProfile234:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetCopyQuery, WireID: 0xfa89bef7, Reason: "wire ID is unavailable in exact profile"}
@@ -1375,7 +1851,7 @@ func layerDecodeWirefa89bef7Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.UpdateBotWidgetCopyQuery)
 	_ = value
 	switch profile {
-	case LayerProfile233, LayerProfile234:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {

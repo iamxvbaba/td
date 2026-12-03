@@ -9,9 +9,9 @@ import (
 	"github.com/iamxvbaba/td/tg"
 )
 
-func TestLayer234CanonicalProfile(t *testing.T) {
-	if tg.Layer != 234 || ProfileCanonical != Profile234 {
-		t.Fatalf("canonical Layer = tg:%d profile:%d, want 234", tg.Layer, ProfileCanonical)
+func TestLayer236CanonicalProfile(t *testing.T) {
+	if tg.Layer != 236 || ProfileCanonical != Profile236 {
+		t.Fatalf("canonical Layer = tg:%d profile:%d, want 236", tg.Layer, ProfileCanonical)
 	}
 }
 

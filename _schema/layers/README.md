@@ -166,6 +166,40 @@ Adding a schema-identical next profile therefore only extends generated profile
 metadata and switch cases. A genuinely changed schema stops at generation time
 until its semantic policy and typed hook are supplied.
 
+### Layer 236 review record
+
+Canonical Layer 236 comes from official Telegram Desktop
+`dev@69d6e8cecd1ce6f8c8064e7805009fdf9c8bbd03` (the same default branch used
+for Layer 234); exact profiles 225–235 remain available. The [Layer 236
+review](LAYER236_REVIEW.md) locks provenance, the single retagged
+`messages.sponsoredMessages` (wire ID kept, optional `first_after_posts` added),
+and the new wallet-staking and `feed.getSponsoredMessages` families. Layer 236
+adds no update constructor and no required request field, so the 353-entry policy
+is unchanged; the new optional field drops for 225–235 by the generic default.
+
+### Layer 235 review record
+
+Canonical Layer 235 comes from official Telegram Desktop
+`dev@38dc2f5bb8ddbf4ff94bbbab86147df1b642a581`; exact profiles 225–234 remain
+available. The [Layer 235 review](LAYER235_REVIEW.md) locks provenance, the six
+changed constructors (three keep their wire ID and only add optional flags) and
+the feed, bot-profile-widget, voip and resale-merged families. `dialog.spam`,
+`peerSettings.spam`, `starGift.new`, `userFull.bot_profile_widget` and the
+`inputMessageReadMetric` recommendation fields drop for 225–234 by the generic
+optional-field default. `channels.joinChannel` is retagged to `#416cb50c` with
+optional `for_news`; the historical Layer 225 result mismatch keeps its
+`layerAdaptChatInviteJoinResultToUpdates` /
+`layerAdaptUpdatesToChatInviteJoinResult` adapters re-keyed to the new canonical
+shape, and `for_news` drops for 225–234. The four new updates (updateReadFeed and
+the three bot-profile widget updates) drop for 225–234 like every non-wallet
+update. The 313-entry policy gains 40 update drops and two re-keyed joinChannel
+result entries while two old joinChannel result keys become stale, for 353
+entries. No existing update's `pts`/`pts_count` changes and the MTProto transport
+schema is unchanged. The import also fixed the generator
+(`formatSourceCanonical` in `cmd/gotdgen`) so `go generate` emits the canonical
+`gofmt` output directly, removing the manual formatting step that Layers 233 and
+234 needed.
+
 ### Layer 234 review record
 
 Canonical Layer 234 comes from official Telegram Desktop

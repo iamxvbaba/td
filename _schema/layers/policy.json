@@ -1700,14 +1700,6 @@
       }
     },
     {
-      "key": "layer-obligation/v1/result/6ea397a7aa78860e5fffe84cacf21d07f0375d7e91499016c90efc9dc5399355",
-      "resolution": {
-        "action": "adapter",
-        "hook": "layerAdaptChatInviteJoinResultToUpdates",
-        "note": "kind=result; layer=225; direction=canonical-to-profile; semantic=function:channels.joinChannel; wire=0x7f6a1e22-\u003e0x24b524c5; type=messages.ChatInviteJoinResult-\u003eUpdates; source_shape=da13079be0600bffd99e630167c45a4965e3d3b7d4594f98cc3cb68ca0c35b11; target_shape=4e68800d9cc703ce07c32f77f421819c7f582efe850b9e8f1b300848459da5fa"
-      }
-    },
-    {
       "key": "layer-obligation/v1/result/7b9fcabae0b44c1da9c74dc56042b7e5cbae95e9e28c68d98b44c1e62d0e95d7",
       "resolution": {
         "action": "adapter",
@@ -1730,11 +1722,19 @@
       }
     },
     {
-      "key": "layer-obligation/v1/result/cf0cb7ff241319a5846e82487ae3e553b1705422ddab67f3d15436b86ac52bb0",
+      "key": "layer-obligation/v1/result/b9de7a6d9031640a1ba62fa9a781748c6c73c455501435a67260ab7af418b24a",
       "resolution": {
         "action": "adapter",
         "hook": "layerAdaptUpdatesToChatInviteJoinResult",
-        "note": "kind=result; layer=225; direction=profile-to-canonical; semantic=function:channels.joinChannel; wire=0x24b524c5-\u003e0x7f6a1e22; type=Updates-\u003emessages.ChatInviteJoinResult; source_shape=4e68800d9cc703ce07c32f77f421819c7f582efe850b9e8f1b300848459da5fa; target_shape=da13079be0600bffd99e630167c45a4965e3d3b7d4594f98cc3cb68ca0c35b11"
+        "note": "kind=result; layer=225; direction=profile-to-canonical; semantic=function:channels.joinChannel; wire=0x24b524c5-\u003e0x416cb50c; type=Updates-\u003emessages.ChatInviteJoinResult; source_shape=4e68800d9cc703ce07c32f77f421819c7f582efe850b9e8f1b300848459da5fa; target_shape=9e504a0bf518ac0c9963ebd8f32e5fd507a85879b0b69ff234637c05dc93f8fa"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/result/be01690eef8517919cb004b045228f19a87534e2541061f3811033a8f6d5e76c",
+      "resolution": {
+        "action": "adapter",
+        "hook": "layerAdaptChatInviteJoinResultToUpdates",
+        "note": "kind=result; layer=225; direction=canonical-to-profile; semantic=function:channels.joinChannel; wire=0x416cb50c-\u003e0x24b524c5; type=messages.ChatInviteJoinResult-\u003eUpdates; source_shape=9e504a0bf518ac0c9963ebd8f32e5fd507a85879b0b69ff234637c05dc93f8fa; target_shape=4e68800d9cc703ce07c32f77f421819c7f582efe850b9e8f1b300848459da5fa"
       }
     },
     {
@@ -1753,6 +1753,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/01285ab4f9897e8e08e71865251a8a911972ce8916668cf321989c94fd7b6a43",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=232; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/016da11dd2d76c31ec54d0d2168438ebb914c232f8b7ad35cc58f2d962c08e0e",
       "resolution": {
         "action": "reject",
@@ -1767,6 +1774,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/02e67ad573bd59768e7b0772d6e89b8fce8d5be6c15d565352e5e090419338b3",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/03b9a983e0cf4139a8d67e016e2bedb811169279d51f6e6cc5980fbcb9b13686",
       "resolution": {
         "action": "drop",
@@ -1778,6 +1792,27 @@
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateEditForumTopic; wire=0x2366665c-\u003e0x00000000; type=Update-\u003e; source_shape=5b0c4662e3b657f543027133490024d7370de8e2e6033111f6250d172ccddaae; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/075fe313e0bcdf67bc532656524aaad767e2fe3802712d8a33033f9c0b01be6a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=228; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/09c4605b0281b58864b63e24e92a36b758a520cce092936b2f4d0b7f9efe02dc",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=233; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/0b963cfb4e9be5671c7bfd8b91d924415dcb1f9d0725c29e9ad482fb3a11eb9a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -1823,6 +1858,41 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/1a26503442ec27df9dc3b048167248a74a88b646a16ada85f034ad3f82605422",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=233; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/1a971103292ff5ec1962faf3732c44200f7d8bdf5cc3b5f1cf579bc66336ccc3",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=232; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/1bbbeb04923a6dbfc45b1c53d32e4f5d74f9ee38d4697ee31cb380af0821452a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/1c3a6649ab004a49a00ddcd921972dbc6fc60e8bfd5ce6ac3fa07bd10e60b86f",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=225; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/1cd9fb85b628f724cad1d0903c063abb4465f7a5c13cf1b0a3dd911ae1ad3b83",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=234; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/1f922f0b057c7e9078a78c6fe374e692c4001d6fa01235eb9c11211cc5ecdc78",
       "resolution": {
         "action": "drop",
@@ -1865,6 +1935,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/2aa2f7316d5c1387d29ee9e65e725bbb2076e346d1d148eaac795076f72371d4",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/2b067897e88038f0586559918c7b5dc4034bfb8d0926d8a3d7c122129470e184",
       "resolution": {
         "action": "reject",
@@ -1900,6 +1977,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/3789e8e1b3ce9c3dfe3b6ceae12b7c546d73a4829227a1d2516cac3f9f82ac1c",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=234; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/3851e40f74fb153c9d8274684d378096e5dbbd3e0f46a999c312bc1d8d24710c",
       "resolution": {
         "action": "reject",
@@ -1911,6 +1995,20 @@
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=231; direction=canonical-to-profile; semantic=type:updateBotWidgetCopyQuery; wire=0xfa89bef7-\u003e0x00000000; type=Update-\u003e; source_shape=82f4af1d3c89b6334b3dfb093e5a3f2c7a6db4f404476e6528ac2bb5a448e615; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/39fb49e727ae64cf11ca5f0370828da969ee9a48303da43fc4843e18679c1dcc",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=225; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/3a2fa5a7041df643910274eb641eb36fc9d4681c6c84c2729a34b30ade6fea4d",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -1928,6 +2026,20 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/3e7b8c33d0bcfbc7efa051e18c52116c2590d2a156e199e14bc3248ddfe19aed",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=234; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/4512f88cd61a8956fcd1f4ea27f428ef698fb5442f75f1590e66369b81d34c1b",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/45d8c2da5060e286c1e2c1894ce3a71ff78e22e6a046034f42dbec285014785c",
       "resolution": {
         "action": "reject",
@@ -1939,6 +2051,34 @@
       "resolution": {
         "action": "reject",
         "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateWalletState; wire=0x6ac3f2aa-\u003e0x00000000; type=Update-\u003e; source_shape=f85d4d1a35892e97133551f55923cc2d5f71ae9ee1c608019adbbbf33612a7a3; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/4645fadf152ec51171bb8221d0ee863cdaf308d2032119eacb9217bbf30851b6",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=225; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/4a2238b7f58b78453ed78d6ef431208c73a61d5697fde09a95e29f5173c9a67a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=231; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/4b6de6986d015b5224a5adc8b675ca66fe50e0577a65f53f75088cc7c8cb12a0",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=230; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/4c6635558c2fd7bb59db470c059c03cb2a857f26cf9e5a7e2bae17e37badc26b",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=232; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2012,6 +2152,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/5a64a0c818df8ed4d577ba37e7c934ef9c7d418c441f9240d4afbe270cf21e70",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=231; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/5a817e19333bec8ef28e0b61dcaba9f8b9ae93e088f89b2fd62742a0d38bc458",
       "resolution": {
         "action": "drop",
@@ -2068,6 +2215,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/70c6cd64742355290a076342de4529c186d1711a8037dbbb484883ac3ed386d7",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=230; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/738cd447d688d03c445293ee45b971905cc0436da2b89a47331681ba3e1cdcbd",
       "resolution": {
         "action": "reject",
@@ -2082,6 +2236,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/79511ce62a75c6903be2ca443c756997d1bf3405553bf6f97064f3a227c742e4",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=228; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/7cd11d218521f42f332f84441c80fcd998079bb80d89e30ffbe15bfd2e8b29fa",
       "resolution": {
         "action": "drop",
@@ -2089,10 +2250,31 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/80bf011a8adc96cc541eecdd597c9cb8e3bf581f485339f87a182ec21ff17547",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/8307b5ac1fd2f7dd480a32797c41308198c2fcc2f2ba2d0d9bd65e60d348bfd6",
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=232; direction=canonical-to-profile; semantic=type:updateInlineBotWidgetQuery; wire=0xa5f07e08-\u003e0x00000000; type=Update-\u003e; source_shape=8463bc5b2a506ce683a4f61c86df5b7b6e9ae10ed68744ff792ce3d07dcaa2fc; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/8459f2ee4e2c720fd406207c785bcedb20d7f71d983cee82cc6f2de4b6b6236b",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=234; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/866e157254d3220f8ee04dab871aa2f2b824cccaa6e999ab59b8346f9b923f7d",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2117,10 +2299,24 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/89713d17b11aef0deedc8dca30def408629bc859204a9ea1fa825a808752683b",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=232; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/89f78ae371c4f50d72e61301d43c636f6ce1f6afc5d7df6a871fdc6c4b8ef42c",
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateMessageWidgetData; wire=0xbbb078dd-\u003e0x00000000; type=Update-\u003e; source_shape=e33e1a820e04b96fdc8c1eba8ecf5562e4c6fea26fd329f043e6e927c3bb827c; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/8cdeccd11d4f40b17025aca862031cec43b7e77d52c710c1c08156aa5c4c4992",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=228; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2142,6 +2338,34 @@
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateEphemeralBotCallbackQuery; wire=0x7c1079d6-\u003e0x00000000; type=Update-\u003e; source_shape=e6ef279060da9ffeeb97aee57ce2a6c8a031fb757703d6b0aa55f72f002ce3bb; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/9436fc389c2751b5a9464b4f20590b50e2dc0aca370ec61e8de1c6cf7c2c957b",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=228; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/97f99d3ab5fb72f05cd0fb8a34454626f239ac775331d5a4eb40bef1aee65a2a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=233; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/991928514b84b6a1c6f6d2dcc190aec6b426451796b49c897ec767b021a67295",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/9e074c9dde14705a5e55e04a363510d6d2731fbd7d550da3d8922861ae6a9b7a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=227; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2208,10 +2432,24 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/b9f396bd27e47174dde3ae5956024bb32060438106e2a0808f3824efe7de2222",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=225; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/bc2845ff69eadae4e86497cd74d79fa25d6fd8dd2e873e0082fbdf8e4801d89b",
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateDeleteEphemeralMessages; wire=0x56dbfcf8-\u003e0x00000000; type=Update-\u003e; source_shape=73d0e0c1bd2550bff811fee67243e7624522d81f12ca67e1469cf8cac0cd182e; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/c0964d7cebc2655cabb9d0a27cc96806af13e30b94ac61e865be7d5cc2289a5a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=231; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetData; wire=0xe8c61aa8-\u003e0x00000000; type=Update-\u003e; source_shape=caf984b31deb758aa52b36c4a33889b379baf2ececd183c937b58e8b6ec14f84; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2306,10 +2544,31 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/d8827e8825f8e7dcb12f40e44b4093eed8302e854c7ad1d26685865db9bbc374",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/d8ce71cd15ac3d4d7dc4f6ea86c3c536a5b2602cf24bfb4cec2256554dbce3f0",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=229; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/d95417857b0e7716838853cf9ea21509fe1ea2435b7ec6e9f647f0e603a8bbea",
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=225; direction=canonical-to-profile; semantic=type:updateEditEphemeralMessage; wire=0x4bbb8f01-\u003e0x00000000; type=Update-\u003e; source_shape=4e57255a3465abc2665cf75c44ab703bef2e78ff555c288a18479afa9a57a990; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/dc4f8ef7f57afd244ec62b821f593a33f9ec42e4e0b9401f23aaa567e4e41c22",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=230; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2324,6 +2583,13 @@
       "resolution": {
         "action": "reject",
         "note": "kind=update-projection; layer=226; direction=canonical-to-profile; semantic=type:updateWalletTonConnectPendingDisconnect; wire=0xd1ee8199-\u003e0x00000000; type=Update-\u003e; source_shape=10a18b8cda0db6320259f0227d7eb9d20387887d736eca4706213f3bdd83e331; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/e2ecc84560bee6ca2ebe623c5d066bc2fc66e19143f467a62eb9778c9cf5dc86",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=233; direction=canonical-to-profile; semantic=type:updateReadFeed; wire=0x74585fb1-\u003e0x00000000; type=Update-\u003e; source_shape=24a0b43d85c922f5bd1772710bdb33f2b2c18fa68e7a19d52ca14e763cb54fec; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     },
     {
@@ -2369,6 +2635,13 @@
       }
     },
     {
+      "key": "layer-obligation/v1/update-projection/f4c027b9e37dace5620ded801c1fdf1105ed2cb34d83cbd2934c70037374234a",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=231; direction=canonical-to-profile; semantic=type:updateBotProfileWidget; wire=0x8ecbfbed-\u003e0x00000000; type=Update-\u003e; source_shape=7e39c8d614403c2e64237adda8b465ce310c69430850de765562e449f9846c85; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
       "key": "layer-obligation/v1/update-projection/f620615c202e7123e5ae5e821f9e7bf54bc924f2460a5994d294409b8f54e2e8",
       "resolution": {
         "action": "drop",
@@ -2394,6 +2667,13 @@
       "resolution": {
         "action": "drop",
         "note": "kind=update-projection; layer=230; direction=canonical-to-profile; semantic=type:updateInlineBotWidgetQuery; wire=0xa5f07e08-\u003e0x00000000; type=Update-\u003e; source_shape=8463bc5b2a506ce683a4f61c86df5b7b6e9ae10ed68744ff792ce3d07dcaa2fc; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "key": "layer-obligation/v1/update-projection/fdf204d4c31f3bf5e2ca20823172d733761b1808f0e2af86a7674eb8a13f36f3",
+      "resolution": {
+        "action": "drop",
+        "note": "kind=update-projection; layer=230; direction=canonical-to-profile; semantic=type:updateBotProfileWidgetQuery; wire=0xa9e0f526-\u003e0x00000000; type=Update-\u003e; source_shape=6bad1cf8440aba1453fe1fedee264a660f6520b7fdf726a8032cf35ffac32227; target_shape=0000000000000000000000000000000000000000000000000000000000000000"
       }
     }
   ]
