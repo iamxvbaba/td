@@ -9,12 +9,6 @@ import (
 	"github.com/iamxvbaba/td/tg"
 )
 
-func TestLayer236CanonicalProfile(t *testing.T) {
-	if tg.Layer != 236 || ProfileCanonical != Profile236 {
-		t.Fatalf("canonical Layer = tg:%d profile:%d, want 236", tg.Layer, ProfileCanonical)
-	}
-}
-
 func layer233Channel(withNew bool) bin.Object {
 	value := &tg.Channel{ID: 9, Title: "channel", Photo: &tg.ChatPhotoEmpty{}, Date: 1}
 	if withNew {

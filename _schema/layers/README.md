@@ -171,11 +171,12 @@ until its semantic policy and typed hook are supplied.
 Canonical Layer 236 comes from official Telegram Desktop
 `dev@69d6e8cecd1ce6f8c8064e7805009fdf9c8bbd03` (the same default branch used
 for Layer 234); exact profiles 225–235 remain available. The [Layer 236
-review](LAYER236_REVIEW.md) locks provenance, the single retagged
-`messages.sponsoredMessages` (wire ID kept, optional `first_after_posts` added),
-and the new wallet-staking and `feed.getSponsoredMessages` families. Layer 236
-adds no update constructor and no required request field, so the 353-entry policy
-is unchanged; the new optional field drops for 225–235 by the generic default.
+review](LAYER236_REVIEW.md) locks provenance, the single changed constructor
+`messages.sponsoredMessages` (retagged to `#9aa4ce9f`, adding optional
+`first_after_posts`, which drops for 225–235), and the new wallet-staking and
+`feed.getSponsoredMessages` families. Layer 236 adds no update constructor and
+no required request field, so the 353-entry policy is unchanged; the new
+optional field drops for 225–235 by the generic default.
 
 ### Layer 235 review record
 

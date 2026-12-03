@@ -34,9 +34,10 @@ New feed sponsored messages: `feed.getSponsoredMessages#87af16d4`.
 ## Compatibility decisions
 
 No new reviewed policy entry: the layer adds no `Update` constructor and no
-required request field. The retagged `messages.sponsoredMessages` keeps its wire
-ID and only adds an optional field; the new wallet-staking and feed-sponsored
-definitions are canonical-only.
+required request field. `messages.sponsoredMessages` is retagged to `#9aa4ce9f`
+and adds an optional field; historical profiles 225–235 keep `#ffda656d` and
+drop `first_after_posts`. The new wallet-staking and feed-sponsored definitions
+are canonical-only.
 
 | Scenario | Decision |
 |---|---|
