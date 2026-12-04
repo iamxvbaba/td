@@ -72,6 +72,17 @@ func layerDecodeWire1e76a78c(profile LayerProfile, b *bin.Buffer, state *layerCo
 }
 
 // Canonical-direct exact wire; the scanner has validated its transitive graph.
+func layerEncodeWire416cb50cBare(profile LayerProfile, value *tg.ChannelsJoinChannelRequest, b *bin.Buffer, state *layerCodecState) error {
+	if value == nil {
+		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticMethodChannelsJoinChannel, WireID: 0x416cb50c, Reason: "nil canonical value"}
+	}
+	return value.EncodeBare(b)
+}
+func layerEncodeWire416cb50cBareBody(profile LayerProfile, value *tg.ChannelsJoinChannelRequest, b *bin.Buffer, state *layerCodecState) error {
+	return layerEncodeWire416cb50cBare(profile, value, b, state)
+}
+
+// Canonical-direct exact wire; the scanner has validated its transitive graph.
 func layerEncodeWire48f1d94cBare(profile LayerProfile, value *tg.EncryptedChatRequested, b *bin.Buffer, state *layerCodecState) error {
 	if value == nil {
 		return &LayerCodecError{Operation: "encode-bare", Profile: profile, Semantic: LayerSemanticTypeEncryptedChatRequested, WireID: 0x48f1d94c, Reason: "nil canonical value"}
@@ -190,7 +201,7 @@ func layerEncodeWirebdc62dccBareBody(profile LayerProfile, value *tg.MessagesExp
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			b.PutInt(value.Count)
 			if len(value.Invites) > layerCodecMaxVectorElements {
@@ -261,7 +272,7 @@ func layerEncodeWirebdc62dccBareBody(profile LayerProfile, value *tg.MessagesExp
 
 func layerDecodeWirebdc62dcc(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.MessagesExportedChatInvites, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeMessagesExportedChatInvites, WireID: 0xbdc62dcc, Reason: "wire ID is unavailable in exact profile"}
@@ -283,7 +294,7 @@ func layerDecodeWirebdc62dccBare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.MessagesExportedChatInvites)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
 		{
 			var layerDecoded17 int
 			layerPrimitive18, err := b.Int()

@@ -79,3 +79,27 @@ func (s *PaymentsGetStarGiftActiveAuctions) computeHash(v *tg.PaymentsStarGiftAc
 
 	return h.Sum()
 }
+
+// computeHash hashes the category ids and the selected set. Like the other
+// hashers here, it sorts the caller's slices in place, so the result value
+// passed in is mutated (callers must not reuse it).
+func (s *FeedGetInterestCategories) computeHash(v *tg.FeedInterestCategories) int64 {
+	categories := v.Categories
+
+	sort.SliceStable(categories, func(i, j int) bool {
+		return categories[i].ID < categories[j].ID
+	})
+
+	h := hasher.Hasher{}
+	for _, category := range categories {
+		h.Update(uint32(category.ID))
+	}
+
+	selected := v.Selected
+	sort.SliceStable(selected, func(i, j int) bool { return selected[i] < selected[j] })
+	for _, id := range selected {
+		h.Update(uint32(id))
+	}
+
+	return h.Sum()
+}

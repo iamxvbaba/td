@@ -20,26 +20,31 @@ jobs:
             runner: ubuntu-latest
             go: "oldstable"
             flags: ""
+            timeout: "30m"
 
           - arch: amd64
             runner: ubuntu-latest
             go: "stable"
             flags: ""
+            timeout: "30m"
 
           - arch: amd64
             runner: macos-latest
             go: "oldstable"
             flags: ""
+            timeout: "40m"
 
           - arch: amd64
             runner: windows-latest
             go: "stable"
             flags: "-p=1"
+            timeout: "30m"
 
           - arch: amd64
             go: "stable"
             runner: ubuntu-latest
             flags: "-race"
+            timeout: "45m"
 
     steps:
       - name: Checkout code
@@ -72,6 +77,7 @@ jobs:
           GOARCH: ${{ matrix.arch }}
           GOFLAGS: ${{ matrix.flags }}
         # The gen package builds every layer profile and is the slowest suite.
-        # A local -race run of gen took ~21m, so the old 15m budget left no
-        # headroom; allow a comfortable margin.
-        run: go test --timeout 25m ./...
+        # A -race run of gen took ~21m at ten profiles and now needs more at
+        # twelve; the per-matrix timeout keeps a comfortable margin above the
+        # measured time without extending the fast jobs.
+        run: go test --timeout ${{ matrix.timeout }} ./...

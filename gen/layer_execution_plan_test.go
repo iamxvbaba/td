@@ -304,7 +304,8 @@ func TestLayerSparseCodecModelRealSchemaStaysCompact(t *testing.T) {
 	}
 	t.Logf("sparse typed codec wires=%d families=%d classes=%d result_plans=%d",
 		wires, len(model.FamilyDeclarations), len(model.ClassDeclarations), len(model.SparseResultPlans))
-	// Layer 234 measures 1581 wires after the bot-widget and widget-data schema.
+	// Layer 234 measured 1581 wires; Layers 235-236 stay within the same
+	// bounded surface after the bot-profile widget and read-feed updates.
 	// Keep the independent source-byte/line and execution-plan ratio gates.
 	if wires > 1650 || len(model.FamilyDeclarations) > 4000 || len(model.ClassDeclarations) > 1000 || len(model.SparseResultPlans) > 350 {
 		t.Fatalf("sparse typed codec budget regressed: wires=%d families=%d classes=%d result_plans=%d",
@@ -330,7 +331,9 @@ func TestLayerWrapperModelRealSchemaStaysCompact(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Logf("sparse wrappers bodies=%d unprofiled_invariants=%d known_rpc_ids=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
-	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 398 || len(model.KnownRPCWireIDs) < 800 {
+	// Layer 236 measures 11 bodies; the joinChannel wire retag at Layer 235
+	// removed one unprofiled invariant (397).
+	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 397 || len(model.KnownRPCWireIDs) < 800 {
 		t.Fatalf("sparse wrapper/invariant surface drifted: bodies=%d invariants=%d known=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
 	}
 	vectorGuard := false

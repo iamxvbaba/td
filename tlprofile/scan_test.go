@@ -66,12 +66,12 @@ func TestSharedStaticScannerRechecksReplacementWireLimit(t *testing.T) {
 }
 
 func TestSparseRouteRetagsWithoutHistoricalStruct(t *testing.T) {
-	request := &tg.ChannelsJoinChannelRequest{Channel: &tg.InputChannelEmpty{}}
 	var wire bin.Buffer
 	wire.PutID(0x24b524c5) // exact Layer 225 channels.joinChannel
-	if err := request.EncodeBare(&wire); err != nil {
-		t.Fatal(err)
-	}
+	// The Layer 225 body is channel:InputChannel with no leading flags; the
+	// canonical request gained an optional for_news flag at Layer 235, so the
+	// historical body is written directly instead of via canonical EncodeBare.
+	wire.PutID(tg.InputChannelEmptyTypeID)
 	decoded, err := DecodeObject(Profile225, &wire, Limits{})
 	if err != nil {
 		t.Fatal(err)

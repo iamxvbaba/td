@@ -11,17 +11,21 @@ for source reference, but `gif-download` and `userbot` still depend on
 before they can be built against this renamed module and are not part of this
 fork's release gate.
 
-## Layer 231 release
+## Layer 236 release
 
-The canonical model is Layer 231 from official Telegram Desktop 7.3.1 `dev`;
-exact profiles 225–230 remain available, including the 228/229 PageBlock
-storage codecs. URL authentication adds optional TON Connect OAuth metadata
-and a wallet-session input. Older profiles omit optional wallet hints while
-preserving ordinary login, but reject an explicitly supplied wallet session
-instead of silently changing the requested operation. Protocol support does
-not implement wallet OAuth business authorization. See the source, conversion
-decisions and verification in [Layer 231 review](_schema/layers/LAYER231_REVIEW.md);
-the [Layer 230 review](_schema/layers/LAYER230_REVIEW.md) remains historical.
+The canonical model is Layer 236 from official Telegram Desktop `dev`; exact
+profiles 225–236 remain available. Layers 235–236 add the feed, bot-profile
+widget, voip, wallet-staking and feed-sponsored families and retag
+`channels.joinChannel` (optional `for_news`, dropped for 225–234) and
+`messages.sponsoredMessages` (optional `first_after_posts`, dropped for
+225–235). The Layer 225 `channels.joinChannel` result keeps its
+`layerAdaptChatInviteJoinResultToUpdates` / `layerAdaptUpdatesToChatInviteJoinResult`
+adapters re-keyed to the new canonical shape, and the four Layer 235 updates
+drop for historical profiles like every other non-wallet update. See the source,
+conversion decisions and verification in the
+[Layer 236 review](_schema/layers/LAYER236_REVIEW.md) and
+[Layer 235 review](_schema/layers/LAYER235_REVIEW.md); earlier reviews remain
+historical.
 
 ## Fork maintenance
 

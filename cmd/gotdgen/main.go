@@ -2,6 +2,7 @@
 package main
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
 	"go/format"
@@ -29,7 +30,7 @@ func (t *formattedSource) WriteFile(name string, content []byte) error {
 	}
 	out := content
 	if t.Format {
-		buf, err := format.Source(content)
+		buf, err := formatSourceCanonical(content)
 		if err != nil {
 			return err
 		}
@@ -37,6 +38,57 @@ func (t *formattedSource) WriteFile(name string, content []byte) error {
 	}
 	t.files[name] = append([]byte(nil), out...)
 	return nil
+}
+
+// formatSourceCanonical renders content in the repository's canonical generated
+// form. go/format.Source is not always idempotent for doc comments: a single
+// pass can leave the templates' link lists, numbered references and indented
+// examples in their raw layout, most visibly when a rendered comment still
+// carries the CRLF of a Windows template checkout. Sources carrying one of the
+// sections enumerated by hasReflowableDocComment are therefore formatted until
+// the result stops changing, and a source that never reaches a fixpoint within
+// the bound is an error rather than a silent divergence from the committed
+// files. Sources without such a section (notably the tlprofile sidecar) are
+// formatted once, keeping the extra pass off the largest generated inputs.
+func formatSourceCanonical(content []byte) ([]byte, error) {
+	out, err := format.Source(content)
+	if err != nil {
+		return nil, err
+	}
+	if !hasReflowableDocComment(out) {
+		return out, nil
+	}
+	for i := 0; i < 4; i++ {
+		next, err := format.Source(out)
+		if err != nil {
+			return nil, err
+		}
+		if bytes.Equal(next, out) {
+			return out, nil
+		}
+		out = next
+	}
+	return nil, fmt.Errorf("generated source did not reach a gofmt fixpoint")
+}
+
+// hasReflowableDocComment reports whether source contains a doc-comment section
+// that gofmt can reflow on a later pass. This is an exhaustive marker set, not
+// a guess: the generated templates emit exactly four such sections, from
+// print_errors ("Possible errors:"), print_links ("Links:") and the class
+// interface template ("Constructors:" and "Example:"). A new reflowable section
+// must be added here as well.
+func hasReflowableDocComment(source []byte) bool {
+	for _, marker := range [][]byte{
+		[]byte("Possible errors:"),
+		[]byte("Links:"),
+		[]byte("Constructors:"),
+		[]byte("Example:"),
+	} {
+		if bytes.Contains(source, marker) {
+			return true
+		}
+	}
+	return false
 }
 
 // Commit writes only after every template has rendered and formatted

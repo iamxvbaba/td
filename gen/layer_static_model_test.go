@@ -147,7 +147,7 @@ func TestLayerStaticModelDirtyReachability(t *testing.T) {
 	}
 }
 
-func TestLayerStaticModelTelegram225Through234(t *testing.T) {
+func TestLayerStaticModelTelegram225Through236(t *testing.T) {
 	universe, err := semantic.LoadUniverse("../_schema/layers/manifest.json")
 	if err != nil {
 		t.Fatal(err)
@@ -176,16 +176,16 @@ func TestLayerStaticModelTelegram225Through234(t *testing.T) {
 	if model.ResultObligationCount == 0 {
 		t.Fatal("real layer set produced no explicit result obligations")
 	}
-	if got, want := model.FamilyCount, 779; got != want {
+	if got, want := model.FamilyCount, 826; got != want {
 		t.Fatalf("projected families = %d, want locked schema count %d", got, want)
 	}
-	if got, want := model.RewriteCount, 3047; got != want {
+	if got, want := model.RewriteCount, 3228; got != want {
 		t.Errorf("rewrite variants = %d, want locked schema count %d", got, want)
 	}
-	if got, want := model.UnavailableCount, 1443; got != want {
+	if got, want := model.UnavailableCount, 1895; got != want {
 		t.Fatalf("unavailable variants = %d, want locked schema count %d", got, want)
 	}
-	if got, want := model.ObligationCount, 429; got != want {
+	if got, want := model.ObligationCount, 484; got != want {
 		t.Errorf("body obligation variants = %d, want locked schema count %d", got, want)
 	}
 	if got, want := model.ResultObligationCount, 4; got != want {
@@ -234,7 +234,7 @@ func TestLayerStaticModelTelegram225Through234(t *testing.T) {
 		}
 	}
 	t.Logf(
-		"layers 225-234 static projection: families=%d/%d rewrite=%d unavailable=%d obligation=%d result_obligation=%d direct=%d retag=%d",
+		"layers 225-236 static projection: families=%d/%d rewrite=%d unavailable=%d obligation=%d result_obligation=%d direct=%d retag=%d",
 		model.FamilyCount, len(universe.Families), model.RewriteCount, model.UnavailableCount, model.ObligationCount, model.ResultObligationCount, directCount, retagCount,
 	)
 }
