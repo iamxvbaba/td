@@ -41,12 +41,15 @@ func (t *formattedSource) WriteFile(name string, content []byte) error {
 }
 
 // formatSourceCanonical renders content in the repository's canonical generated
-// form. go/format.Source is not idempotent for doc comments: a single pass can
-// leave the templates' link lists, numbered references and indented examples in
-// their raw layout. The committed generated files are the stable fixpoint, so
-// sources carrying those sections are formatted until the result stops
-// changing. Files without such sections (notably the tlprofile sidecar) are
-// formatted once, keeping the extra cost off the largest generated inputs.
+// form. go/format.Source is not always idempotent for doc comments: a single
+// pass can leave the templates' link lists, numbered references and indented
+// examples in their raw layout, most visibly when a rendered comment still
+// carries the CRLF of a Windows template checkout. Sources carrying one of the
+// sections enumerated by hasReflowableDocComment are therefore formatted until
+// the result stops changing, and a source that never reaches a fixpoint within
+// the bound is an error rather than a silent divergence from the committed
+// files. Sources without such a section (notably the tlprofile sidecar) are
+// formatted once, keeping the extra pass off the largest generated inputs.
 func formatSourceCanonical(content []byte) ([]byte, error) {
 	out, err := format.Source(content)
 	if err != nil {
@@ -55,19 +58,25 @@ func formatSourceCanonical(content []byte) ([]byte, error) {
 	if !hasReflowableDocComment(out) {
 		return out, nil
 	}
-	for i := 0; i < 3; i++ {
+	for i := 0; i < 4; i++ {
 		next, err := format.Source(out)
 		if err != nil {
 			return nil, err
 		}
 		if bytes.Equal(next, out) {
-			break
+			return out, nil
 		}
 		out = next
 	}
-	return out, nil
+	return nil, fmt.Errorf("generated source did not reach a gofmt fixpoint")
 }
 
+// hasReflowableDocComment reports whether source contains a doc-comment section
+// that gofmt can reflow on a later pass. This is an exhaustive marker set, not
+// a guess: the generated templates emit exactly four such sections, from
+// print_errors ("Possible errors:"), print_links ("Links:") and the class
+// interface template ("Constructors:" and "Example:"). A new reflowable section
+// must be added here as well.
 func hasReflowableDocComment(source []byte) bool {
 	for _, marker := range [][]byte{
 		[]byte("Possible errors:"),

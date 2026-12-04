@@ -62,7 +62,7 @@ codec wires 1604; unprofiled wrapper invariants 397 with 922 known RPC wire IDs.
 ## Verification
 
 The canonical pair assertion moves to Layer 236
-(`tlprofile/layer233_test.go:TestLayer236CanonicalProfile`). Regenerate with
+(`tlprofile/layer236_test.go:TestLayer236CanonicalProfile`). Regenerate with
 `go generate .` and re-run `go test ./gen/... ./cmd/gotdgen ./tlprofile`,
 `go test ./...` and `go vet ./gen/... ./cmd/gotdgen ./tlprofile`. Keep every
 prior exact profile wire ID. This protocol change allocates no PTS/QTS, durable

@@ -90,8 +90,9 @@ with 922 known RPC wire IDs.
 
 ## Verification
 
-`tlprofile/layer233_test.go` and the previous exact-profile oracles are kept;
-the canonical pair assertion moves to Layer 236. Regenerate with `go generate .`
+`tlprofile/layer235_test.go` / `tlprofile/layer236_test.go` and the previous
+exact-profile oracles are kept; the canonical pair assertion moves to Layer 236.
+Regenerate with `go generate .`
 and re-run `go test ./gen/... ./cmd/gotdgen ./tlprofile`, `go test ./...` and
 `go vet ./gen/... ./cmd/gotdgen ./tlprofile`. Keep every prior exact profile
 wire ID. This protocol change allocates no PTS/QTS, durable outbox event or

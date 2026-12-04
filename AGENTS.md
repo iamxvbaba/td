@@ -255,7 +255,7 @@ the lock. Do not blindly accept. The usual suspects:
 | `gen/layer_rpc_model_test.go`, `gen/layer_wire_model_test.go` | RPC/route model expectations |
 | `tlprofile/*_test.go` | canonical profile pair, per-layer wire oracles |
 
-Rename the "…225Through234"-style tests to the new top layer and update any
+Rename the "…225ThroughNNN"-style tests to the new top layer and update any
 `LAYER`/`ProfileCanonical` assertions. Add or extend a `tlprofile/layer<N>_test.go`
 with wire oracles for the constructors the layer changed (especially retagged
 request bodies and new `Update` drops).
@@ -288,8 +288,10 @@ go vet ./gen/... ./cmd/gotdgen ./tlprofile
 git diff --check
 ```
 
-CI runs the full `go test ./...` suite (not `make check_generated`), but keep the
-generated tree reproducible anyway. The `gen` suite builds a model per exact
+CI runs the full `go test ./...` suite, and the `gen` job in
+`.github/workflows/lint.yml` runs `make generate` followed by
+`git diff --exit-code`, so a stale generated tree fails CI. The `gen` suite
+builds a model per exact
 profile, so it scales with the layer window: a `-race` run that was ~21m at ten
 profiles exceeds the old budget at twelve. The `test` job's `--timeout` is
 per-matrix in `.github/workflows/ci.yml`; if the `-race` job times out, raise
