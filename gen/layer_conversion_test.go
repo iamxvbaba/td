@@ -119,7 +119,7 @@ func TestProjectionObligationsPreferUpdateOverNewOnly(t *testing.T) {
 	}
 }
 
-func TestLayerConversionPlanTelegram225Through236(t *testing.T) {
+func TestLayerConversionPlanTelegram225Through237(t *testing.T) {
 	set, err := semantic.LoadUniverse("../_schema/layers/manifest.json")
 	if err != nil {
 		t.Fatal(err)
@@ -135,14 +135,14 @@ func TestLayerConversionPlanTelegram225Through236(t *testing.T) {
 	want := map[LayerObligationKind]int{
 		LayerObligationAtomicFlagGroup:  0,
 		LayerObligationDiscard:          2,
-		LayerObligationFieldProjection:  628,
+		LayerObligationFieldProjection:  646,
 		LayerObligationFieldReplacement: 0,
 		LayerObligationIncompatible:     38,
-		LayerObligationNewOnly:          1895,
+		LayerObligationNewOnly:          2220,
 		LayerObligationOldOnly:          73,
-		LayerObligationRequired:         24,
+		LayerObligationRequired:         28,
 		LayerObligationResult:           8,
-		LayerObligationUpdateProjection: 133,
+		LayerObligationUpdateProjection: 157,
 	}
 	for kind, expected := range want {
 		if got := counts[kind]; got != expected {

@@ -166,6 +166,23 @@ Adding a schema-identical next profile therefore only extends generated profile
 metadata and switch cases. A genuinely changed schema stops at generation time
 until its semantic policy and typed hook are supplied.
 
+### Layer 237 review record
+
+Canonical Layer 237 comes from official Telegram Desktop
+`dev@0828b3c121778001ff9402e18473d1d5f9d8d20d`; exact profiles 225–236 remain
+available. The [Layer 237 review](LAYER237_REVIEW.md) locks provenance, the four
+changed constructors (`authorization` keeps `#ad01d61d` and only adds optional
+`sim_bind_primary`; `feed.feedMessagesNotModified` → `#c7a196e2` and
+`feed.feedMessages` → `#b5704d14` both add required `settings`;
+`feed.getFeed` → `#9be28f71` adds optional `settings`, which drops for 225–236
+by the generic default), and the new SIM-bind and feed-settings families. The
+required `settings` on the `feed.FeedMessages` variants defaults to the empty
+`FeedSettings` for 235–236 so older clients keep loading the filterless feed.
+The two new updates (`updateSimBindState`, `updateForYouSettings`) drop for
+225–236 like every non-wallet update. The 353-entry policy gains 24 update drops
+and four required-field defaults for 381 entries. No existing update's
+`pts`/`pts_count` changes and the MTProto transport schema is unchanged.
+
 ### Layer 236 review record
 
 Canonical Layer 236 comes from official Telegram Desktop
