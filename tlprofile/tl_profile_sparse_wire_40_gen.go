@@ -42,7 +42,7 @@ func layerEncodeWire20212ca8BareBody(profile LayerProfile, value *tg.PhotosPhoto
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			if err := layerEncodeClassPhotoBody(profile, value.Photo, b, state); err != nil {
 				return fmt.Errorf("encode field photo: %w", err)
@@ -86,7 +86,7 @@ func layerEncodeWire20212ca8BareBody(profile LayerProfile, value *tg.PhotosPhoto
 
 func layerDecodeWire20212ca8(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.PhotosPhoto, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypePhotosPhoto, WireID: 0x20212ca8, Reason: "wire ID is unavailable in exact profile"}
@@ -108,7 +108,7 @@ func layerDecodeWire20212ca8Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.PhotosPhoto)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded10 tg.PhotoClass
 			layerClass11, err := layerDecodeClassPhoto(profile, b, state)
@@ -164,7 +164,7 @@ func layerEncodeWire278f2868BareBody(profile LayerProfile, value *tg.ChannelAdmi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			if err := layerEncodeClassMessageBody(profile, value.Message, b, state); err != nil {
 				return fmt.Errorf("encode field message: %w", err)
@@ -179,7 +179,7 @@ func layerEncodeWire278f2868BareBody(profile LayerProfile, value *tg.ChannelAdmi
 
 func layerDecodeWire278f2868(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.ChannelAdminLogEventActionSendMessage, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeChannelAdminLogEventActionSendMessage, WireID: 0x278f2868, Reason: "wire ID is unavailable in exact profile"}
@@ -201,7 +201,7 @@ func layerDecodeWire278f2868Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.ChannelAdminLogEventActionSendMessage)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded2 tg.MessageClass
 			layerClass3, err := layerDecodeClassMessage(profile, b, state)
@@ -267,7 +267,7 @@ func layerEncodeWire416c56e8BareBody(profile LayerProfile, value *tg.PaymentsUni
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			if err := layerEncodeClassStarGiftBody(profile, value.Gift, b, state); err != nil {
 				return fmt.Errorf("encode field gift: %w", err)
@@ -340,7 +340,7 @@ func layerEncodeWire416c56e8BareBody(profile LayerProfile, value *tg.PaymentsUni
 
 func layerDecodeWire416c56e8(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.PaymentsUniqueStarGift, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypePaymentsUniqueStarGift, WireID: 0x416c56e8, Reason: "wire ID is unavailable in exact profile"}
@@ -362,7 +362,7 @@ func layerDecodeWire416c56e8Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.PaymentsUniqueStarGift)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded18 tg.StarGiftClass
 			layerClass19, err := layerDecodeClassStarGift(profile, b, state)
@@ -448,7 +448,7 @@ func layerEncodeWire444a6568BareBody(profile LayerProfile, value *tg.MessageActi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Accepted {
@@ -507,7 +507,7 @@ func layerEncodeWire444a6568BareBody(profile LayerProfile, value *tg.MessageActi
 
 func layerDecodeWire444a6568(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.MessageActionStarGiftOnchainOffer, error) {
 	switch profile {
-	case LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeMessageActionStarGiftOnchainOffer, WireID: 0x444a6568, Reason: "wire ID is unavailable in exact profile"}
@@ -529,7 +529,7 @@ func layerDecodeWire444a6568Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.MessageActionStarGiftOnchainOffer)
 	_ = value
 	switch profile {
-	case LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -663,7 +663,7 @@ func layerEncodeWire58707d28BareBody(profile LayerProfile, value *tg.ChannelAdmi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			if err := layerEncodeClassForumTopicBody(profile, value.Topic, b, state); err != nil {
 				return fmt.Errorf("encode field topic: %w", err)
@@ -678,7 +678,7 @@ func layerEncodeWire58707d28BareBody(profile LayerProfile, value *tg.ChannelAdmi
 
 func layerDecodeWire58707d28(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.ChannelAdminLogEventActionCreateTopic, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeChannelAdminLogEventActionCreateTopic, WireID: 0x58707d28, Reason: "wire ID is unavailable in exact profile"}
@@ -700,7 +700,7 @@ func layerDecodeWire58707d28Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.ChannelAdminLogEventActionCreateTopic)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded2 tg.ForumTopicClass
 			layerClass3, err := layerDecodeClassForumTopic(profile, b, state)
@@ -762,7 +762,7 @@ func layerEncodeWire70b772a8BareBody(profile LayerProfile, value *tg.ContactsTop
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			if len(value.Categories) > layerCodecMaxVectorElements {
 				return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "vector length exceeds generated limit"}
@@ -862,7 +862,7 @@ func layerEncodeWire70b772a8BareBody(profile LayerProfile, value *tg.ContactsTop
 
 func layerDecodeWire70b772a8(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.ContactsTopPeers, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeContactsTopPeers, WireID: 0x70b772a8, Reason: "wire ID is unavailable in exact profile"}
@@ -884,7 +884,7 @@ func layerDecodeWire70b772a8Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.ContactsTopPeers)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded25 []tg.TopPeerCategoryPeers
 			layerDecodeState26, err := layerCodecDescend(profile, "decode", state)
@@ -1027,7 +1027,7 @@ func layerEncodeWire9a98ad68BareBody(profile LayerProfile, value *tg.ChannelsEdi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var wireFlags0 bin.Fields
 			if value.Flags.Has(0) || value.Rank != "" {
@@ -1061,7 +1061,7 @@ func layerEncodeWire9a98ad68BareBody(profile LayerProfile, value *tg.ChannelsEdi
 
 func layerDecodeWire9a98ad68(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.ChannelsEditAdminRequest, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticMethodChannelsEditAdmin, WireID: 0x9a98ad68, Reason: "wire ID is unavailable in exact profile"}
@@ -1083,7 +1083,7 @@ func layerDecodeWire9a98ad68Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.ChannelsEditAdminRequest)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -1154,7 +1154,7 @@ func layerEncodeWireb373fe68BareBody(profile LayerProfile, value *tg.UpdateBotWi
 	}
 	state = &child
 	switch profile {
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerEncoded4 *bin.Buffer
 			layerPresent6 := (value.Flags.Has(1) || !value.WalletCard.Zero())
@@ -1218,7 +1218,7 @@ func layerEncodeWireb373fe68BareBody(profile LayerProfile, value *tg.UpdateBotWi
 
 func layerDecodeWireb373fe68(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.UpdateBotWidgetQuery, error) {
 	switch profile {
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeUpdateBotWidgetQuery, WireID: 0xb373fe68, Reason: "wire ID is unavailable in exact profile"}
@@ -1240,7 +1240,7 @@ func layerDecodeWireb373fe68Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.UpdateBotWidgetQuery)
 	_ = value
 	switch profile {
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var wireFlags0 bin.Fields
 			if err := wireFlags0.Decode(b); err != nil {
@@ -1368,7 +1368,7 @@ func layerEncodeWirecae68768BareBody(profile LayerProfile, value *tg.StoriesPeer
 	}
 	state = &child
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			b.PutID(0x9a35e999)
 			if err := layerEncodeWire9a35e999BareBody(profile, &(value.Stories), b, state); err != nil {
@@ -1442,7 +1442,7 @@ func layerEncodeWirecae68768BareBody(profile LayerProfile, value *tg.StoriesPeer
 
 func layerDecodeWirecae68768(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (*tg.StoriesPeerStories, error) {
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, Semantic: LayerSemanticTypeStoriesPeerStories, WireID: 0xcae68768, Reason: "wire ID is unavailable in exact profile"}
@@ -1464,7 +1464,7 @@ func layerDecodeWirecae68768Bare(profile LayerProfile, b *bin.Buffer, state *lay
 	value := new(tg.StoriesPeerStories)
 	_ = value
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
 		{
 			var layerDecoded18 tg.PeerStories
 			layerConcrete19, err := layerDecodeWire9a35e999(profile, b, state)

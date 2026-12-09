@@ -11,21 +11,21 @@ for source reference, but `gif-download` and `userbot` still depend on
 before they can be built against this renamed module and are not part of this
 fork's release gate.
 
-## Layer 236 release
+## Layer 237 release
 
-The canonical model is Layer 236 from official Telegram Desktop `dev`; exact
-profiles 225–236 remain available. Layers 235–236 add the feed, bot-profile
-widget, voip, wallet-staking and feed-sponsored families and retag
-`channels.joinChannel` (optional `for_news`, dropped for 225–234) and
-`messages.sponsoredMessages` (optional `first_after_posts`, dropped for
-225–235). The Layer 225 `channels.joinChannel` result keeps its
-`layerAdaptChatInviteJoinResultToUpdates` / `layerAdaptUpdatesToChatInviteJoinResult`
-adapters re-keyed to the new canonical shape, and the four Layer 235 updates
-drop for historical profiles like every other non-wallet update. See the source,
-conversion decisions and verification in the
+The canonical model is Layer 237 from official Telegram Desktop `dev`; exact
+profiles 225–236 remain available. Layer 237 adds the SIM-bind and feed-settings
+families and retags `feed.feedMessages` / `feed.feedMessagesNotModified` (adding
+required `settings`) and `feed.getFeed` (optional `settings`, dropped for
+225–236). `authorization` keeps its wire ID and only adds optional
+`sim_bind_primary` (dropped for 225–236), and the two new updates
+(`updateSimBindState`, `updateForYouSettings`) drop for historical profiles like
+every other non-wallet update. The required feed `settings` defaults to the empty
+`FeedSettings` for 235–236 so those clients keep loading the filterless feed. See
+the source, conversion decisions and verification in the
+[Layer 237 review](_schema/layers/LAYER237_REVIEW.md); the
 [Layer 236 review](_schema/layers/LAYER236_REVIEW.md) and
-[Layer 235 review](_schema/layers/LAYER235_REVIEW.md); earlier reviews remain
-historical.
+[Layer 235 review](_schema/layers/LAYER235_REVIEW.md) remain historical.
 
 ## Fork maintenance
 

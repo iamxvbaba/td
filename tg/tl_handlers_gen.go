@@ -1910,6 +1910,26 @@ func (u UpdateDispatcher) OnReadFeed(handler ReadFeedHandler) {
 	}
 }
 
+// SimBindStateHandler is a SimBindState event handler.
+type SimBindStateHandler func(ctx context.Context, e Entities, update *UpdateSimBindState) error
+
+// OnSimBindState sets SimBindState handler.
+func (u UpdateDispatcher) OnSimBindState(handler SimBindStateHandler) {
+	u.handlers[UpdateSimBindStateTypeID] = func(ctx context.Context, e Entities, update UpdateClass) error {
+		return handler(ctx, e, update.(*UpdateSimBindState))
+	}
+}
+
+// ForYouSettingsHandler is a ForYouSettings event handler.
+type ForYouSettingsHandler func(ctx context.Context, e Entities, update *UpdateForYouSettings) error
+
+// OnForYouSettings sets ForYouSettings handler.
+func (u UpdateDispatcher) OnForYouSettings(handler ForYouSettingsHandler) {
+	u.handlers[UpdateForYouSettingsTypeID] = func(ctx context.Context, e Entities, update UpdateClass) error {
+		return handler(ctx, e, update.(*UpdateForYouSettings))
+	}
+}
+
 // OnFallback sets fallback handler.
 func (u *UpdateDispatcher) OnFallback(handler Handler) {
 	u.fallback = handler

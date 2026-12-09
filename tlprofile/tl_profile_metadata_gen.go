@@ -48,7 +48,8 @@ const (
 	Profile234       Profile = 234
 	Profile235       Profile = 235
 	Profile236       Profile = 236
-	ProfileCanonical Profile = 236
+	Profile237       Profile = 237
+	ProfileCanonical Profile = 237
 )
 
 // ResolveProfile accepts only exact generated profiles.
@@ -78,6 +79,8 @@ func ResolveProfile(layer int) (Profile, bool) {
 		return Profile235, true
 	case Profile236:
 		return Profile236, true
+	case Profile237:
+		return Profile237, true
 	default:
 		return 0, false
 	}
@@ -121,6 +124,8 @@ const (
 	SemanticTypeAccountSavedRingtones                                             SemanticID = 0x0b047c6cd27d9a37
 	SemanticTypeAccountSavedRingtonesNotModified                                  SemanticID = 0xc2bd2a23091016d2
 	SemanticTypeAccountSentEmailCode                                              SemanticID = 0x7d6d428c5834d532
+	SemanticTypeAccountSimBindChallenge                                           SemanticID = 0xd8f95365584fc25d
+	SemanticTypeAccountSimBindState                                               SemanticID = 0x38c29955f478a668
 	SemanticTypeAccountTakeout                                                    SemanticID = 0xaaf1ca4f361291ed
 	SemanticTypeAccountThemes                                                     SemanticID = 0x6e145dfbcd18a8b4
 	SemanticTypeAccountThemesNotModified                                          SemanticID = 0xa84e932601bf5188
@@ -462,6 +467,8 @@ const (
 	SemanticTypeFeedFeedMessages                                                  SemanticID = 0x6be6194f72dca1f1
 	SemanticTypeFeedFeedMessagesNotModified                                       SemanticID = 0x5b2dcdab5b19641a
 	SemanticTypeFeedForYouFeed                                                    SemanticID = 0x59abd81f5831f357
+	SemanticTypeFeedHiddenChannel                                                 SemanticID = 0xfc37e26da6048a6e
+	SemanticTypeFeedHiddenChannels                                                SemanticID = 0x0be9fa8479658856
 	SemanticTypeFeedInterestCategories                                            SemanticID = 0x206f9286d9a836be
 	SemanticTypeFeedInterestCategoriesNotModified                                 SemanticID = 0xb203fd7dbb148bab
 	SemanticTypeFeedInterestCategory                                              SemanticID = 0x8914ba3e60f324f6
@@ -469,6 +476,8 @@ const (
 	SemanticTypeFeedItemMessage                                                   SemanticID = 0xc68700e76a1fb513
 	SemanticTypeFeedItemMessageGroup                                              SemanticID = 0xdf579ee8823f3134
 	SemanticTypeFeedPosition                                                      SemanticID = 0x9bc3f32edab842c4
+	SemanticTypeFeedSettings                                                      SemanticID = 0x94c147f469e554f9
+	SemanticTypeFeedSourcesSettings                                               SemanticID = 0x21ef63271e8991f2
 	SemanticTypeFileHash                                                          SemanticID = 0xdf6043281e9af9de
 	SemanticTypeFolder                                                            SemanticID = 0xaac10cb2e6ebf1ac
 	SemanticTypeFolderPeer                                                        SemanticID = 0x0afdd75a55a0441e
@@ -602,6 +611,8 @@ const (
 	SemanticTypeInputEncryptedFileLocation                                        SemanticID = 0xdc0271a1901bda2e
 	SemanticTypeInputEncryptedFileUploaded                                        SemanticID = 0x25b47038391bb4b2
 	SemanticTypeInputFeedEvent                                                    SemanticID = 0xb88a89f8e1254fa0
+	SemanticTypeInputFeedPost                                                     SemanticID = 0xe8e391b5aa025f59
+	SemanticTypeInputFeedPostText                                                 SemanticID = 0xf51492ff67b320ad
 	SemanticTypeInputFile                                                         SemanticID = 0x0cee7ca8aade829b
 	SemanticTypeInputFileBig                                                      SemanticID = 0xe4e229525a343246
 	SemanticTypeInputFileLocation                                                 SemanticID = 0x5e4b70f56a888b20
@@ -772,6 +783,9 @@ const (
 	SemanticTypeInputSecureValue                                                  SemanticID = 0x79e3ac86ad3ff687
 	SemanticTypeInputSendMessageRichMessageDraftAction                            SemanticID = 0xceeed76d0517fb60
 	SemanticTypeInputShareThemeGift                                               SemanticID = 0x621c9ee12dc6ccb4
+	SemanticTypeInputSimBindDiagnosticEvent                                       SemanticID = 0x13cdad8fd88c0019
+	SemanticTypeInputSimBindDiagnosticSubscription                                SemanticID = 0x907ffcb6c5cf9f47
+	SemanticTypeInputSimInfo                                                      SemanticID = 0x61a3d3fcbfe95828
 	SemanticTypeInputSingleMedia                                                  SemanticID = 0x4738bd312dc813c1
 	SemanticTypeInputStarGiftAuction                                              SemanticID = 0xfe02fa8b6080b167
 	SemanticTypeInputStarGiftAuctionSlug                                          SemanticID = 0x6989d59683ca3f7d
@@ -1684,6 +1698,7 @@ const (
 	SemanticTypeUpdateEphemeralBotCallbackQuery                                   SemanticID = 0x73dba7af2bb7b732
 	SemanticTypeUpdateFavedStickers                                               SemanticID = 0x2c12f1fd2c1ecfca
 	SemanticTypeUpdateFolderPeers                                                 SemanticID = 0x255351a743fe3528
+	SemanticTypeUpdateForYouSettings                                              SemanticID = 0xafb37ee310804878
 	SemanticTypeUpdateGeoLiveViewed                                               SemanticID = 0x5c0c6340df2017ac
 	SemanticTypeUpdateGroupCall                                                   SemanticID = 0xaa7912031ae2b41b
 	SemanticTypeUpdateGroupCallChainBlocks                                        SemanticID = 0x46d73c7a246d1b1d
@@ -1764,6 +1779,7 @@ const (
 	SemanticTypeUpdateShortChatMessage                                            SemanticID = 0x51ec3352b263d4a0
 	SemanticTypeUpdateShortMessage                                                SemanticID = 0xdbd097e7c7d29e1e
 	SemanticTypeUpdateShortSentMessage                                            SemanticID = 0x2720e85fbd94d2eb
+	SemanticTypeUpdateSimBindState                                                SemanticID = 0xafc96479fd8b9ace
 	SemanticTypeUpdateSMSJob                                                      SemanticID = 0xdede5969c9f443f9
 	SemanticTypeUpdateStarGiftAuctionState                                        SemanticID = 0x5a3cc7c2e89b3daf
 	SemanticTypeUpdateStarGiftAuctionUserState                                    SemanticID = 0x7ad1568028e9b5b8
@@ -1906,6 +1922,8 @@ const (
 	SemanticMethodAccountConfirmBotConnection                                     SemanticID = 0x37b25b0f9d749f4f
 	SemanticMethodAccountConfirmPasswordEmail                                     SemanticID = 0x04d4ea2153a40b7b
 	SemanticMethodAccountConfirmPhone                                             SemanticID = 0x59785979f2214e89
+	SemanticMethodAccountConfirmSimBind                                           SemanticID = 0x9a0903155b63f31f
+	SemanticMethodAccountConfirmSimBindOutbound                                   SemanticID = 0x09796d692dc2556d
 	SemanticMethodAccountCreateBusinessChatLink                                   SemanticID = 0x5c0bb2a6fed85c29
 	SemanticMethodAccountCreateTheme                                              SemanticID = 0x71858e4aa9d7290e
 	SemanticMethodAccountDeclinePasswordReset                                     SemanticID = 0x4794021df158d8bc
@@ -1951,6 +1969,7 @@ const (
 	SemanticMethodAccountGetSavedMusicIDs                                         SemanticID = 0x4153cfb76d143ea8
 	SemanticMethodAccountGetSavedRingtones                                        SemanticID = 0xc5d03f4acdd69ac3
 	SemanticMethodAccountGetSecureValue                                           SemanticID = 0x3be808697532054c
+	SemanticMethodAccountGetSimBindState                                          SemanticID = 0x56121c3b1776a80f
 	SemanticMethodAccountGetTheme                                                 SemanticID = 0x582b6dd67dc4c4c0
 	SemanticMethodAccountGetThemes                                                SemanticID = 0x93a9d588668f5bc1
 	SemanticMethodAccountGetTmpPassword                                           SemanticID = 0xc03941a647c4c0dd
@@ -1969,6 +1988,10 @@ const (
 	SemanticMethodAccountReorderUsernames                                         SemanticID = 0xae835539e6b25841
 	SemanticMethodAccountReportPeer                                               SemanticID = 0x1525dd2df913353c
 	SemanticMethodAccountReportProfilePhoto                                       SemanticID = 0x2b1986fb6debcbdb
+	SemanticMethodAccountReportSimBindDiagnostics                                 SemanticID = 0xf458c5de81b91f38
+	SemanticMethodAccountReportSimState                                           SemanticID = 0x126788ea2ed16981
+	SemanticMethodAccountRequestSimBind                                           SemanticID = 0x6af4e43c94e4d9f3
+	SemanticMethodAccountRequestSimBindOutbound                                   SemanticID = 0x4778a92b1380debc
 	SemanticMethodAccountResendPasswordEmail                                      SemanticID = 0x8a72989b2d30d43f
 	SemanticMethodAccountResetAuthorization                                       SemanticID = 0x99d6769d782eb004
 	SemanticMethodAccountResetNotifySettings                                      SemanticID = 0xcb1b076af4dcf8b9
@@ -2228,11 +2251,18 @@ const (
 	SemanticMethodFeedDislikePost                                                 SemanticID = 0x8bd5a7f3535e32ad
 	SemanticMethodFeedGetFeed                                                     SemanticID = 0x7af8dc8b9e3873d5
 	SemanticMethodFeedGetForYou                                                   SemanticID = 0x7c974a05fcc012a7
+	SemanticMethodFeedGetHiddenChannels                                           SemanticID = 0x8ea00fcce032588b
 	SemanticMethodFeedGetInterestCategories                                       SemanticID = 0x8cc1a33660045fe3
+	SemanticMethodFeedGetSettings                                                 SemanticID = 0xde80ec5b702400a5
 	SemanticMethodFeedGetSponsoredMessages                                        SemanticID = 0x4836e71e1ccc0dca
 	SemanticMethodFeedLikePost                                                    SemanticID = 0x8d20a13ae83d535d
 	SemanticMethodFeedReadFeed                                                    SemanticID = 0x5639c4f279af6750
+	SemanticMethodFeedSetChannelHidden                                            SemanticID = 0x75820a8d437a64ac
+	SemanticMethodFeedSetExpandedView                                             SemanticID = 0x17e0a5c227130a9e
+	SemanticMethodFeedSetForYouSettings                                           SemanticID = 0x7ba7de2af911b352
 	SemanticMethodFeedSetInterestCategories                                       SemanticID = 0xbb88ee7c2b8b82b6
+	SemanticMethodFeedSetSelectedTab                                              SemanticID = 0xf09827dc811871e3
+	SemanticMethodFeedTranslatePosts                                              SemanticID = 0xbf33e0c130123850
 	SemanticMethodFoldersEditPeerFolders                                          SemanticID = 0x9a42556d276afb78
 	SemanticMethodFragmentGetCollectibleInfo                                      SemanticID = 0x73dc22d2f7556d23
 	SemanticMethodHelpAcceptTermsOfService                                        SemanticID = 0x3680bc9559aa7310
@@ -2814,6 +2844,9 @@ const (
 	FieldAccountConfirmPasswordEmailCode                    FieldID = 0xbd679167d5a24893
 	FieldAccountConfirmPhonePhoneCode                       FieldID = 0xf9e7bd43d2e17674
 	FieldAccountConfirmPhonePhoneCodeHash                   FieldID = 0xbd817ba4ac546028
+	FieldAccountConfirmSimBindPhoneCode                     FieldID = 0x1cecfa618cd865ff
+	FieldAccountConfirmSimBindPhoneCodeHash                 FieldID = 0xaa177ad046f4e25d
+	FieldAccountConfirmSimBindOutboundToken                 FieldID = 0x6a128e36b6f8c2de
 	FieldAccountCreateThemeSettings                         FieldID = 0xd296a827a6b5292e
 	FieldAccountCreateThemeSlug                             FieldID = 0x3d935e9c93599fc4
 	FieldAccountCreateThemeTitle                            FieldID = 0xc7cfb2edd45ef6ad
@@ -2841,6 +2874,7 @@ const (
 	FieldAccountReorderUsernamesOrder                       FieldID = 0xddfae040b265bd54
 	FieldAccountReportPeerMessage                           FieldID = 0x17f92aebee5401c8
 	FieldAccountReportProfilePhotoMessage                   FieldID = 0x97de70f568edfebd
+	FieldAccountReportSimBindDiagnosticsEvents              FieldID = 0xed78e5af14eb2500
 	FieldAccountResolveBusinessChatLinkSlug                 FieldID = 0x943580f56bdc3492
 	FieldAccountSendChangePhoneCodePhoneNumber              FieldID = 0x3c9b20443ac324e9
 	FieldAccountSendConfirmPhoneCodeHash                    FieldID = 0x1d270bf83d69d83d
@@ -3065,9 +3099,16 @@ const (
 	FieldFeedGetFeedLimit                                   FieldID = 0xe23d36792bcccef6
 	FieldFeedGetForYouLimit                                 FieldID = 0x5aa2a2e4478b9398
 	FieldFeedGetForYouQuery                                 FieldID = 0xa7b411af757b969d
+	FieldFeedGetHiddenChannelsLimit                         FieldID = 0x00306b97f6c818bf
+	FieldFeedGetHiddenChannelsOffset                        FieldID = 0x288131f7c4e0beb0
+	FieldFeedGetHiddenChannelsQuery                         FieldID = 0xb782675890cdaf62
 	FieldFeedLikePostMsgID                                  FieldID = 0x6f1e8b5d4297363b
 	FieldFeedReadFeedFilterID                               FieldID = 0x3bc705a0e1ecb43b
+	FieldFeedSetForYouSettingsDoNotTranslateLangs           FieldID = 0x84bdb529b0d101f2
+	FieldFeedSetForYouSettingsTranslateToLang               FieldID = 0xab7f50f014d2bfae
 	FieldFeedSetInterestCategoriesCategoryIDs               FieldID = 0x7e1c94c56207e822
+	FieldFeedTranslatePostsPosts                            FieldID = 0x3e01140a8b5c386c
+	FieldFeedTranslatePostsToLang                           FieldID = 0xc528664e32f73e73
 	FieldFoldersEditPeerFoldersFolderPeers                  FieldID = 0xf1273f3966b14af2
 	FieldHelpDismissSuggestionSuggestion                    FieldID = 0x73c907f88cc53464
 	FieldHelpEditUserInfoEntities                           FieldID = 0x3da7e39c1d7abd73
@@ -3813,6 +3854,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "account.savedRingtonesNotModified", true
 	case SemanticTypeAccountSentEmailCode:
 		return "type", "account.sentEmailCode", true
+	case SemanticTypeAccountSimBindChallenge:
+		return "type", "account.simBindChallenge", true
+	case SemanticTypeAccountSimBindState:
+		return "type", "account.simBindState", true
 	case SemanticTypeAccountTakeout:
 		return "type", "account.takeout", true
 	case SemanticTypeAccountThemes:
@@ -4495,6 +4540,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "feed.feedMessagesNotModified", true
 	case SemanticTypeFeedForYouFeed:
 		return "type", "feed.forYouFeed", true
+	case SemanticTypeFeedHiddenChannel:
+		return "type", "feed.hiddenChannel", true
+	case SemanticTypeFeedHiddenChannels:
+		return "type", "feed.hiddenChannels", true
 	case SemanticTypeFeedInterestCategories:
 		return "type", "feed.interestCategories", true
 	case SemanticTypeFeedInterestCategoriesNotModified:
@@ -4509,6 +4558,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "feedItemMessageGroup", true
 	case SemanticTypeFeedPosition:
 		return "type", "feedPosition", true
+	case SemanticTypeFeedSettings:
+		return "type", "feedSettings", true
+	case SemanticTypeFeedSourcesSettings:
+		return "type", "feedSourcesSettings", true
 	case SemanticTypeFileHash:
 		return "type", "fileHash", true
 	case SemanticTypeFolder:
@@ -4775,6 +4828,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "inputEncryptedFileUploaded", true
 	case SemanticTypeInputFeedEvent:
 		return "type", "inputFeedEvent", true
+	case SemanticTypeInputFeedPost:
+		return "type", "inputFeedPost", true
+	case SemanticTypeInputFeedPostText:
+		return "type", "inputFeedPostText", true
 	case SemanticTypeInputFile:
 		return "type", "inputFile", true
 	case SemanticTypeInputFileBig:
@@ -5115,6 +5172,12 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "inputSendMessageRichMessageDraftAction", true
 	case SemanticTypeInputShareThemeGift:
 		return "type", "inputShareThemeGift", true
+	case SemanticTypeInputSimBindDiagnosticEvent:
+		return "type", "inputSimBindDiagnosticEvent", true
+	case SemanticTypeInputSimBindDiagnosticSubscription:
+		return "type", "inputSimBindDiagnosticSubscription", true
+	case SemanticTypeInputSimInfo:
+		return "type", "inputSimInfo", true
 	case SemanticTypeInputSingleMedia:
 		return "type", "inputSingleMedia", true
 	case SemanticTypeInputStarGiftAuction:
@@ -6939,6 +7002,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "updateFavedStickers", true
 	case SemanticTypeUpdateFolderPeers:
 		return "type", "updateFolderPeers", true
+	case SemanticTypeUpdateForYouSettings:
+		return "type", "updateForYouSettings", true
 	case SemanticTypeUpdateGeoLiveViewed:
 		return "type", "updateGeoLiveViewed", true
 	case SemanticTypeUpdateGroupCall:
@@ -7099,6 +7164,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "updateShortMessage", true
 	case SemanticTypeUpdateShortSentMessage:
 		return "type", "updateShortSentMessage", true
+	case SemanticTypeUpdateSimBindState:
+		return "type", "updateSimBindState", true
 	case SemanticTypeUpdateSMSJob:
 		return "type", "updateSmsJob", true
 	case SemanticTypeUpdateStarGiftAuctionState:
@@ -7383,6 +7450,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.confirmPasswordEmail", true
 	case SemanticMethodAccountConfirmPhone:
 		return "function", "account.confirmPhone", true
+	case SemanticMethodAccountConfirmSimBind:
+		return "function", "account.confirmSimBind", true
+	case SemanticMethodAccountConfirmSimBindOutbound:
+		return "function", "account.confirmSimBindOutbound", true
 	case SemanticMethodAccountCreateBusinessChatLink:
 		return "function", "account.createBusinessChatLink", true
 	case SemanticMethodAccountCreateTheme:
@@ -7473,6 +7544,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.getSavedRingtones", true
 	case SemanticMethodAccountGetSecureValue:
 		return "function", "account.getSecureValue", true
+	case SemanticMethodAccountGetSimBindState:
+		return "function", "account.getSimBindState", true
 	case SemanticMethodAccountGetTheme:
 		return "function", "account.getTheme", true
 	case SemanticMethodAccountGetThemes:
@@ -7509,6 +7582,14 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.reportPeer", true
 	case SemanticMethodAccountReportProfilePhoto:
 		return "function", "account.reportProfilePhoto", true
+	case SemanticMethodAccountReportSimBindDiagnostics:
+		return "function", "account.reportSimBindDiagnostics", true
+	case SemanticMethodAccountReportSimState:
+		return "function", "account.reportSimState", true
+	case SemanticMethodAccountRequestSimBind:
+		return "function", "account.requestSimBind", true
+	case SemanticMethodAccountRequestSimBindOutbound:
+		return "function", "account.requestSimBindOutbound", true
 	case SemanticMethodAccountResendPasswordEmail:
 		return "function", "account.resendPasswordEmail", true
 	case SemanticMethodAccountResetAuthorization:
@@ -8027,16 +8108,30 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "feed.getFeed", true
 	case SemanticMethodFeedGetForYou:
 		return "function", "feed.getForYou", true
+	case SemanticMethodFeedGetHiddenChannels:
+		return "function", "feed.getHiddenChannels", true
 	case SemanticMethodFeedGetInterestCategories:
 		return "function", "feed.getInterestCategories", true
+	case SemanticMethodFeedGetSettings:
+		return "function", "feed.getSettings", true
 	case SemanticMethodFeedGetSponsoredMessages:
 		return "function", "feed.getSponsoredMessages", true
 	case SemanticMethodFeedLikePost:
 		return "function", "feed.likePost", true
 	case SemanticMethodFeedReadFeed:
 		return "function", "feed.readFeed", true
+	case SemanticMethodFeedSetChannelHidden:
+		return "function", "feed.setChannelHidden", true
+	case SemanticMethodFeedSetExpandedView:
+		return "function", "feed.setExpandedView", true
+	case SemanticMethodFeedSetForYouSettings:
+		return "function", "feed.setForYouSettings", true
 	case SemanticMethodFeedSetInterestCategories:
 		return "function", "feed.setInterestCategories", true
+	case SemanticMethodFeedSetSelectedTab:
+		return "function", "feed.setSelectedTab", true
+	case SemanticMethodFeedTranslatePosts:
+		return "function", "feed.translatePosts", true
 	case SemanticMethodFoldersEditPeerFolders:
 		return "function", "folders.editPeerFolders", true
 	case SemanticMethodFragmentGetCollectibleInfo:
@@ -9240,6 +9335,10 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xfbf6e8b1, true
 	case SemanticTypeAccountSentEmailCode:
 		return 0x811f854f, true
+	case SemanticTypeAccountSimBindChallenge:
+		return 0x7a0a14f5, true
+	case SemanticTypeAccountSimBindState:
+		return 0x0ea80490, true
 	case SemanticTypeAccountTakeout:
 		return 0x4dba4501, true
 	case SemanticTypeAccountThemes:
@@ -9917,11 +10016,15 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeFactCheck:
 		return 0xb89bfccf, true
 	case SemanticTypeFeedFeedMessages:
-		return 0xdcf754b9, true
+		return 0xb5704d14, true
 	case SemanticTypeFeedFeedMessagesNotModified:
-		return 0xdb1a3503, true
+		return 0xc7a196e2, true
 	case SemanticTypeFeedForYouFeed:
 		return 0xbea16ebd, true
+	case SemanticTypeFeedHiddenChannel:
+		return 0xb1e5b0c4, true
+	case SemanticTypeFeedHiddenChannels:
+		return 0x0a5c48fa, true
 	case SemanticTypeFeedInterestCategories:
 		return 0xecb62fa0, true
 	case SemanticTypeFeedInterestCategoriesNotModified:
@@ -9936,6 +10039,10 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x652f4c71, true
 	case SemanticTypeFeedPosition:
 		return 0x5059dc73, true
+	case SemanticTypeFeedSettings:
+		return 0x721251fe, true
+	case SemanticTypeFeedSourcesSettings:
+		return 0x13e71cbc, true
 	case SemanticTypeFileHash:
 		return 0xf39b035c, true
 	case SemanticTypeFolder:
@@ -10202,6 +10309,10 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x64bd0306, true
 	case SemanticTypeInputFeedEvent:
 		return 0x6f89170e, true
+	case SemanticTypeInputFeedPost:
+		return 0x86083459, true
+	case SemanticTypeInputFeedPostText:
+		return 0xebbccfce, true
 	case SemanticTypeInputFile:
 		return 0xf52ff27f, true
 	case SemanticTypeInputFileBig:
@@ -10534,6 +10645,12 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xa937c7be, true
 	case SemanticTypeInputShareThemeGift:
 		return 0x3fb92b5b, true
+	case SemanticTypeInputSimBindDiagnosticEvent:
+		return 0xca57b6f6, true
+	case SemanticTypeInputSimBindDiagnosticSubscription:
+		return 0x24ece61c, true
+	case SemanticTypeInputSimInfo:
+		return 0xaa73cfff, true
 	case SemanticTypeInputSingleMedia:
 		return 0x1cc6e91f, true
 	case SemanticTypeInputStarGiftAuction:
@@ -12330,6 +12447,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xe511996d, true
 	case SemanticTypeUpdateFolderPeers:
 		return 0x19360dc0, true
+	case SemanticTypeUpdateForYouSettings:
+		return 0xb61725ae, true
 	case SemanticTypeUpdateGeoLiveViewed:
 		return 0x871fb939, true
 	case SemanticTypeUpdateGroupCall:
@@ -12490,6 +12609,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x313bc7f8, true
 	case SemanticTypeUpdateShortSentMessage:
 		return 0x9015e101, true
+	case SemanticTypeUpdateSimBindState:
+		return 0xc5adbac5, true
 	case SemanticTypeUpdateSMSJob:
 		return 0xf16269d4, true
 	case SemanticTypeUpdateStarGiftAuctionState:
@@ -12774,6 +12895,10 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x8fdf1920, true
 	case SemanticMethodAccountConfirmPhone:
 		return 0x5f2178c3, true
+	case SemanticMethodAccountConfirmSimBind:
+		return 0x6dbb3e3e, true
+	case SemanticMethodAccountConfirmSimBindOutbound:
+		return 0xf5e5a683, true
 	case SemanticMethodAccountCreateBusinessChatLink:
 		return 0x8851e68e, true
 	case SemanticMethodAccountCreateTheme:
@@ -12864,6 +12989,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xe1902288, true
 	case SemanticMethodAccountGetSecureValue:
 		return 0x73665bc2, true
+	case SemanticMethodAccountGetSimBindState:
+		return 0x4e8a6aad, true
 	case SemanticMethodAccountGetTheme:
 		return 0x3a5869ec, true
 	case SemanticMethodAccountGetThemes:
@@ -12900,6 +13027,14 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xc5ba3d86, true
 	case SemanticMethodAccountReportProfilePhoto:
 		return 0xfa8cc6f5, true
+	case SemanticMethodAccountReportSimBindDiagnostics:
+		return 0x012573e2, true
+	case SemanticMethodAccountReportSimState:
+		return 0x03e968b8, true
+	case SemanticMethodAccountRequestSimBind:
+		return 0x8fc93f87, true
+	case SemanticMethodAccountRequestSimBindOutbound:
+		return 0xe4c9dede, true
 	case SemanticMethodAccountResendPasswordEmail:
 		return 0x7a7f2a15, true
 	case SemanticMethodAccountResetAuthorization:
@@ -13415,19 +13550,33 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodFeedDislikePost:
 		return 0x4d70175c, true
 	case SemanticMethodFeedGetFeed:
-		return 0x7e76d7d3, true
+		return 0x9be28f71, true
 	case SemanticMethodFeedGetForYou:
 		return 0x33b8e5eb, true
+	case SemanticMethodFeedGetHiddenChannels:
+		return 0xed7bf82b, true
 	case SemanticMethodFeedGetInterestCategories:
 		return 0xba7a1dba, true
+	case SemanticMethodFeedGetSettings:
+		return 0xc840bdc7, true
 	case SemanticMethodFeedGetSponsoredMessages:
 		return 0x87af16d4, true
 	case SemanticMethodFeedLikePost:
 		return 0x1b4b627e, true
 	case SemanticMethodFeedReadFeed:
 		return 0xb436c1ff, true
+	case SemanticMethodFeedSetChannelHidden:
+		return 0x1e9646f1, true
+	case SemanticMethodFeedSetExpandedView:
+		return 0xd09bf9b7, true
+	case SemanticMethodFeedSetForYouSettings:
+		return 0xde270467, true
 	case SemanticMethodFeedSetInterestCategories:
 		return 0x9f2958dc, true
+	case SemanticMethodFeedSetSelectedTab:
+		return 0xfc22dbd8, true
+	case SemanticMethodFeedTranslatePosts:
+		return 0xe6d7795e, true
 	case SemanticMethodFoldersEditPeerFolders:
 		return 0x6847d0ab, true
 	case SemanticMethodFragmentGetCollectibleInfo:
@@ -14570,6 +14719,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 	switch profile {
 	case Profile225:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeAccountWebBrowserSettings:
 			return 0, false
 		case SemanticTypeAccountWebBrowserSettingsNotModified:
@@ -14646,6 +14799,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -14659,6 +14816,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedItemMessageGroup:
 			return 0, false
 		case SemanticTypeFeedPosition:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
 			return 0, false
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
@@ -14695,6 +14856,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputDialogPeerCommunity:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputInlineButtonTypeURLAuth:
 			return 0, false
@@ -14737,6 +14902,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputSendMessageRichMessageDraftAction:
 			return 0, false
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputStorePaymentAuthCode:
 			return 0x9bb2636d, true
@@ -15002,6 +15173,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateJoinChatWebViewDecision:
@@ -15015,6 +15188,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSentWalletTransaction:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -15140,9 +15315,23 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmBotConnection:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
 		case SemanticMethodAccountDeleteWebBrowserSettingsExceptions:
 			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
 		case SemanticMethodAccountGetWebBrowserSettings:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0, false
@@ -15232,7 +15421,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -15240,7 +15433,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -15407,6 +15610,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile226:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
 		case SemanticTypeBotCommand:
@@ -15475,6 +15682,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -15488,6 +15699,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedItemMessageGroup:
 			return 0, false
 		case SemanticTypeFeedPosition:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
 			return 0, false
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
@@ -15524,6 +15739,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputDialogPeerCommunity:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputInlineButtonTypeURLAuth:
 			return 0, false
@@ -15566,6 +15785,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputSendMessageRichMessageDraftAction:
 			return 0, false
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -15815,6 +16040,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
@@ -15824,6 +16051,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSentWalletTransaction:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -15941,6 +16170,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0x2d0a0571, true
 		case SemanticMethodAicomposeSetChatStyle:
@@ -16023,7 +16266,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -16031,7 +16278,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -16192,6 +16449,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile227:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
 		case SemanticTypeBotCommand:
@@ -16258,6 +16519,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -16271,6 +16536,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedItemMessageGroup:
 			return 0, false
 		case SemanticTypeFeedPosition:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
 			return 0, false
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
@@ -16306,6 +16575,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputFeedEvent:
 			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
+			return 0, false
 		case SemanticTypeInputInlineButtonTypeURLAuth:
 			return 0, false
 		case SemanticTypeInputInlineButtonTypeUserProfile:
@@ -16335,6 +16608,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputSendMessageRichMessageDraftAction:
 			return 0xe2b23b51, true
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -16528,6 +16807,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
@@ -16537,6 +16818,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSentWalletTransaction:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -16654,6 +16937,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
@@ -16732,7 +17029,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -16740,7 +17041,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -16891,6 +17202,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile228:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
@@ -16939,6 +17254,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -16952,6 +17271,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedItemMessageGroup:
 			return 0, false
 		case SemanticTypeFeedPosition:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
 			return 0, false
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
@@ -16983,6 +17306,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputFeedEvent:
 			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
+			return 0, false
 		case SemanticTypeInputInlineButtonTypeURLAuth:
 			return 0, false
 		case SemanticTypeInputInlineButtonTypeUserProfile:
@@ -17008,6 +17335,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputSendMessageRichMessageDraftAction:
 			return 0xe2b23b51, true
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -17183,6 +17516,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
@@ -17190,6 +17525,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSentWalletTransaction:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -17305,6 +17642,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
@@ -17361,7 +17712,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -17369,7 +17724,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -17512,6 +17877,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile229:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -17540,6 +17909,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -17554,6 +17927,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
@@ -17561,6 +17938,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -17579,6 +17960,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputReplyToMessage:
 			return 0x3bd4b7c2, true
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -17724,6 +18111,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
@@ -17731,6 +18120,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSentWalletTransaction:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -17846,6 +18237,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
@@ -17886,7 +18291,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -17894,7 +18303,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -18037,6 +18456,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile230:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -18059,6 +18482,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -18073,6 +18500,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
@@ -18080,6 +18511,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -18098,6 +18533,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputReplyToMessage:
 			return 0x3bd4b7c2, true
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -18205,11 +18646,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
 			return 0, false
 		case SemanticTypeUpdateReadFeed:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -18275,6 +18720,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
@@ -18303,7 +18762,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -18311,7 +18774,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
@@ -18386,6 +18859,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile231:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -18408,6 +18885,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -18422,6 +18903,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
@@ -18429,6 +18914,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -18447,6 +18936,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputReplyToMessage:
 			return 0x3bd4b7c2, true
 		case SemanticTypeInputShareThemeGift:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeInputWalletCardSticker:
 			return 0, false
@@ -18552,11 +19047,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
 			return 0, false
 		case SemanticTypeUpdateReadFeed:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -18620,6 +19119,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
@@ -18648,7 +19161,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -18656,7 +19173,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
@@ -18729,6 +19256,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile232:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -18745,6 +19276,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
 			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
 		case SemanticTypeFeedInterestCategoriesNotModified:
@@ -18759,6 +19294,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
@@ -18766,6 +19305,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -18780,6 +19323,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputMessageReadMetric:
 			return 0x402b4495, true
 		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -18865,11 +19414,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x108d941f, true
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateInlineBotWidgetQuery:
 			return 0, false
 		case SemanticTypeUpdateMessageWidgetData:
 			return 0, false
 		case SemanticTypeUpdateReadFeed:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
@@ -18923,6 +19476,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWidgetQueryTypeSignData:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
@@ -18947,7 +19514,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -18955,7 +19526,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
@@ -19014,6 +19595,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile233:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotProfileWidget:
 			return 0, false
 		case SemanticTypeCommunityFull:
@@ -19027,6 +19612,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedFeedMessagesNotModified:
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
+			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
 			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
@@ -19042,9 +19631,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -19055,6 +19652,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputMessageReadMetric:
 			return 0x402b4495, true
 		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19126,7 +19729,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateReadFeed:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUpdatesChannelDifference:
 			return 0x2064674e, true
@@ -19170,6 +19777,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletTransactionPeerStaking:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
@@ -19192,7 +19813,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -19200,7 +19825,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesGetForumTopics:
 			return 0x3ba47bff, true
@@ -19243,6 +19878,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile234:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
 		case SemanticTypeBotProfileWidget:
 			return 0, false
 		case SemanticTypeFeedFeedMessages:
@@ -19250,6 +19889,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeFeedFeedMessagesNotModified:
 			return 0, false
 		case SemanticTypeFeedForYouFeed:
+			return 0, false
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
 			return 0, false
 		case SemanticTypeFeedInterestCategories:
 			return 0, false
@@ -19265,7 +19908,15 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedPosition:
 			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
 		case SemanticTypeInputFeedEvent:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
@@ -19276,6 +19927,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputMessageReadMetric:
 			return 0x402b4495, true
 		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19313,7 +19970,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetQuery:
 			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
 		case SemanticTypeUpdateReadFeed:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
 			return 0, false
 		case SemanticTypeUserFull:
 			return 0xb90c2afd, true
@@ -19330,6 +19991,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeWalletStakingPrepared:
 			return 0, false
 		case SemanticTypeWalletTransactionPeerStaking:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
 			return 0, false
@@ -19351,7 +20026,11 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedGetForYou:
 			return 0, false
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
 		case SemanticMethodFeedGetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
 			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
 			return 0, false
@@ -19359,7 +20038,17 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedReadFeed:
 			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
 		case SemanticMethodFeedSetInterestCategories:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodMessagesGetVoipModels:
 			return 0, false
@@ -19380,6 +20069,26 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		}
 	case Profile235:
 		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
+		case SemanticTypeFeedFeedMessages:
+			return 0xdcf754b9, true
+		case SemanticTypeFeedFeedMessagesNotModified:
+			return 0xdb1a3503, true
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
+			return 0, false
 		case SemanticTypeInputKeyboardButtonRequestPeer:
 			return 0, false
 		case SemanticTypeInputKeyboardButtonURLAuth:
@@ -19387,6 +20096,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeInputKeyboardButtonUserProfile:
 			return 0, false
 		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19418,6 +20133,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
+			return 0, false
 		case SemanticTypeWalletStakingActionDeposit:
 			return 0, false
 		case SemanticTypeWalletStakingActionWithdraw:
@@ -19430,7 +20149,37 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeWalletTransactionPeerStaking:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodFeedGetFeed:
+			return 0x7e76d7d3, true
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
+			return 0, false
 		case SemanticMethodFeedGetSponsoredMessages:
+			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
 			return 0, false
@@ -19439,6 +20188,107 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodWalletStake:
 			return 0, false
 		case SemanticMethodWalletUnstake:
+			return 0, false
+		}
+	case Profile236:
+		switch semantic {
+		case SemanticTypeAccountSimBindChallenge:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0, false
+		case SemanticTypeFeedFeedMessages:
+			return 0xdcf754b9, true
+		case SemanticTypeFeedFeedMessagesNotModified:
+			return 0xdb1a3503, true
+		case SemanticTypeFeedHiddenChannel:
+			return 0, false
+		case SemanticTypeFeedHiddenChannels:
+			return 0, false
+		case SemanticTypeFeedSettings:
+			return 0, false
+		case SemanticTypeFeedSourcesSettings:
+			return 0, false
+		case SemanticTypeInputFeedPost:
+			return 0, false
+		case SemanticTypeInputFeedPostText:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticEvent:
+			return 0, false
+		case SemanticTypeInputSimBindDiagnosticSubscription:
+			return 0, false
+		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeKeyboardButtonBuy:
+			return 0, false
+		case SemanticTypeKeyboardButtonCallback:
+			return 0, false
+		case SemanticTypeKeyboardButtonCopy:
+			return 0, false
+		case SemanticTypeKeyboardButtonGame:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestGeoLocation:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPhone:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPoll:
+			return 0, false
+		case SemanticTypeKeyboardButtonSimpleWebView:
+			return 0, false
+		case SemanticTypeKeyboardButtonSwitchInline:
+			return 0, false
+		case SemanticTypeKeyboardButtonURL:
+			return 0, false
+		case SemanticTypeKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeKeyboardButtonWebView:
+			return 0, false
+		case SemanticTypeUpdateForYouSettings:
+			return 0, false
+		case SemanticTypeUpdateSimBindState:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindOutbound:
+			return 0, false
+		case SemanticMethodAccountGetSimBindState:
+			return 0, false
+		case SemanticMethodAccountReportSimBindDiagnostics:
+			return 0, false
+		case SemanticMethodAccountReportSimState:
+			return 0, false
+		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodFeedGetFeed:
+			return 0x7e76d7d3, true
+		case SemanticMethodFeedGetHiddenChannels:
+			return 0, false
+		case SemanticMethodFeedGetSettings:
+			return 0, false
+		case SemanticMethodFeedSetChannelHidden:
+			return 0, false
+		case SemanticMethodFeedSetExpandedView:
+			return 0, false
+		case SemanticMethodFeedSetForYouSettings:
+			return 0, false
+		case SemanticMethodFeedSetSelectedTab:
+			return 0, false
+		case SemanticMethodFeedTranslatePosts:
+			return 0, false
+		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
 			return 0, false
 		}
 	case ProfileCanonical:
@@ -19472,6 +20322,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeHelpPeerColors, true
 	case 0x01190cf1:
 		return SemanticTypeInputQuickReplyShortcutID, true
+	case 0x012573e2:
+		return SemanticMethodAccountReportSimBindDiagnostics, true
 	case 0x0194cb3b:
 		return SemanticTypeInputBusinessGreetingMessage, true
 	case 0x01a9fbfc:
@@ -19528,6 +20380,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodHelpGetUserInfo, true
 	case 0x03c610bd:
 		return SemanticTypeRichButtonStyle, true
+	case 0x03e968b8:
+		return SemanticMethodAccountReportSimState, true
 	case 0x041845db:
 		return SemanticMethodPhoneGetGroupCall, true
 	case 0x042f1f61:
@@ -19662,6 +20516,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesSendWebViewResultMessage, true
 	case 0x0a4f63c0:
 		return SemanticTypeStorageFilePng, true
+	case 0x0a5c48fa:
+		return SemanticTypeFeedHiddenChannels, true
 	case 0x0a617e7b:
 		return SemanticTypeBotInlineMessageRichMessage, true
 	case 0x0a7f6bbb:
@@ -19744,6 +20600,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesReorderPinnedForumTopics, true
 	case 0x0e8e37e5:
 		return SemanticTypeSuggestedPost, true
+	case 0x0ea80490:
+		return SemanticTypeAccountSimBindState, true
 	case 0x0ecc2618:
 		return SemanticMethodChannelsToggleJoinRequest, true
 	case 0x0ecf6736:
@@ -19844,6 +20702,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAuthPasswordRecovery, true
 	case 0x139f63fb:
 		return SemanticMethodContactsUpdateContactNote, true
+	case 0x13e71cbc:
+		return SemanticTypeFeedSourcesSettings, true
 	case 0x140502d1:
 		return SemanticTypeUpdateWebBrowserException, true
 	case 0x1427a5e1:
@@ -20106,6 +20966,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePostAddress, true
 	case 0x1e91fc99:
 		return SemanticMethodMessagesGetSavedDialogs, true
+	case 0x1e9646f1:
+		return SemanticMethodFeedSetChannelHidden, true
 	case 0x1ea2fda7:
 		return SemanticTypeUpdateBusinessBotCallbackQuery, true
 	case 0x1ecafa10:
@@ -20238,6 +21100,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeTextAutoPhone, true
 	case 0x24e6818d:
 		return SemanticMethodUploadGetWebFile, true
+	case 0x24ece61c:
+		return SemanticTypeInputSimBindDiagnosticSubscription, true
 	case 0x250dbaf8:
 		return SemanticTypeStarsTransactionPeerPremiumBot, true
 	case 0x257e962b:
@@ -21092,6 +21956,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeStarGiftAttributePattern, true
 	case 0x4e80a379:
 		return SemanticTypeUpdateStarsBalance, true
+	case 0x4e8a6aad:
+		return SemanticMethodAccountGetSimBindState, true
 	case 0x4e90bfd6:
 		return SemanticTypeUpdateMessageID, true
 	case 0x4e9963b2:
@@ -21738,6 +22604,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeBaseThemeTinted, true
 	case 0x6d640318:
 		return SemanticTypePageBlockButtonRow, true
+	case 0x6dbb3e3e:
+		return SemanticMethodAccountConfirmSimBind, true
 	case 0x6dfa0622:
 		return SemanticMethodPaymentsBotCancelStarsSubscription, true
 	case 0x6e153f16:
@@ -21824,6 +22692,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountGetThemes, true
 	case 0x72091c80:
 		return SemanticTypeInputWallPaperSlug, true
+	case 0x721251fe:
+		return SemanticTypeFeedSettings, true
 	case 0x725afbbc:
 		return SemanticMethodContactsResolveUsername, true
 	case 0x725b04c3:
@@ -22002,6 +22872,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAccountWebBrowserSettings, true
 	case 0x79f5d419:
 		return SemanticTypeReactionEmpty, true
+	case 0x7a0a14f5:
+		return SemanticTypeAccountSimBindChallenge, true
 	case 0x7a0d7f42:
 		return SemanticTypeMessageActionGroupCall, true
 	case 0x7a11d782:
@@ -22248,6 +23120,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeStarGiftUnique, true
 	case 0x85fea03f:
 		return SemanticTypeStickersSuggestedShortName, true
+	case 0x86083459:
+		return SemanticTypeInputFeedPost, true
 	case 0x861cc8a0:
 		return SemanticTypeInputStickerSetShortName, true
 	case 0x86471d92:
@@ -22452,6 +23326,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPhoneJoinGroupCall, true
 	case 0x8fb86b41:
 		return SemanticMethodPaymentsSendStarGiftOffer, true
+	case 0x8fc93f87:
+		return SemanticMethodAccountRequestSimBind, true
 	case 0x8fd4c4d8:
 		return SemanticTypeDocument, true
 	case 0x8fde504f:
@@ -22736,6 +23612,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAiComposeToneDefault, true
 	case 0x9bb2636d:
 		return SemanticTypeInputStorePaymentAuthCode, true
+	case 0x9be28f71:
+		return SemanticMethodFeedGetFeed, true
 	case 0x9bed434d:
 		return SemanticTypeInputWebDocument, true
 	case 0x9beee140:
@@ -23086,6 +23964,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeDialogFilter, true
 	case 0xaa5f789c:
 		return SemanticTypeStoriesStoryReactionsList, true
+	case 0xaa73cfff:
+		return SemanticTypeInputSimInfo, true
 	case 0xaa963b05:
 		return SemanticTypeStorageFileUnknown, true
 	case 0xaac7b717:
@@ -23232,6 +24112,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPhoneSendGroupCallMessage, true
 	case 0xb1db7c7e:
 		return SemanticTypeInputNotifyBroadcasts, true
+	case 0xb1e5b0c4:
+		return SemanticTypeFeedHiddenChannel, true
 	case 0xb1f2061f:
 		return SemanticMethodMessagesGetDocumentByHash, true
 	case 0xb2028afb:
@@ -23334,6 +24216,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePeerColor, true
 	case 0xb550d328:
 		return SemanticMethodContactsUnblock, true
+	case 0xb5704d14:
+		return SemanticTypeFeedFeedMessages, true
 	case 0xb57295d5:
 		return SemanticTypeInlineBotWebView, true
 	case 0xb574b16b:
@@ -23348,6 +24232,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateBotShippingQuery, true
 	case 0xb60f5918:
 		return SemanticMethodUsersGetFullUser, true
+	case 0xb61725ae:
+		return SemanticTypeUpdateForYouSettings, true
 	case 0xb6213cdf:
 		return SemanticTypeShippingOption, true
 	case 0xb627f3aa:
@@ -23746,6 +24632,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesUpdateDialogFiltersOrder, true
 	case 0xc5a854ec:
 		return SemanticTypeWalletOnchainGiftActionOfferDecline, true
+	case 0xc5adbac5:
+		return SemanticTypeUpdateSimBindState, true
 	case 0xc5b56859:
 		return SemanticTypeInputInvoiceMessage, true
 	case 0xc5ba3d86:
@@ -23778,12 +24666,16 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPaymentsChangeStarsSubscription, true
 	case 0xc78fe460:
 		return SemanticMethodMessagesInstallStickerSet, true
+	case 0xc7a196e2:
+		return SemanticTypeFeedFeedMessagesNotModified, true
 	case 0xc7b57ce6:
 		return SemanticTypeBotMenuButton, true
 	case 0xc7edbc83:
 		return SemanticTypeMessageActionTodoAppendTasks, true
 	case 0xc7fb5e01:
 		return SemanticTypeTextSuperscript, true
+	case 0xc840bdc7:
+		return SemanticMethodFeedGetSettings, true
 	case 0xc84834ce:
 		return SemanticTypeAutoSaveSettings, true
 	case 0xc88b3b02:
@@ -23820,6 +24712,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountSetPrivacy, true
 	case 0xca461b5d:
 		return SemanticTypePeerLocated, true
+	case 0xca57b6f6:
+		return SemanticTypeInputSimBindDiagnosticEvent, true
 	case 0xca5cab89:
 		return SemanticTypeMessageMediaVideoStream, true
 	case 0xca8ae8ba:
@@ -23942,6 +24836,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateChatParticipant, true
 	case 0xd08ce645:
 		return SemanticTypeAccountEmojiStatusesNotModified, true
+	case 0xd09bf9b7:
+		return SemanticMethodFeedSetExpandedView, true
 	case 0xd0b5e1fc:
 		return SemanticMethodMessagesGetMyStickers, true
 	case 0xd0e482b2:
@@ -24216,6 +25112,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageMediaWebPage, true
 	case 0xde266ef5:
 		return SemanticTypeContactsTopPeersNotModified, true
+	case 0xde270467:
+		return SemanticMethodFeedSetForYouSettings, true
 	case 0xde33b094:
 		return SemanticTypeVideoSize, true
 	case 0xde3f3c79:
@@ -24358,6 +25256,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputGeoPointEmpty, true
 	case 0xe4c449fc:
 		return SemanticTypeInputRichMessage, true
+	case 0xe4c9dede:
+		return SemanticMethodAccountRequestSimBindOutbound, true
 	case 0xe4cb9580:
 		return SemanticMethodChannelsToggleJoinToSend, true
 	case 0xe4e0b29d:
@@ -24420,6 +25320,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageActionStarGiftUnique, true
 	case 0xe6d0ef01:
 		return SemanticTypeWalletSecretPhraseParts, true
+	case 0xe6d7795e:
+		return SemanticMethodFeedTranslatePosts, true
 	case 0xe6d83d7e:
 		return SemanticTypeChannelAdminLogEventActionParticipantToggleBan, true
 	case 0xe6df7378:
@@ -24530,6 +25432,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePaymentsCheckedGiftCode, true
 	case 0xebbca3cb:
 		return SemanticTypeMessageActionChatJoinedByRequest, true
+	case 0xebbccfce:
+		return SemanticTypeInputFeedPostText, true
 	case 0xebe07752:
 		return SemanticTypeUpdatePeerBlocked, true
 	case 0xebe46819:
@@ -24566,6 +25470,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAccountWebAuthorizations, true
 	case 0xed6a8504:
 		return SemanticTypeTextSubscript, true
+	case 0xed7bf82b:
+		return SemanticMethodFeedGetHiddenChannels, true
 	case 0xed85eab5:
 		return SemanticTypeUpdatePinnedMessages, true
 	case 0xed8af74d:
@@ -24778,6 +25684,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodChannelsGetGroupsForDiscussion, true
 	case 0xf5ddd6e7:
 		return SemanticTypeInputReportReasonFake, true
+	case 0xf5e5a683:
+		return SemanticMethodAccountConfirmSimBindOutbound, true
 	case 0xf624bc1e:
 		return SemanticMethodMessagesEditMessageWidgetData, true
 	case 0xf64daf43:
@@ -24924,6 +25832,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeSendMessageStopDraftAction, true
 	case 0xfbfca18f:
 		return SemanticMethodMessagesGetEmojiStickers, true
+	case 0xfc22dbd8:
+		return SemanticMethodFeedSetSelectedTab, true
 	case 0xfc36954e:
 		return SemanticTypeSecureValueTypeUtilityBill, true
 	case 0xfc533372:

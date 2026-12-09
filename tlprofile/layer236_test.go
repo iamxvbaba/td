@@ -7,12 +7,6 @@ import (
 	"github.com/iamxvbaba/td/tg"
 )
 
-func TestLayer236CanonicalProfile(t *testing.T) {
-	if tg.Layer != 236 || ProfileCanonical != Profile236 {
-		t.Fatalf("canonical Layer = tg:%d profile:%d, want 236", tg.Layer, ProfileCanonical)
-	}
-}
-
 func layer236SponsoredMessages(withNew bool) *tg.MessagesSponsoredMessages {
 	value := &tg.MessagesSponsoredMessages{}
 	if withNew {

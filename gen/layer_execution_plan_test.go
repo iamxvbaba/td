@@ -243,10 +243,10 @@ func TestLayerExecutionPlanRealSchemaIsSparse(t *testing.T) {
 	if len(model.BodyPlans)*4 >= len(model.Routes) {
 		t.Fatalf("sparse body-plan ratio regressed: plans=%d routes=%d", len(model.BodyPlans), len(model.Routes))
 	}
-	// Layer 234 adds a tenth profile and its new definitions, leaving
-	// 2464/1243/1173 deduplicated plans. Byte/line caps remain unchanged in the
-	// source gate.
-	if len(model.BodyPlans) > 2710 || len(model.PreflightPlans) > 1370 || len(model.ResultPlans) > 1290 {
+	// Layer 237 adds the SIM-bind and feed-settings definitions plus one exact
+	// profile, leaving 2732/1332/1284 deduplicated plans. Byte/line caps remain
+	// unchanged in the source gate.
+	if len(model.BodyPlans) > 2740 || len(model.PreflightPlans) > 1380 || len(model.ResultPlans) > 1300 {
 		t.Fatalf("sparse plan budget regressed: body=%d preflight=%d result=%d", len(model.BodyPlans), len(model.PreflightPlans), len(model.ResultPlans))
 	}
 }
@@ -276,7 +276,7 @@ func TestLayerScanModelRealSchemaStaysCompact(t *testing.T) {
 	if wires < 2000 {
 		t.Fatalf("scanner wire universe is incomplete: %d", wires)
 	}
-	if len(model.Bodies) > 1500 {
+	if len(model.Bodies) > 1510 {
 		t.Fatalf("scanner body deduplication regressed: %d", len(model.Bodies))
 	}
 }
@@ -331,9 +331,10 @@ func TestLayerWrapperModelRealSchemaStaysCompact(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Logf("sparse wrappers bodies=%d unprofiled_invariants=%d known_rpc_ids=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
-	// Layer 236 measures 11 bodies; the joinChannel wire retag at Layer 235
-	// removed one unprofiled invariant (397).
-	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 397 || len(model.KnownRPCWireIDs) < 800 {
+	// Layer 236 measured 11 bodies; the joinChannel wire retag at Layer 235
+	// removed one unprofiled invariant (397). Layer 237 retags the
+	// feed.FeedMessages variants and drops two more (395).
+	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 395 || len(model.KnownRPCWireIDs) < 800 {
 		t.Fatalf("sparse wrapper/invariant surface drifted: bodies=%d invariants=%d known=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
 	}
 	vectorGuard := false

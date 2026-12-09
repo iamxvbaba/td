@@ -100,7 +100,7 @@ func TestLayerWireModelRequiresCachedConversionPlan(t *testing.T) {
 	}
 }
 
-func TestLayerWireModelTelegram225Through236(t *testing.T) {
+func TestLayerWireModelTelegram225Through237(t *testing.T) {
 	set, err := semantic.LoadUniverse("../_schema/layers/manifest.json")
 	if err != nil {
 		t.Fatal(err)
@@ -196,7 +196,7 @@ func TestLayerWireModelTelegram225Through236(t *testing.T) {
 	}
 
 	t.Logf(
-		"Telegram Layers 225-236 wire model: profiles=%d families=%d wires=%d wire_actions=%d accepted_wire_actions=%d rejected_wire_actions=%d body_variants=%d multi_body_wires=%d classes=%d class_constructor_actions=%d profile_only_wires=%d semantic_actions=%d action_kinds=%v result_changes=%d",
+		"Telegram Layers 225-237 wire model: profiles=%d families=%d wires=%d wire_actions=%d accepted_wire_actions=%d rejected_wire_actions=%d body_variants=%d multi_body_wires=%d classes=%d class_constructor_actions=%d profile_only_wires=%d semantic_actions=%d action_kinds=%v result_changes=%d",
 		len(model.Profiles), len(model.Families), len(model.Wires), wireActions, acceptedWireActions, rejectedWireActions, bodyVariants, multiBodyWires,
 		len(model.Classes), classConstructors, profileOnlyWires, semanticActions, actionCounts, resultChanges,
 	)

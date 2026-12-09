@@ -56,7 +56,7 @@ func TestRealLayerPolicy(t *testing.T) {
 	if unresolved := resolved.LayerConversionPlan().Report.Unresolved(); len(unresolved) != 0 {
 		t.Fatalf("real policy leaves %d unresolved obligations; first=%+v", len(unresolved), unresolved[0])
 	}
-	if got, want := len(document.Entries), 353; got != want {
+	if got, want := len(document.Entries), 381; got != want {
 		t.Fatalf("reviewed policy entry count = %d, want %d", got, want)
 	}
 	codec, err := resolved.buildLayerCodecModel("tg")
@@ -360,6 +360,15 @@ func realRequiredLayerResolution(obligation LayerObligation) (LayerObligationRes
 		}
 	case "auth.sentCodePaymentRequired", "pageListOrderedItemBlocks", "pageListOrderedItemText":
 		return defaulted()
+	case "feed.feedMessages", "feed.feedMessagesNotModified":
+		// Layer 237 makes the feed settings mandatory on the FeedMessages
+		// variants. Profiles 235-236 predate the field entirely and only know
+		// the filterless feed, so decoding them must supply the empty settings
+		// (no filter, collapsed view) the historical client implied. Rejecting
+		// instead would leave those clients unable to load the feed at all.
+		if obligation.OtherField == "settings" {
+			return defaulted()
+		}
 	case "inputStorePaymentAuthCode":
 		return LayerObligationResolution{Action: LayerResolveReject}, true, nil
 	case "messages.chatInviteJoinResultWebView":

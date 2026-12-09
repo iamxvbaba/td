@@ -227,7 +227,7 @@ func TestLayerValueCompilerConsumesGeneratorConversionPlan(t *testing.T) {
 	}
 }
 
-func TestLayerValuePlanTelegram225Through236(t *testing.T) {
+func TestLayerValuePlanTelegram225Through237(t *testing.T) {
 	schemaSet, err := semantic.LoadUniverse("../_schema/layers/manifest.json")
 	if err != nil {
 		t.Fatal(err)
@@ -279,7 +279,7 @@ func TestLayerValuePlanTelegram225Through236(t *testing.T) {
 			t.Errorf("real schema set produced no %s value plans; counts=%v", kind, counts)
 		}
 	}
-	t.Logf("Telegram Layers 225-236 value plans: roots=%d nodes=%v profile_only_constructors=%d", compiled, counts, profileOnly)
+	t.Logf("Telegram Layers 225-237 value plans: roots=%d nodes=%v profile_only_constructors=%d", compiled, counts, profileOnly)
 }
 
 func newLayerValueSyntheticCompiler(t *testing.T) (*layerValueCompiler, *SchemaSet) {
