@@ -52,8 +52,8 @@ fragment username assignment and unlisted-gift surfaces, including two new
 
 ## Added definitions
 
-New agent surface: `updateAgentSettings#ba97db77`, `agentSettings#41ff3dd7`,
-`agentProviderKey#784d7e10`, `agentProvider#47327c87`, `agentModel#d5d43c2a`,
+New agent surface: `agentSettings#41ff3dd7`, `agentProviderKey#784d7e10`,
+`agentProvider#47327c87`, `agentModel#d5d43c2a`,
 `agentModels#32d50b38`, `agentProviders#872297f2`,
 `agentProvidersNotModified#43f756ad`, `agent.getSettings#fb0f9757`,
 `agent.getProviders#ce0e7413`, `agent.setActiveProvider#bcb25188`,
@@ -72,7 +72,8 @@ New native SIM-status surface: `inputSimStatus#becc02d8`,
 
 New transcription surface: `transcriptionTimestamp#c1032f2`.
 
-New update: `updateDeleteMessagesUpTo#a1e909fc`.
+New updates: `updateDeleteMessagesUpTo#a1e909fc`,
+`updateAgentSettings#ba97db77`.
 
 New video-message display surface: `videoMessageDisplayMetadata#d42e08eb`,
 `videoMessageMappedTrack#c5f46c2a`, `videoMessageShapeCircle#eb155c78`,
