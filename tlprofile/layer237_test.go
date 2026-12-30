@@ -46,13 +46,14 @@ func TestLayer237AuthorizationSimBindPrimary(t *testing.T) {
 		}
 	}
 
-	rich := layer237Authorization(true)
-	if id := binary32(layer232Encode(t, ProfileCanonical, rich)); id != 0xad01d61d {
-		t.Fatalf("canonical authorization id = %#08x, want 0xad01d61d", id)
-	}
-	got := layer232RoundTrip(t, ProfileCanonical, rich).(*tg.Authorization)
-	if !got.SimBindPrimary {
-		t.Fatal("canonical authorization dropped sim_bind_primary")
+	for profile := Profile237; profile <= ProfileCanonical; profile++ {
+		rich := layer237Authorization(true)
+		if id := binary32(layer232Encode(t, profile, rich)); id != 0xad01d61d {
+			t.Fatalf("profile %d authorization id = %#08x, want 0xad01d61d", profile, id)
+		}
+		if got := layer232RoundTrip(t, profile, rich).(*tg.Authorization); !got.SimBindPrimary {
+			t.Fatalf("profile %d authorization dropped sim_bind_primary", profile)
+		}
 	}
 }
 
@@ -81,12 +82,14 @@ func TestLayer237FeedGetFeedSettings(t *testing.T) {
 		}
 	}
 
-	rich := layer237FeedGetFeed(true)
-	if id := binary32(layer232Encode(t, ProfileCanonical, rich)); id != 0x9be28f71 {
-		t.Fatalf("canonical feed.getFeed id = %#08x, want 0x9be28f71", id)
-	}
-	if got := layer232RoundTrip(t, ProfileCanonical, rich); !reflect.DeepEqual(got, rich) {
-		t.Fatalf("canonical feed.getFeed round trip = %#v", got)
+	for profile := Profile237; profile <= ProfileCanonical; profile++ {
+		rich := layer237FeedGetFeed(true)
+		if id := binary32(layer232Encode(t, profile, rich)); id != 0x9be28f71 {
+			t.Fatalf("profile %d feed.getFeed id = %#08x, want 0x9be28f71", profile, id)
+		}
+		if got := layer232RoundTrip(t, profile, rich); !reflect.DeepEqual(got, rich) {
+			t.Fatalf("profile %d feed.getFeed round trip = %#v", profile, got)
+		}
 	}
 }
 
@@ -120,8 +123,12 @@ func TestLayer237FeedMessagesSettings(t *testing.T) {
 		if rich := layer232Encode(t, profile, layer237FeedMessages(true)); !bytes.Equal(plain, rich) {
 			t.Fatalf("settings leaked into profile %d feed.feedMessages", profile)
 		}
-		if id := binary32(layer232Encode(t, profile, layer237FeedMessagesNotModified(false))); id != 0xdb1a3503 {
+		plainNotModified := layer232Encode(t, profile, layer237FeedMessagesNotModified(false))
+		if id := binary32(plainNotModified); id != 0xdb1a3503 {
 			t.Fatalf("profile %d feed.feedMessagesNotModified id = %#08x, want 0xdb1a3503", profile, id)
+		}
+		if rich := layer232Encode(t, profile, layer237FeedMessagesNotModified(true)); !bytes.Equal(plainNotModified, rich) {
+			t.Fatalf("settings leaked into profile %d feed.feedMessagesNotModified", profile)
 		}
 
 		// Decoding the historical variants supplies the empty settings.
@@ -133,17 +140,21 @@ func TestLayer237FeedMessagesSettings(t *testing.T) {
 		}
 	}
 
-	if id := binary32(layer232Encode(t, ProfileCanonical, layer237FeedMessages(true))); id != 0xb5704d14 {
-		t.Fatalf("canonical feed.feedMessages id = %#08x, want 0xb5704d14", id)
-	}
-	if got := layer232RoundTrip(t, ProfileCanonical, layer237FeedMessages(true)); !reflect.DeepEqual(got, layer237FeedMessages(true)) {
-		t.Fatalf("canonical feed.feedMessages round trip = %#v", got)
-	}
-	if id := binary32(layer232Encode(t, ProfileCanonical, layer237FeedMessagesNotModified(true))); id != 0xc7a196e2 {
-		t.Fatalf("canonical feed.feedMessagesNotModified id = %#08x, want 0xc7a196e2", id)
-	}
-	if got := layer232RoundTrip(t, ProfileCanonical, layer237FeedMessagesNotModified(true)); !reflect.DeepEqual(got, layer237FeedMessagesNotModified(true)) {
-		t.Fatalf("canonical feed.feedMessagesNotModified round trip = %#v", got)
+	for profile := Profile237; profile <= ProfileCanonical; profile++ {
+		rich := layer237FeedMessages(true)
+		if id := binary32(layer232Encode(t, profile, rich)); id != 0xb5704d14 {
+			t.Fatalf("profile %d feed.feedMessages id = %#08x, want 0xb5704d14", profile, id)
+		}
+		if got := layer232RoundTrip(t, profile, rich); !reflect.DeepEqual(got, layer237FeedMessages(true)) {
+			t.Fatalf("profile %d feed.feedMessages round trip = %#v", profile, got)
+		}
+		richNotModified := layer237FeedMessagesNotModified(true)
+		if id := binary32(layer232Encode(t, profile, richNotModified)); id != 0xc7a196e2 {
+			t.Fatalf("profile %d feed.feedMessagesNotModified id = %#08x, want 0xc7a196e2", profile, id)
+		}
+		if got := layer232RoundTrip(t, profile, richNotModified); !reflect.DeepEqual(got, layer237FeedMessagesNotModified(true)) {
+			t.Fatalf("profile %d feed.feedMessagesNotModified round trip = %#v", profile, got)
+		}
 	}
 }
 
@@ -156,8 +167,10 @@ func TestLayer237NewUpdatesDropHistorically(t *testing.T) {
 		for profile := Profile225; profile <= Profile236; profile++ {
 			assert230EncodeRejected(t, profile, update)
 		}
-		if got := layer232RoundTrip(t, ProfileCanonical, update); !reflect.DeepEqual(got, update) {
-			t.Fatalf("canonical %T round trip = %#v", update, got)
+		for profile := Profile237; profile <= ProfileCanonical; profile++ {
+			if got := layer232RoundTrip(t, profile, update); !reflect.DeepEqual(got, update) {
+				t.Fatalf("profile %d %T round trip = %#v", profile, update, got)
+			}
 		}
 	}
 }
