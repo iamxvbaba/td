@@ -7,8 +7,10 @@ blob `ccd931442cfd1e79ec3b2130a189f33163f94dbd` and normalized SHA-256
 TDesktop source path is clean and this commit is reachable from `origin/dev`.
 No client patch is part of the schema import.
 
-Layer 237 is the canonical layer; exact profiles 225–236 remain generated and
-the canonical layer moves to 237.
+Layer 237 is the canonical layer at the time of this review; exact profiles
+225-236 remain generated and the canonical layer moves to 237. Layer 238 and
+Layer 239 later supersede this profile as canonical; see
+[LAYER239_REVIEW.md](LAYER239_REVIEW.md).
 
 Relative to Layer 236 the schema retags three definitions, keeps one wire ID
 while adding an optional flag, and adds the SIM-bind and feed-settings surface
@@ -84,9 +86,10 @@ budgets".
 
 ## Verification
 
-The canonical pair assertion moves to Layer 237
-(`tlprofile/layer237_test.go:TestLayer237CanonicalProfile`). Regenerate with
-`go generate .` and re-run `go test ./gen/... ./cmd/gotdgen ./tlprofile`,
-`go test ./...` and `go vet ./gen/... ./cmd/gotdgen ./tlprofile`. Keep every
-prior exact profile wire ID. This protocol change allocates no PTS/QTS, durable
-outbox event or session state.
+The canonical pair assertion moved to Layer 237 at this review and now lives
+at Layer 239 (`tlprofile/layer239_test.go:TestLayer239CanonicalProfile`) after
+the Layer 238/239 bump. Regenerate with `go generate .` and re-run
+`go test ./gen/... ./cmd/gotdgen ./tlprofile`, `go test ./...` and
+`go vet ./gen/... ./cmd/gotdgen ./tlprofile`. Keep every prior exact profile
+wire ID. This protocol change allocates no PTS/QTS, durable outbox event or
+session state.

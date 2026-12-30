@@ -11,19 +11,25 @@ for source reference, but `gif-download` and `userbot` still depend on
 before they can be built against this renamed module and are not part of this
 fork's release gate.
 
-## Layer 237 release
+## Layer 239 release
 
-The canonical model is Layer 237 from official Telegram Desktop `dev`; exact
-profiles 225–236 remain available. Layer 237 adds the SIM-bind and feed-settings
-families and retags `feed.feedMessages` / `feed.feedMessagesNotModified` (adding
-required `settings`) and `feed.getFeed` (optional `settings`, dropped for
-225–236). `authorization` keeps its wire ID and only adds optional
-`sim_bind_primary` (dropped for 225–236), and the two new updates
-(`updateSimBindState`, `updateForYouSettings`) drop for historical profiles like
-every other non-wallet update. The required feed `settings` defaults to the empty
-`FeedSettings` for 235–236 so those clients keep loading the filterless feed. See
-the source, conversion decisions and verification in the
-[Layer 237 review](_schema/layers/LAYER237_REVIEW.md); the
+The canonical model is Layer 239 from official Telegram Desktop `dev`; exact
+profiles 225–238 remain available. Layer 239 adds the agent, native SIM-status,
+transcription-timestamp, video-message display, fragment username and unlisted
+gift families, and retags the transcription and optional-field surface; all
+historical profiles keep their exact wire IDs and drop optional new fields.
+`fragment.collectibleInfo` is retagged to `#6269af9f` with required
+`chats`/`users`; historical 225–238 decodes default those vectors to empty, and
+`updateDeleteMessagesUpTo` / `updateAgentSettings` drop for historical profiles.
+Layer 238 is retained as an exact profile with optional-field retags on
+`updateChannelTooLong` (`last_message`) and `walletStakingInfo` (`daily_profit` /
+`monthly_profit` / `earned_total`). The 381-entry policy audits to 361 retained
+keys and 20 stale keys; the 76 added keys are 56 new obligations plus 20
+re-keyed entries, for 437 total entries.
+See the source, conversion decisions and verification in the
+[Layer 239 review](_schema/layers/LAYER239_REVIEW.md) and
+[Layer 238 review](_schema/layers/LAYER238_REVIEW.md); the
+[Layer 237 review](_schema/layers/LAYER237_REVIEW.md),
 [Layer 236 review](_schema/layers/LAYER236_REVIEW.md) and
 [Layer 235 review](_schema/layers/LAYER235_REVIEW.md) remain historical.
 
