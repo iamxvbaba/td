@@ -23,12 +23,38 @@ func layerDecodeClassAiComposeTone(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x9bad6414:
 			return layerDecodeWire9bad6414(profile, b, state)
 		case 0xcff63ea9:
 			return layerDecodeWirecff63ea9(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassAttachMenuPeerType(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.AttachMenuPeerTypeClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x0509113f:
+			return layerDecodeWire0509113f(profile, b, state)
+		case 0x7bfbdefc:
+			return layerDecodeWire7bfbdefc(profile, b, state)
+		case 0x7d6be90e:
+			return layerDecodeWire7d6be90e(profile, b, state)
+		case 0xc32bfa1a:
+			return layerDecodeWirec32bfa1a(profile, b, state)
+		case 0xf146d31f:
+			return layerDecodeWiref146d31f(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -43,7 +69,7 @@ func layerDecodeClassAuthAuthorization(profile LayerProfile, b *bin.Buffer, stat
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2ea2c0d4:
 			return layerDecodeWire2ea2c0d4(profile, b, state)
@@ -74,7 +100,7 @@ func layerDecodeClassAuthSentCode(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2390fe44:
 			return layerDecodeWire2390fe44(profile, b, state)
@@ -90,13 +116,59 @@ func layerDecodeClassAuthSentCode(profile LayerProfile, b *bin.Buffer, state *la
 	}
 }
 
+func layerDecodeClassBaseTheme(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.BaseThemeClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x5b11125a:
+			return layerDecodeWire5b11125a(profile, b, state)
+		case 0x6d5f77ee:
+			return layerDecodeWire6d5f77ee(profile, b, state)
+		case 0xb7b31ea8:
+			return layerDecodeWireb7b31ea8(profile, b, state)
+		case 0xc3a12462:
+			return layerDecodeWirec3a12462(profile, b, state)
+		case 0xfbd81688:
+			return layerDecodeWirefbd81688(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassBotApp(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.BotAppClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x5da674b7:
+			return layerDecodeWire5da674b7(profile, b, state)
+		case 0x95fcd1d6:
+			return layerDecodeWire95fcd1d6(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
 func layerDecodeClassBotCommandScope(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.BotCommandScopeClass, error) {
 	id, err := b.PeekID()
 	if err != nil {
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0a1321f3:
 			return layerDecodeWire0a1321f3(profile, b, state)
@@ -166,7 +238,7 @@ func layerDecodeClassBotInlineMessage(profile LayerProfile, b *bin.Buffer, state
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x051846fd:
 			return layerDecodeWire051846fd(profile, b, state)
@@ -200,12 +272,21 @@ func layerDecodeClassBotInlineResult(profile LayerProfile, b *bin.Buffer, state 
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
 		switch id {
 		case 0x11965f3a:
 			return layerDecodeWire11965f3a(profile, b, state)
 		case 0x17db940b:
 			return layerDecodeWire17db940b(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x11965f3a:
+			return layerDecodeWire11965f3a(profile, b, state)
+		case 0x92c86cf3:
+			return layerDecodeWire92c86cf3(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -220,7 +301,7 @@ func layerDecodeClassBotMenuButton(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4258c205:
 			return layerDecodeWire4258c205(profile, b, state)
@@ -242,7 +323,7 @@ func layerDecodeClassChannelAdminLogEventAction(profile LayerProfile, b *bin.Buf
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x02cc6383:
 			return layerDecodeWire02cc6383(profile, b, state)
@@ -362,7 +443,7 @@ func layerDecodeClassChannelLocation(profile LayerProfile, b *bin.Buffer, state 
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x209b82db:
 			return layerDecodeWire209b82db(profile, b, state)
@@ -382,7 +463,7 @@ func layerDecodeClassChannelParticipant(profile LayerProfile, b *bin.Buffer, sta
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1b03f006:
 			return layerDecodeWire1b03f006(profile, b, state)
@@ -444,7 +525,7 @@ func layerDecodeClassChat(profile LayerProfile, b *bin.Buffer, state *layerCodec
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x17d493d5:
 			return layerDecodeWire17d493d5(profile, b, state)
@@ -514,7 +595,7 @@ func layerDecodeClassChatFull(profile LayerProfile, b *bin.Buffer, state *layerC
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2633421b:
 			return layerDecodeWire2633421b(profile, b, state)
@@ -536,7 +617,7 @@ func layerDecodeClassChatInvite(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x5a686d7c:
 			return layerDecodeWire5a686d7c(profile, b, state)
@@ -558,7 +639,7 @@ func layerDecodeClassChatParticipants(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x3cbc93f8:
 			return layerDecodeWire3cbc93f8(profile, b, state)
@@ -578,7 +659,7 @@ func layerDecodeClassChatPhoto(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1c6e1c11:
 			return layerDecodeWire1c6e1c11(profile, b, state)
@@ -598,7 +679,7 @@ func layerDecodeClassChatReactions(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x52928bca:
 			return layerDecodeWire52928bca(profile, b, state)
@@ -620,7 +701,7 @@ func layerDecodeClassChatTheme(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x3458f9c8:
 			return layerDecodeWire3458f9c8(profile, b, state)
@@ -649,7 +730,7 @@ func layerDecodeClassDialog(profile LayerProfile, b *bin.Buffer, state *layerCod
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x71bd134c:
 			return layerDecodeWire71bd134c(profile, b, state)
@@ -671,7 +752,7 @@ func layerDecodeClassDialogFilter(profile LayerProfile, b *bin.Buffer, state *la
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x363293ae:
 			return layerDecodeWire363293ae(profile, b, state)
@@ -702,7 +783,7 @@ func layerDecodeClassDialogPeer(profile LayerProfile, b *bin.Buffer, state *laye
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2f65c8e4:
 			return layerDecodeWire2f65c8e4(profile, b, state)
@@ -724,12 +805,65 @@ func layerDecodeClassDocument(profile LayerProfile, b *bin.Buffer, state *layerC
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x36f8c871:
 			return layerDecodeWire36f8c871(profile, b, state)
 		case 0x8fd4c4d8:
 			return layerDecodeWire8fd4c4d8(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassDocumentAttribute(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.DocumentAttributeClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
+		switch id {
+		case 0x11b58939:
+			return layerDecodeWire11b58939(profile, b, state)
+		case 0x15590068:
+			return layerDecodeWire15590068(profile, b, state)
+		case 0x43c57c48:
+			return layerDecodeWire43c57c48(profile, b, state)
+		case 0x6319d612:
+			return layerDecodeWire6319d612(profile, b, state)
+		case 0x6c37c15c:
+			return layerDecodeWire6c37c15c(profile, b, state)
+		case 0x9801d2f7:
+			return layerDecodeWire9801d2f7(profile, b, state)
+		case 0x9852f9c6:
+			return layerDecodeWire9852f9c6(profile, b, state)
+		case 0xfd149899:
+			return layerDecodeWirefd149899(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x11b58939:
+			return layerDecodeWire11b58939(profile, b, state)
+		case 0x15590068:
+			return layerDecodeWire15590068(profile, b, state)
+		case 0x34b22519:
+			return layerDecodeWire34b22519(profile, b, state)
+		case 0x6319d612:
+			return layerDecodeWire6319d612(profile, b, state)
+		case 0x6c37c15c:
+			return layerDecodeWire6c37c15c(profile, b, state)
+		case 0x9801d2f7:
+			return layerDecodeWire9801d2f7(profile, b, state)
+		case 0x9852f9c6:
+			return layerDecodeWire9852f9c6(profile, b, state)
+		case 0xfd149899:
+			return layerDecodeWirefd149899(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -762,12 +896,34 @@ func layerDecodeClassDraftMessage(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x22c44bc8:
 			return layerDecodeWire22c44bc8(profile, b, state)
 		case 0x9cb1d4fa:
 			return layerDecodeWire9cb1d4fa(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassEmailVerification(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.EmailVerificationClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x922e55a9:
+			return layerDecodeWire922e55a9(profile, b, state)
+		case 0x96d074fd:
+			return layerDecodeWire96d074fd(profile, b, state)
+		case 0xdb909ec2:
+			return layerDecodeWiredb909ec2(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -782,7 +938,7 @@ func layerDecodeClassEmojiStatus(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x07141dbf:
 			return layerDecodeWire07141dbf(profile, b, state)
@@ -806,7 +962,7 @@ func layerDecodeClassEncryptedMessage(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x23734b06:
 			return layerDecodeWire23734b06(profile, b, state)
@@ -826,12 +982,39 @@ func layerDecodeClassExportedChatInvite(profile LayerProfile, b *bin.Buffer, sta
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0xa22cbd96:
 			return layerDecodeWirea22cbd96(profile, b, state)
 		case 0xed107ab7:
 			return layerDecodeWireed107ab7(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassFeedItem(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.FeedItemClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+		switch id {
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x652f4c71:
+			return layerDecodeWire652f4c71(profile, b, state)
+		case 0x6be7187b:
+			return layerDecodeWire6be7187b(profile, b, state)
+		case 0x7e73b3a5:
+			return layerDecodeWire7e73b3a5(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -846,7 +1029,7 @@ func layerDecodeClassForumTopic(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x023f109b:
 			return layerDecodeWire023f109b(profile, b, state)
@@ -866,7 +1049,7 @@ func layerDecodeClassGeoPoint(profile LayerProfile, b *bin.Buffer, state *layerC
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1117dd5f:
 			return layerDecodeWire1117dd5f(profile, b, state)
@@ -886,7 +1069,7 @@ func layerDecodeClassGroupCall(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x7780bcb4:
 			return layerDecodeWire7780bcb4(profile, b, state)
@@ -911,7 +1094,7 @@ func layerDecodeClassInlineButtonType(profile LayerProfile, b *bin.Buffer, state
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2955bc38:
 			return layerDecodeWire2955bc38(profile, b, state)
@@ -951,7 +1134,7 @@ func layerDecodeClassInlineQueryPeerType(profile LayerProfile, b *bin.Buffer, st
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0e3b2d0c:
 			return layerDecodeWire0e3b2d0c(profile, b, state)
@@ -990,7 +1173,7 @@ func layerDecodeClassInputAiComposeTone(profile LayerProfile, b *bin.Buffer, sta
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0773c080:
 			return layerDecodeWire0773c080(profile, b, state)
@@ -1058,7 +1241,7 @@ func layerDecodeClassInputBotInlineMessage(profile LayerProfile, b *bin.Buffer, 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x3380c786:
 			return layerDecodeWire3380c786(profile, b, state)
@@ -1096,7 +1279,7 @@ func layerDecodeClassInputBotInlineMessageID(profile LayerProfile, b *bin.Buffer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x890c3d89:
 			return layerDecodeWire890c3d89(profile, b, state)
@@ -1116,7 +1299,7 @@ func layerDecodeClassInputBotInlineResult(profile LayerProfile, b *bin.Buffer, s
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
 		switch id {
 		case 0x4fa417f2:
 			return layerDecodeWire4fa417f2(profile, b, state)
@@ -1126,6 +1309,19 @@ func layerDecodeClassInputBotInlineResult(profile LayerProfile, b *bin.Buffer, s
 			return layerDecodeWirea8d864a7(profile, b, state)
 		case 0xfff8fdc4:
 			return layerDecodeWirefff8fdc4(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x4fa417f2:
+			return layerDecodeWire4fa417f2(profile, b, state)
+		case 0x61fe255a:
+			return layerDecodeWire61fe255a(profile, b, state)
+		case 0x88bf9319:
+			return layerDecodeWire88bf9319(profile, b, state)
+		case 0xa8d864a7:
+			return layerDecodeWirea8d864a7(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -1140,7 +1336,7 @@ func layerDecodeClassInputChannel(profile LayerProfile, b *bin.Buffer, state *la
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x5b934f9d:
 			return layerDecodeWire5b934f9d(profile, b, state)
@@ -1162,7 +1358,7 @@ func layerDecodeClassInputCheckPasswordSRP(profile LayerProfile, b *bin.Buffer, 
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x9880f658:
 			return layerDecodeWire9880f658(profile, b, state)
@@ -1191,7 +1387,7 @@ func layerDecodeClassInputDialogPeer(profile LayerProfile, b *bin.Buffer, state 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x64600527:
 			return layerDecodeWire64600527(profile, b, state)
@@ -1213,12 +1409,34 @@ func layerDecodeClassInputDocument(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1abfb575:
 			return layerDecodeWire1abfb575(profile, b, state)
 		case 0x72f0eaae:
 			return layerDecodeWire72f0eaae(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassInputFile(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.InputFileClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x62dc8b48:
+			return layerDecodeWire62dc8b48(profile, b, state)
+		case 0xf52ff27f:
+			return layerDecodeWiref52ff27f(profile, b, state)
+		case 0xfa4f0bb5:
+			return layerDecodeWirefa4f0bb5(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -1233,7 +1451,7 @@ func layerDecodeClassInputGeoPoint(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x48222faf:
 			return layerDecodeWire48222faf(profile, b, state)
@@ -1253,7 +1471,7 @@ func layerDecodeClassInputGroupCall(profile LayerProfile, b *bin.Buffer, state *
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x8c10603f:
 			return layerDecodeWire8c10603f(profile, b, state)
@@ -1310,7 +1528,7 @@ func layerDecodeClassInputInvoice(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0923d8d1:
 			return layerDecodeWire0923d8d1(profile, b, state)
@@ -1401,7 +1619,7 @@ func layerDecodeClassInputMedia(profile LayerProfile, b *bin.Buffer, state *laye
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x037c9330:
 			return layerDecodeWire037c9330(profile, b, state)
@@ -1476,7 +1694,7 @@ func layerDecodeClassInputNotifyPeer(profile LayerProfile, b *bin.Buffer, state 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x193b4417:
 			return layerDecodeWire193b4417(profile, b, state)
@@ -1504,7 +1722,7 @@ func layerDecodeClassInputPaymentCredentials(profile LayerProfile, b *bin.Buffer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0aa1c39f:
 			return layerDecodeWire0aa1c39f(profile, b, state)
@@ -1528,7 +1746,7 @@ func layerDecodeClassInputPeer(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x27bcbbfc:
 			return layerDecodeWire27bcbbfc(profile, b, state)
@@ -1558,7 +1776,7 @@ func layerDecodeClassInputPhoto(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1cd7bf0d:
 			return layerDecodeWire1cd7bf0d(profile, b, state)
@@ -1578,7 +1796,7 @@ func layerDecodeClassInputPrivacyRule(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0ba52007:
 			return layerDecodeWire0ba52007(profile, b, state)
@@ -1618,7 +1836,7 @@ func layerDecodeClassInputQuickReplyShortcut(profile LayerProfile, b *bin.Buffer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x01190cf1:
 			return layerDecodeWire01190cf1(profile, b, state)
@@ -1662,7 +1880,7 @@ func layerDecodeClassInputReplyTo(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4119b95e:
 			return layerDecodeWire4119b95e(profile, b, state)
@@ -1691,7 +1909,7 @@ func layerDecodeClassInputRichMessage(profile LayerProfile, b *bin.Buffer, state
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x004b572c:
 			return layerDecodeWire004b572c(profile, b, state)
@@ -1734,7 +1952,7 @@ func layerDecodeClassInputStorePaymentPurpose(profile LayerProfile, b *bin.Buffe
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x160544ca:
 			return layerDecodeWire160544ca(profile, b, state)
@@ -1766,7 +1984,7 @@ func layerDecodeClassInputTheme(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x3c5693e9:
 			return layerDecodeWire3c5693e9(profile, b, state)
@@ -1786,7 +2004,7 @@ func layerDecodeClassInputUser(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1da448e2:
 			return layerDecodeWire1da448e2(profile, b, state)
@@ -1810,7 +2028,7 @@ func layerDecodeClassMediaArea(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x14455871:
 			return layerDecodeWire14455871(profile, b, state)
@@ -1855,7 +2073,7 @@ func layerDecodeClassMessage(profile LayerProfile, b *bin.Buffer, state *layerCo
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
 		switch id {
 		case 0x7600b9d3:
 			return layerDecodeWire7600b9d3(profile, b, state)
@@ -1863,6 +2081,17 @@ func layerDecodeClassMessage(profile LayerProfile, b *bin.Buffer, state *layerCo
 			return layerDecodeWire7a800e0a(profile, b, state)
 		case 0x90a6ca84:
 			return layerDecodeWire90a6ca84(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x7a800e0a:
+			return layerDecodeWire7a800e0a(profile, b, state)
+		case 0x90a6ca84:
+			return layerDecodeWire90a6ca84(profile, b, state)
+		case 0xf901a47e:
+			return layerDecodeWiref901a47e(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -2594,7 +2823,7 @@ func layerDecodeClassMessageAction(profile LayerProfile, b *bin.Buffer, state *l
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x031224c3:
 			return layerDecodeWire031224c3(profile, b, state)
@@ -2813,7 +3042,7 @@ func layerDecodeClassMessageEntity(profile LayerProfile, b *bin.Buffer, state *l
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0652c1c5:
 			return layerDecodeWire0652c1c5(profile, b, state)
@@ -2881,7 +3110,7 @@ func layerDecodeClassMessageExtendedMedia(profile LayerProfile, b *bin.Buffer, s
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0xad628cc8:
 			return layerDecodeWiread628cc8(profile, b, state)
@@ -2944,7 +3173,7 @@ func layerDecodeClassMessageMedia(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x08cbec07:
 			return layerDecodeWire08cbec07(profile, b, state)
@@ -3000,7 +3229,7 @@ func layerDecodeClassMessagePeerVote(profile LayerProfile, b *bin.Buffer, state 
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4628f6e6:
 			return layerDecodeWire4628f6e6(profile, b, state)
@@ -3031,7 +3260,7 @@ func layerDecodeClassMessageReplyHeader(profile LayerProfile, b *bin.Buffer, sta
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0e5af939:
 			return layerDecodeWire0e5af939(profile, b, state)
@@ -3051,7 +3280,7 @@ func layerDecodeClassMessagesFilter(profile LayerProfile, b *bin.Buffer, state *
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1bb00451:
 			return layerDecodeWire1bb00451(profile, b, state)
@@ -3097,6 +3326,26 @@ func layerDecodeClassMessagesFilter(profile LayerProfile, b *bin.Buffer, state *
 	}
 }
 
+func layerDecodeClassMessagesStickerSet(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.MessagesStickerSetClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x6e153f16:
+			return layerDecodeWire6e153f16(profile, b, state)
+		case 0xd3f924eb:
+			return layerDecodeWired3f924eb(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
 func layerDecodeClassNotifyPeer(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.NotifyPeerClass, error) {
 	id, err := b.PeekID()
 	if err != nil {
@@ -3118,7 +3367,7 @@ func layerDecodeClassNotifyPeer(profile LayerProfile, b *bin.Buffer, state *laye
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x226e6308:
 			return layerDecodeWire226e6308(profile, b, state)
@@ -3379,7 +3628,7 @@ func layerDecodeClassPageBlock(profile LayerProfile, b *bin.Buffer, state *layer
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x031f9590:
 			return layerDecodeWire031f9590(profile, b, state)
@@ -3486,7 +3735,7 @@ func layerDecodeClassPageListItem(profile LayerProfile, b *bin.Buffer, state *la
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2f58683c:
 			return layerDecodeWire2f58683c(profile, b, state)
@@ -3515,7 +3764,7 @@ func layerDecodeClassPageListOrderedItem(profile LayerProfile, b *bin.Buffer, st
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x15031189:
 			return layerDecodeWire15031189(profile, b, state)
@@ -3535,7 +3784,7 @@ func layerDecodeClassPeer(profile LayerProfile, b *bin.Buffer, state *layerCodec
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x36c6019a:
 			return layerDecodeWire36c6019a(profile, b, state)
@@ -3557,7 +3806,7 @@ func layerDecodeClassPeerColor(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0xb54b5acf:
 			return layerDecodeWireb54b5acf(profile, b, state)
@@ -3579,7 +3828,7 @@ func layerDecodeClassPhoneCall(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x14b0ed0c:
 			return layerDecodeWire14b0ed0c(profile, b, state)
@@ -3607,12 +3856,40 @@ func layerDecodeClassPhoto(profile LayerProfile, b *bin.Buffer, state *layerCode
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x2331b22d:
 			return layerDecodeWire2331b22d(profile, b, state)
 		case 0xfb197a65:
 			return layerDecodeWirefb197a65(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerDecodeClassPhotoSize(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.PhotoSizeClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x021e1ad6:
+			return layerDecodeWire021e1ad6(profile, b, state)
+		case 0x0e17e23c:
+			return layerDecodeWire0e17e23c(profile, b, state)
+		case 0x75c78e60:
+			return layerDecodeWire75c78e60(profile, b, state)
+		case 0xd8214d41:
+			return layerDecodeWired8214d41(profile, b, state)
+		case 0xe0b0bc2e:
+			return layerDecodeWiree0b0bc2e(profile, b, state)
+		case 0xfa3efb95:
+			return layerDecodeWirefa3efb95(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -3627,7 +3904,7 @@ func layerDecodeClassPollAnswer(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x199fed96:
 			return layerDecodeWire199fed96(profile, b, state)
@@ -3647,7 +3924,7 @@ func layerDecodeClassPrivacyRule(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x21461b5d:
 			return layerDecodeWire21461b5d(profile, b, state)
@@ -3687,7 +3964,7 @@ func layerDecodeClassProfileTab(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4d4bd46a:
 			return layerDecodeWire4d4bd46a(profile, b, state)
@@ -3719,7 +3996,7 @@ func layerDecodeClassPublicForward(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x01f2bf4a:
 			return layerDecodeWire01f2bf4a(profile, b, state)
@@ -3739,7 +4016,7 @@ func layerDecodeClassReaction(profile LayerProfile, b *bin.Buffer, state *layerC
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1b2286b8:
 			return layerDecodeWire1b2286b8(profile, b, state)
@@ -3763,7 +4040,7 @@ func layerDecodeClassRecentMeURL(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x46e1d13d:
 			return layerDecodeWire46e1d13d(profile, b, state)
@@ -3802,7 +4079,7 @@ func layerDecodeClassReplyMarkup(profile LayerProfile, b *bin.Buffer, state *lay
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x85dd99d1:
 			return layerDecodeWire85dd99d1(profile, b, state)
@@ -3826,7 +4103,7 @@ func layerDecodeClassRequestPeerType(profile LayerProfile, b *bin.Buffer, state 
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x339bef6c:
 			return layerDecodeWire339bef6c(profile, b, state)
@@ -4082,7 +4359,7 @@ func layerDecodeClassRichText(profile LayerProfile, b *bin.Buffer, state *layerC
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x01a9fbfc:
 			return layerDecodeWire01a9fbfc(profile, b, state)
@@ -4162,7 +4439,7 @@ func layerDecodeClassSavedDialog(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x64407ea7:
 			return layerDecodeWire64407ea7(profile, b, state)
@@ -4182,7 +4459,7 @@ func layerDecodeClassSecureRequiredType(profile LayerProfile, b *bin.Buffer, sta
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x027477b4:
 			return layerDecodeWire027477b4(profile, b, state)
@@ -4202,7 +4479,7 @@ func layerDecodeClassSecureValueError(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x00be3dfa:
 			return layerDecodeWire00be3dfa(profile, b, state)
@@ -4326,7 +4603,7 @@ func layerDecodeClassSendMessageAction(profile LayerProfile, b *bin.Buffer, stat
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x16bf744e:
 			return layerDecodeWire16bf744e(profile, b, state)
@@ -4391,7 +4668,7 @@ func layerDecodeClassShareTheme(profile LayerProfile, b *bin.Buffer, state *laye
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x3fb92b5b:
 			return layerDecodeWire3fb92b5b(profile, b, state)
@@ -4424,12 +4701,21 @@ func layerDecodeClassStarGift(profile LayerProfile, b *bin.Buffer, state *layerC
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
 		switch id {
 		case 0x313a9547:
 			return layerDecodeWire313a9547(profile, b, state)
 		case 0x87214192:
 			return layerDecodeWire87214192(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x313a9547:
+			return layerDecodeWire313a9547(profile, b, state)
+		case 0xc6f3afb3:
+			return layerDecodeWirec6f3afb3(profile, b, state)
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
@@ -4444,7 +4730,7 @@ func layerDecodeClassStarGiftAttribute(profile LayerProfile, b *bin.Buffer, stat
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4e7085ea:
 			return layerDecodeWire4e7085ea(profile, b, state)
@@ -4468,7 +4754,7 @@ func layerDecodeClassStarGiftAttributeID(profile LayerProfile, b *bin.Buffer, st
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1f01c757:
 			return layerDecodeWire1f01c757(profile, b, state)
@@ -4484,13 +4770,39 @@ func layerDecodeClassStarGiftAttributeID(profile LayerProfile, b *bin.Buffer, st
 	}
 }
 
+func layerDecodeClassStarGiftAttributeRarity(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.StarGiftAttributeRarityClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x36437737:
+			return layerDecodeWire36437737(profile, b, state)
+		case 0x78fbf3a8:
+			return layerDecodeWire78fbf3a8(profile, b, state)
+		case 0xcef7e7a8:
+			return layerDecodeWirecef7e7a8(profile, b, state)
+		case 0xdbce6389:
+			return layerDecodeWiredbce6389(profile, b, state)
+		case 0xf08d516b:
+			return layerDecodeWiref08d516b(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
 func layerDecodeClassStarGiftAuctionState(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.StarGiftAuctionStateClass, error) {
 	id, err := b.PeekID()
 	if err != nil {
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x771a4e66:
 			return layerDecodeWire771a4e66(profile, b, state)
@@ -4512,7 +4824,7 @@ func layerDecodeClassStarsAmount(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x74aee3e0:
 			return layerDecodeWire74aee3e0(profile, b, state)
@@ -4532,7 +4844,7 @@ func layerDecodeClassStarsTransactionPeer(profile LayerProfile, b *bin.Buffer, s
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x250dbaf8:
 			return layerDecodeWire250dbaf8(profile, b, state)
@@ -4564,7 +4876,7 @@ func layerDecodeClassStatsGraph(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4a27eb2d:
 			return layerDecodeWire4a27eb2d(profile, b, state)
@@ -4580,13 +4892,37 @@ func layerDecodeClassStatsGraph(profile LayerProfile, b *bin.Buffer, state *laye
 	}
 }
 
+func layerDecodeClassStickerSetCovered(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.StickerSetCoveredClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x3407e51b:
+			return layerDecodeWire3407e51b(profile, b, state)
+		case 0x40d13c0e:
+			return layerDecodeWire40d13c0e(profile, b, state)
+		case 0x6410a5d2:
+			return layerDecodeWire6410a5d2(profile, b, state)
+		case 0x77b15d1c:
+			return layerDecodeWire77b15d1c(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
 func layerDecodeClassStoryItem(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.StoryItemClass, error) {
 	id, err := b.PeekID()
 	if err != nil {
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x16a4b93c:
 			return layerDecodeWire16a4b93c(profile, b, state)
@@ -4608,7 +4944,7 @@ func layerDecodeClassStoryReaction(profile LayerProfile, b *bin.Buffer, state *l
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x6090d6d5:
 			return layerDecodeWire6090d6d5(profile, b, state)
@@ -4630,7 +4966,7 @@ func layerDecodeClassStoryView(profile LayerProfile, b *bin.Buffer, state *layer
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x9083670b:
 			return layerDecodeWire9083670b(profile, b, state)
@@ -4675,7 +5011,7 @@ func layerDecodeClassTopPeerCategory(profile LayerProfile, b *bin.Buffer, state 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x0637b7ed:
 			return layerDecodeWire0637b7ed(profile, b, state)
@@ -7814,6 +8150,748 @@ func layerDecodeClassUpdate(profile LayerProfile, b *bin.Buffer, state *layerCod
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
+	case LayerProfile238:
+		switch id {
+		case 0x0084cd5a:
+			return layerDecodeWire0084cd5a(profile, b, state)
+		case 0x05492a13:
+			return layerDecodeWire05492a13(profile, b, state)
+		case 0x07761198:
+			return layerDecodeWire07761198(profile, b, state)
+		case 0x07b68920:
+			return layerDecodeWire07b68920(profile, b, state)
+		case 0x07df587c:
+			return layerDecodeWire07df587c(profile, b, state)
+		case 0x09cb7759:
+			return layerDecodeWire09cb7759(profile, b, state)
+		case 0x0b783982:
+			return layerDecodeWire0b783982(profile, b, state)
+		case 0x0bb2d201:
+			return layerDecodeWire0bb2d201(profile, b, state)
+		case 0x12bcbd9a:
+			return layerDecodeWire12bcbd9a(profile, b, state)
+		case 0x12f12a07:
+			return layerDecodeWire12f12a07(profile, b, state)
+		case 0x140502d1:
+			return layerDecodeWire140502d1(profile, b, state)
+		case 0x14b85813:
+			return layerDecodeWire14b85813(profile, b, state)
+		case 0x1592b79d:
+			return layerDecodeWire1592b79d(profile, b, state)
+		case 0x1710f156:
+			return layerDecodeWire1710f156(profile, b, state)
+		case 0x17b7a20b:
+			return layerDecodeWire17b7a20b(profile, b, state)
+		case 0x1824e40b:
+			return layerDecodeWire1824e40b(profile, b, state)
+		case 0x19360dc0:
+			return layerDecodeWire19360dc0(profile, b, state)
+		case 0x1b3f4df7:
+			return layerDecodeWire1b3f4df7(profile, b, state)
+		case 0x1bf335b9:
+			return layerDecodeWire1bf335b9(profile, b, state)
+		case 0x1e297bfa:
+			return layerDecodeWire1e297bfa(profile, b, state)
+		case 0x1ea2fda7:
+			return layerDecodeWire1ea2fda7(profile, b, state)
+		case 0x1f2b0afd:
+			return layerDecodeWire1f2b0afd(profile, b, state)
+		case 0x20529438:
+			return layerDecodeWire20529438(profile, b, state)
+		case 0x20bcbba1:
+			return layerDecodeWire20bcbba1(profile, b, state)
+		case 0x2366665c:
+			return layerDecodeWire2366665c(profile, b, state)
+		case 0x25f324f7:
+			return layerDecodeWire25f324f7(profile, b, state)
+		case 0x2661bf09:
+			return layerDecodeWire2661bf09(profile, b, state)
+		case 0x26ffde7d:
+			return layerDecodeWire26ffde7d(profile, b, state)
+		case 0x28373599:
+			return layerDecodeWire28373599(profile, b, state)
+		case 0x283bd312:
+			return layerDecodeWire283bd312(profile, b, state)
+		case 0x2a17bf5c:
+			return layerDecodeWire2a17bf5c(profile, b, state)
+		case 0x2c084dc1:
+			return layerDecodeWire2c084dc1(profile, b, state)
+		case 0x2f2ba99f:
+			return layerDecodeWire2f2ba99f(profile, b, state)
+		case 0x2f2f21bf:
+			return layerDecodeWire2f2f21bf(profile, b, state)
+		case 0x30f443db:
+			return layerDecodeWire30f443db(profile, b, state)
+		case 0x31c24808:
+			return layerDecodeWire31c24808(profile, b, state)
+		case 0x3354678f:
+			return layerDecodeWire3354678f(profile, b, state)
+		case 0x3504914f:
+			return layerDecodeWire3504914f(profile, b, state)
+		case 0x38fe25b7:
+			return layerDecodeWire38fe25b7(profile, b, state)
+		case 0x39a51dfb:
+			return layerDecodeWire39a51dfb(profile, b, state)
+		case 0x39c67432:
+			return layerDecodeWire39c67432(profile, b, state)
+		case 0x3dda5451:
+			return layerDecodeWire3dda5451(profile, b, state)
+		case 0x3e050d0f:
+			return layerDecodeWire3e050d0f(profile, b, state)
+		case 0x3e85e92c:
+			return layerDecodeWire3e85e92c(profile, b, state)
+		case 0x46560264:
+			return layerDecodeWire46560264(profile, b, state)
+		case 0x4880ed9a:
+			return layerDecodeWire4880ed9a(profile, b, state)
+		case 0x48e246c2:
+			return layerDecodeWire48e246c2(profile, b, state)
+		case 0x496f379c:
+			return layerDecodeWire496f379c(profile, b, state)
+		case 0x4bbb8f01:
+			return layerDecodeWire4bbb8f01(profile, b, state)
+		case 0x4d712f2e:
+			return layerDecodeWire4d712f2e(profile, b, state)
+		case 0x4e80a379:
+			return layerDecodeWire4e80a379(profile, b, state)
+		case 0x4e90bfd6:
+			return layerDecodeWire4e90bfd6(profile, b, state)
+		case 0x504aa18f:
+			return layerDecodeWire504aa18f(profile, b, state)
+		case 0x50a38e0e:
+			return layerDecodeWire50a38e0e(profile, b, state)
+		case 0x53e6f1ec:
+			return layerDecodeWire53e6f1ec(profile, b, state)
+		case 0x54c01850:
+			return layerDecodeWire54c01850(profile, b, state)
+		case 0x56022f4d:
+			return layerDecodeWire56022f4d(profile, b, state)
+		case 0x564fe691:
+			return layerDecodeWire564fe691(profile, b, state)
+		case 0x566fe7cd:
+			return layerDecodeWire566fe7cd(profile, b, state)
+		case 0x56dbfcf8:
+			return layerDecodeWire56dbfcf8(profile, b, state)
+		case 0x571d2742:
+			return layerDecodeWire571d2742(profile, b, state)
+		case 0x5bb98608:
+			return layerDecodeWire5bb98608(profile, b, state)
+		case 0x62ba04d9:
+			return layerDecodeWire62ba04d9(profile, b, state)
+		case 0x635b4c09:
+			return layerDecodeWire635b4c09(profile, b, state)
+		case 0x683b2c52:
+			return layerDecodeWire683b2c52(profile, b, state)
+		case 0x686c85a6:
+			return layerDecodeWire686c85a6(profile, b, state)
+		case 0x688a30aa:
+			return layerDecodeWire688a30aa(profile, b, state)
+		case 0x691e9052:
+			return layerDecodeWire691e9052(profile, b, state)
+		case 0x695c9e7c:
+			return layerDecodeWire695c9e7c(profile, b, state)
+		case 0x6a7e7366:
+			return layerDecodeWire6a7e7366(profile, b, state)
+		case 0x6ac3f2aa:
+			return layerDecodeWire6ac3f2aa(profile, b, state)
+		case 0x6c0d8e23:
+			return layerDecodeWire6c0d8e23(profile, b, state)
+		case 0x6e6fe51c:
+			return layerDecodeWire6e6fe51c(profile, b, state)
+		case 0x6f7863f4:
+			return layerDecodeWire6f7863f4(profile, b, state)
+		case 0x7063c3db:
+			return layerDecodeWire7063c3db(profile, b, state)
+		case 0x7084a7be:
+			return layerDecodeWire7084a7be(profile, b, state)
+		case 0x734c2e7b:
+			return layerDecodeWire734c2e7b(profile, b, state)
+		case 0x74585fb1:
+			return layerDecodeWire74585fb1(profile, b, state)
+		case 0x74d8be99:
+			return layerDecodeWire74d8be99(profile, b, state)
+		case 0x75b3b798:
+			return layerDecodeWire75b3b798(profile, b, state)
+		case 0x7699f014:
+			return layerDecodeWire7699f014(profile, b, state)
+		case 0x77b0e372:
+			return layerDecodeWire77b0e372(profile, b, state)
+		case 0x7c1079d6:
+			return layerDecodeWire7c1079d6(profile, b, state)
+		case 0x7cb34d79:
+			return layerDecodeWire7cb34d79(profile, b, state)
+		case 0x7d627683:
+			return layerDecodeWire7d627683(profile, b, state)
+		case 0x7f891213:
+			return layerDecodeWire7f891213(profile, b, state)
+		case 0x8216fba3:
+			return layerDecodeWire8216fba3(profile, b, state)
+		case 0x8317c0c3:
+			return layerDecodeWire8317c0c3(profile, b, state)
+		case 0x83487af0:
+			return layerDecodeWire83487af0(profile, b, state)
+		case 0x86fccf85:
+			return layerDecodeWire86fccf85(profile, b, state)
+		case 0x871fb939:
+			return layerDecodeWire871fb939(profile, b, state)
+		case 0x8951abef:
+			return layerDecodeWire8951abef(profile, b, state)
+		case 0x8ae5c97a:
+			return layerDecodeWire8ae5c97a(profile, b, state)
+		case 0x8b725fce:
+			return layerDecodeWire8b725fce(profile, b, state)
+		case 0x8c0f91fb:
+			return layerDecodeWire8c0f91fb(profile, b, state)
+		case 0x8c88c923:
+			return layerDecodeWire8c88c923(profile, b, state)
+		case 0x8caa9a96:
+			return layerDecodeWire8caa9a96(profile, b, state)
+		case 0x8e5e9873:
+			return layerDecodeWire8e5e9873(profile, b, state)
+		case 0x8ecbfbed:
+			return layerDecodeWire8ecbfbed(profile, b, state)
+		case 0x904dd49c:
+			return layerDecodeWire904dd49c(profile, b, state)
+		case 0x922e6e10:
+			return layerDecodeWire922e6e10(profile, b, state)
+		case 0x9375341e:
+			return layerDecodeWire9375341e(profile, b, state)
+		case 0x97926e24:
+			return layerDecodeWire97926e24(profile, b, state)
+		case 0x985d3abb:
+			return layerDecodeWire985d3abb(profile, b, state)
+		case 0x9a422c20:
+			return layerDecodeWire9a422c20(profile, b, state)
+		case 0x9b9240a6:
+			return layerDecodeWire9b9240a6(profile, b, state)
+		case 0x9d2216e0:
+			return layerDecodeWire9d2216e0(profile, b, state)
+		case 0x9ddb347c:
+			return layerDecodeWire9ddb347c(profile, b, state)
+		case 0x9e84bc99:
+			return layerDecodeWire9e84bc99(profile, b, state)
+		case 0x9f812b08:
+			return layerDecodeWire9f812b08(profile, b, state)
+		case 0xa02a982e:
+			return layerDecodeWirea02a982e(profile, b, state)
+		case 0xa20db0e5:
+			return layerDecodeWirea20db0e5(profile, b, state)
+		case 0xa229dd06:
+			return layerDecodeWirea229dd06(profile, b, state)
+		case 0xa477288f:
+			return layerDecodeWirea477288f(profile, b, state)
+		case 0xa4a79376:
+			return layerDecodeWirea4a79376(profile, b, state)
+		case 0xa584b019:
+			return layerDecodeWirea584b019(profile, b, state)
+		case 0xa5d72105:
+			return layerDecodeWirea5d72105(profile, b, state)
+		case 0xa5f07e08:
+			return layerDecodeWirea5f07e08(profile, b, state)
+		case 0xa7848924:
+			return layerDecodeWirea7848924(profile, b, state)
+		case 0xa8ae1cac:
+			return layerDecodeWirea8ae1cac(profile, b, state)
+		case 0xa9e0f526:
+			return layerDecodeWirea9e0f526(profile, b, state)
+		case 0xab0f6b1e:
+			return layerDecodeWireab0f6b1e(profile, b, state)
+		case 0xac072444:
+			return layerDecodeWireac072444(profile, b, state)
+		case 0xac21d3ce:
+			return layerDecodeWireac21d3ce(profile, b, state)
+		case 0xae3f101d:
+			return layerDecodeWireae3f101d(profile, b, state)
+		case 0xaeaf9e74:
+			return layerDecodeWireaeaf9e74(profile, b, state)
+		case 0xb1434d4a:
+			return layerDecodeWireb1434d4a(profile, b, state)
+		case 0xb22083a6:
+			return layerDecodeWireb22083a6(profile, b, state)
+		case 0xb23fc698:
+			return layerDecodeWireb23fc698(profile, b, state)
+		case 0xb373fe68:
+			return layerDecodeWireb373fe68(profile, b, state)
+		case 0xb4a2e88d:
+			return layerDecodeWireb4a2e88d(profile, b, state)
+		case 0xb4afcfb0:
+			return layerDecodeWireb4afcfb0(profile, b, state)
+		case 0xb5aefd7d:
+			return layerDecodeWireb5aefd7d(profile, b, state)
+		case 0xb61725ae:
+			return layerDecodeWireb61725ae(profile, b, state)
+		case 0xb658f23e:
+			return layerDecodeWireb658f23e(profile, b, state)
+		case 0xb75f99a9:
+			return layerDecodeWireb75f99a9(profile, b, state)
+		case 0xb9cfc48d:
+			return layerDecodeWireb9cfc48d(profile, b, state)
+		case 0xbb9bb9a5:
+			return layerDecodeWirebb9bb9a5(profile, b, state)
+		case 0xbbb078dd:
+			return layerDecodeWirebbb078dd(profile, b, state)
+		case 0xbd8367b9:
+			return layerDecodeWirebd8367b9(profile, b, state)
+		case 0xbdac7e70:
+			return layerDecodeWirebdac7e70(profile, b, state)
+		case 0xbec268ef:
+			return layerDecodeWirebec268ef(profile, b, state)
+		case 0xc32d5b12:
+			return layerDecodeWirec32d5b12(profile, b, state)
+		case 0xc39a2ade:
+			return layerDecodeWirec39a2ade(profile, b, state)
+		case 0xc4870a49:
+			return layerDecodeWirec4870a49(profile, b, state)
+		case 0xc5adbac5:
+			return layerDecodeWirec5adbac5(profile, b, state)
+		case 0xc957a766:
+			return layerDecodeWirec957a766(profile, b, state)
+		case 0xcdd4093d:
+			return layerDecodeWirecdd4093d(profile, b, state)
+		case 0xd087663a:
+			return layerDecodeWired087663a(profile, b, state)
+		case 0xd1ee8199:
+			return layerDecodeWired1ee8199(profile, b, state)
+		case 0xd29a27f4:
+			return layerDecodeWired29a27f4(profile, b, state)
+		case 0xd5a41724:
+			return layerDecodeWired5a41724(profile, b, state)
+		case 0xd64c522b:
+			return layerDecodeWired64c522b(profile, b, state)
+		case 0xd6b19546:
+			return layerDecodeWired6b19546(profile, b, state)
+		case 0xd7ca61a2:
+			return layerDecodeWired7ca61a2(profile, b, state)
+		case 0xd8326f0d:
+			return layerDecodeWired8326f0d(profile, b, state)
+		case 0xdc58f31e:
+			return layerDecodeWiredc58f31e(profile, b, state)
+		case 0xdef143d0:
+			return layerDecodeWiredef143d0(profile, b, state)
+		case 0xe32f3d77:
+			return layerDecodeWiree32f3d77(profile, b, state)
+		case 0xe40370a3:
+			return layerDecodeWiree40370a3(profile, b, state)
+		case 0xe511996d:
+			return layerDecodeWiree511996d(profile, b, state)
+		case 0xe5bdf8de:
+			return layerDecodeWiree5bdf8de(profile, b, state)
+		case 0xe8c61aa8:
+			return layerDecodeWiree8c61aa8(profile, b, state)
+		case 0xebe07752:
+			return layerDecodeWireebe07752(profile, b, state)
+		case 0xebe46819:
+			return layerDecodeWireebe46819(profile, b, state)
+		case 0xec05b097:
+			return layerDecodeWireec05b097(profile, b, state)
+		case 0xed85eab5:
+			return layerDecodeWireed85eab5(profile, b, state)
+		case 0xedfc111e:
+			return layerDecodeWireedfc111e(profile, b, state)
+		case 0xee3b272a:
+			return layerDecodeWireee3b272a(profile, b, state)
+		case 0xf16269d4:
+			return layerDecodeWiref16269d4(profile, b, state)
+		case 0xf226ac08:
+			return layerDecodeWiref226ac08(profile, b, state)
+		case 0xf2a71983:
+			return layerDecodeWiref2a71983(profile, b, state)
+		case 0xf2ebdb4e:
+			return layerDecodeWiref2ebdb4e(profile, b, state)
+		case 0xf53da717:
+			return layerDecodeWiref53da717(profile, b, state)
+		case 0xf74e932b:
+			return layerDecodeWiref74e932b(profile, b, state)
+		case 0xf8227181:
+			return layerDecodeWiref8227181(profile, b, state)
+		case 0xf89a6a4e:
+			return layerDecodeWiref89a6a4e(profile, b, state)
+		case 0xf9470ab2:
+			return layerDecodeWiref9470ab2(profile, b, state)
+		case 0xfa0f3ca2:
+			return layerDecodeWirefa0f3ca2(profile, b, state)
+		case 0xfa89bef7:
+			return layerDecodeWirefa89bef7(profile, b, state)
+		case 0xfb4c496c:
+			return layerDecodeWirefb4c496c(profile, b, state)
+		case 0xfb9c547a:
+			return layerDecodeWirefb9c547a(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	case LayerProfile239:
+		switch id {
+		case 0x05492a13:
+			return layerDecodeWire05492a13(profile, b, state)
+		case 0x07761198:
+			return layerDecodeWire07761198(profile, b, state)
+		case 0x07b68920:
+			return layerDecodeWire07b68920(profile, b, state)
+		case 0x07df587c:
+			return layerDecodeWire07df587c(profile, b, state)
+		case 0x09cb7759:
+			return layerDecodeWire09cb7759(profile, b, state)
+		case 0x0b783982:
+			return layerDecodeWire0b783982(profile, b, state)
+		case 0x0bb2d201:
+			return layerDecodeWire0bb2d201(profile, b, state)
+		case 0x12bcbd9a:
+			return layerDecodeWire12bcbd9a(profile, b, state)
+		case 0x12f12a07:
+			return layerDecodeWire12f12a07(profile, b, state)
+		case 0x140502d1:
+			return layerDecodeWire140502d1(profile, b, state)
+		case 0x14b85813:
+			return layerDecodeWire14b85813(profile, b, state)
+		case 0x1592b79d:
+			return layerDecodeWire1592b79d(profile, b, state)
+		case 0x1710f156:
+			return layerDecodeWire1710f156(profile, b, state)
+		case 0x17b7a20b:
+			return layerDecodeWire17b7a20b(profile, b, state)
+		case 0x1824e40b:
+			return layerDecodeWire1824e40b(profile, b, state)
+		case 0x19360dc0:
+			return layerDecodeWire19360dc0(profile, b, state)
+		case 0x1b3f4df7:
+			return layerDecodeWire1b3f4df7(profile, b, state)
+		case 0x1bf335b9:
+			return layerDecodeWire1bf335b9(profile, b, state)
+		case 0x1e297bfa:
+			return layerDecodeWire1e297bfa(profile, b, state)
+		case 0x1ea2fda7:
+			return layerDecodeWire1ea2fda7(profile, b, state)
+		case 0x1f2b0afd:
+			return layerDecodeWire1f2b0afd(profile, b, state)
+		case 0x20529438:
+			return layerDecodeWire20529438(profile, b, state)
+		case 0x20bcbba1:
+			return layerDecodeWire20bcbba1(profile, b, state)
+		case 0x2366665c:
+			return layerDecodeWire2366665c(profile, b, state)
+		case 0x25f324f7:
+			return layerDecodeWire25f324f7(profile, b, state)
+		case 0x2661bf09:
+			return layerDecodeWire2661bf09(profile, b, state)
+		case 0x26ffde7d:
+			return layerDecodeWire26ffde7d(profile, b, state)
+		case 0x28373599:
+			return layerDecodeWire28373599(profile, b, state)
+		case 0x283bd312:
+			return layerDecodeWire283bd312(profile, b, state)
+		case 0x2a17bf5c:
+			return layerDecodeWire2a17bf5c(profile, b, state)
+		case 0x2c084dc1:
+			return layerDecodeWire2c084dc1(profile, b, state)
+		case 0x2f2ba99f:
+			return layerDecodeWire2f2ba99f(profile, b, state)
+		case 0x2f2f21bf:
+			return layerDecodeWire2f2f21bf(profile, b, state)
+		case 0x30f443db:
+			return layerDecodeWire30f443db(profile, b, state)
+		case 0x31c24808:
+			return layerDecodeWire31c24808(profile, b, state)
+		case 0x3354678f:
+			return layerDecodeWire3354678f(profile, b, state)
+		case 0x3504914f:
+			return layerDecodeWire3504914f(profile, b, state)
+		case 0x38fe25b7:
+			return layerDecodeWire38fe25b7(profile, b, state)
+		case 0x39a51dfb:
+			return layerDecodeWire39a51dfb(profile, b, state)
+		case 0x39c67432:
+			return layerDecodeWire39c67432(profile, b, state)
+		case 0x3dda5451:
+			return layerDecodeWire3dda5451(profile, b, state)
+		case 0x3e050d0f:
+			return layerDecodeWire3e050d0f(profile, b, state)
+		case 0x3e85e92c:
+			return layerDecodeWire3e85e92c(profile, b, state)
+		case 0x46560264:
+			return layerDecodeWire46560264(profile, b, state)
+		case 0x4880ed9a:
+			return layerDecodeWire4880ed9a(profile, b, state)
+		case 0x48e246c2:
+			return layerDecodeWire48e246c2(profile, b, state)
+		case 0x496f379c:
+			return layerDecodeWire496f379c(profile, b, state)
+		case 0x4bbb8f01:
+			return layerDecodeWire4bbb8f01(profile, b, state)
+		case 0x4d712f2e:
+			return layerDecodeWire4d712f2e(profile, b, state)
+		case 0x4e80a379:
+			return layerDecodeWire4e80a379(profile, b, state)
+		case 0x4e90bfd6:
+			return layerDecodeWire4e90bfd6(profile, b, state)
+		case 0x504aa18f:
+			return layerDecodeWire504aa18f(profile, b, state)
+		case 0x50a38e0e:
+			return layerDecodeWire50a38e0e(profile, b, state)
+		case 0x53e6f1ec:
+			return layerDecodeWire53e6f1ec(profile, b, state)
+		case 0x54c01850:
+			return layerDecodeWire54c01850(profile, b, state)
+		case 0x54dec275:
+			return layerDecodeWire54dec275(profile, b, state)
+		case 0x56022f4d:
+			return layerDecodeWire56022f4d(profile, b, state)
+		case 0x564fe691:
+			return layerDecodeWire564fe691(profile, b, state)
+		case 0x566fe7cd:
+			return layerDecodeWire566fe7cd(profile, b, state)
+		case 0x56dbfcf8:
+			return layerDecodeWire56dbfcf8(profile, b, state)
+		case 0x571d2742:
+			return layerDecodeWire571d2742(profile, b, state)
+		case 0x5bb98608:
+			return layerDecodeWire5bb98608(profile, b, state)
+		case 0x62ba04d9:
+			return layerDecodeWire62ba04d9(profile, b, state)
+		case 0x635b4c09:
+			return layerDecodeWire635b4c09(profile, b, state)
+		case 0x683b2c52:
+			return layerDecodeWire683b2c52(profile, b, state)
+		case 0x686c85a6:
+			return layerDecodeWire686c85a6(profile, b, state)
+		case 0x688a30aa:
+			return layerDecodeWire688a30aa(profile, b, state)
+		case 0x691e9052:
+			return layerDecodeWire691e9052(profile, b, state)
+		case 0x695c9e7c:
+			return layerDecodeWire695c9e7c(profile, b, state)
+		case 0x6a7e7366:
+			return layerDecodeWire6a7e7366(profile, b, state)
+		case 0x6ac3f2aa:
+			return layerDecodeWire6ac3f2aa(profile, b, state)
+		case 0x6c0d8e23:
+			return layerDecodeWire6c0d8e23(profile, b, state)
+		case 0x6e6fe51c:
+			return layerDecodeWire6e6fe51c(profile, b, state)
+		case 0x6f7863f4:
+			return layerDecodeWire6f7863f4(profile, b, state)
+		case 0x7063c3db:
+			return layerDecodeWire7063c3db(profile, b, state)
+		case 0x7084a7be:
+			return layerDecodeWire7084a7be(profile, b, state)
+		case 0x74585fb1:
+			return layerDecodeWire74585fb1(profile, b, state)
+		case 0x74d8be99:
+			return layerDecodeWire74d8be99(profile, b, state)
+		case 0x75b3b798:
+			return layerDecodeWire75b3b798(profile, b, state)
+		case 0x7699f014:
+			return layerDecodeWire7699f014(profile, b, state)
+		case 0x77b0e372:
+			return layerDecodeWire77b0e372(profile, b, state)
+		case 0x7c1079d6:
+			return layerDecodeWire7c1079d6(profile, b, state)
+		case 0x7cb34d79:
+			return layerDecodeWire7cb34d79(profile, b, state)
+		case 0x7d627683:
+			return layerDecodeWire7d627683(profile, b, state)
+		case 0x7f891213:
+			return layerDecodeWire7f891213(profile, b, state)
+		case 0x8216fba3:
+			return layerDecodeWire8216fba3(profile, b, state)
+		case 0x8317c0c3:
+			return layerDecodeWire8317c0c3(profile, b, state)
+		case 0x83487af0:
+			return layerDecodeWire83487af0(profile, b, state)
+		case 0x86fccf85:
+			return layerDecodeWire86fccf85(profile, b, state)
+		case 0x871fb939:
+			return layerDecodeWire871fb939(profile, b, state)
+		case 0x8951abef:
+			return layerDecodeWire8951abef(profile, b, state)
+		case 0x8ae5c97a:
+			return layerDecodeWire8ae5c97a(profile, b, state)
+		case 0x8b725fce:
+			return layerDecodeWire8b725fce(profile, b, state)
+		case 0x8c0f91fb:
+			return layerDecodeWire8c0f91fb(profile, b, state)
+		case 0x8c88c923:
+			return layerDecodeWire8c88c923(profile, b, state)
+		case 0x8caa9a96:
+			return layerDecodeWire8caa9a96(profile, b, state)
+		case 0x8e5e9873:
+			return layerDecodeWire8e5e9873(profile, b, state)
+		case 0x8ecbfbed:
+			return layerDecodeWire8ecbfbed(profile, b, state)
+		case 0x904dd49c:
+			return layerDecodeWire904dd49c(profile, b, state)
+		case 0x922e6e10:
+			return layerDecodeWire922e6e10(profile, b, state)
+		case 0x9375341e:
+			return layerDecodeWire9375341e(profile, b, state)
+		case 0x985d3abb:
+			return layerDecodeWire985d3abb(profile, b, state)
+		case 0x9a422c20:
+			return layerDecodeWire9a422c20(profile, b, state)
+		case 0x9b9240a6:
+			return layerDecodeWire9b9240a6(profile, b, state)
+		case 0x9d2216e0:
+			return layerDecodeWire9d2216e0(profile, b, state)
+		case 0x9ddb347c:
+			return layerDecodeWire9ddb347c(profile, b, state)
+		case 0x9e84bc99:
+			return layerDecodeWire9e84bc99(profile, b, state)
+		case 0x9f812b08:
+			return layerDecodeWire9f812b08(profile, b, state)
+		case 0xa02a982e:
+			return layerDecodeWirea02a982e(profile, b, state)
+		case 0xa1e909fc:
+			return layerDecodeWirea1e909fc(profile, b, state)
+		case 0xa20db0e5:
+			return layerDecodeWirea20db0e5(profile, b, state)
+		case 0xa229dd06:
+			return layerDecodeWirea229dd06(profile, b, state)
+		case 0xa477288f:
+			return layerDecodeWirea477288f(profile, b, state)
+		case 0xa4a79376:
+			return layerDecodeWirea4a79376(profile, b, state)
+		case 0xa584b019:
+			return layerDecodeWirea584b019(profile, b, state)
+		case 0xa5d72105:
+			return layerDecodeWirea5d72105(profile, b, state)
+		case 0xa5f07e08:
+			return layerDecodeWirea5f07e08(profile, b, state)
+		case 0xa7848924:
+			return layerDecodeWirea7848924(profile, b, state)
+		case 0xa8ae1cac:
+			return layerDecodeWirea8ae1cac(profile, b, state)
+		case 0xa9e0f526:
+			return layerDecodeWirea9e0f526(profile, b, state)
+		case 0xab0f6b1e:
+			return layerDecodeWireab0f6b1e(profile, b, state)
+		case 0xac072444:
+			return layerDecodeWireac072444(profile, b, state)
+		case 0xac21d3ce:
+			return layerDecodeWireac21d3ce(profile, b, state)
+		case 0xae3f101d:
+			return layerDecodeWireae3f101d(profile, b, state)
+		case 0xaeaf9e74:
+			return layerDecodeWireaeaf9e74(profile, b, state)
+		case 0xb1434d4a:
+			return layerDecodeWireb1434d4a(profile, b, state)
+		case 0xb22083a6:
+			return layerDecodeWireb22083a6(profile, b, state)
+		case 0xb23fc698:
+			return layerDecodeWireb23fc698(profile, b, state)
+		case 0xb373fe68:
+			return layerDecodeWireb373fe68(profile, b, state)
+		case 0xb4a2e88d:
+			return layerDecodeWireb4a2e88d(profile, b, state)
+		case 0xb4afcfb0:
+			return layerDecodeWireb4afcfb0(profile, b, state)
+		case 0xb5aefd7d:
+			return layerDecodeWireb5aefd7d(profile, b, state)
+		case 0xb61725ae:
+			return layerDecodeWireb61725ae(profile, b, state)
+		case 0xb658f23e:
+			return layerDecodeWireb658f23e(profile, b, state)
+		case 0xb75f99a9:
+			return layerDecodeWireb75f99a9(profile, b, state)
+		case 0xb9cfc48d:
+			return layerDecodeWireb9cfc48d(profile, b, state)
+		case 0xba97db77:
+			return layerDecodeWireba97db77(profile, b, state)
+		case 0xbb9bb9a5:
+			return layerDecodeWirebb9bb9a5(profile, b, state)
+		case 0xbbb078dd:
+			return layerDecodeWirebbb078dd(profile, b, state)
+		case 0xbd8367b9:
+			return layerDecodeWirebd8367b9(profile, b, state)
+		case 0xbdac7e70:
+			return layerDecodeWirebdac7e70(profile, b, state)
+		case 0xbec268ef:
+			return layerDecodeWirebec268ef(profile, b, state)
+		case 0xc32d5b12:
+			return layerDecodeWirec32d5b12(profile, b, state)
+		case 0xc39a2ade:
+			return layerDecodeWirec39a2ade(profile, b, state)
+		case 0xc4870a49:
+			return layerDecodeWirec4870a49(profile, b, state)
+		case 0xc5adbac5:
+			return layerDecodeWirec5adbac5(profile, b, state)
+		case 0xc957a766:
+			return layerDecodeWirec957a766(profile, b, state)
+		case 0xc989bb31:
+			return layerDecodeWirec989bb31(profile, b, state)
+		case 0xcdd4093d:
+			return layerDecodeWirecdd4093d(profile, b, state)
+		case 0xd087663a:
+			return layerDecodeWired087663a(profile, b, state)
+		case 0xd1ee8199:
+			return layerDecodeWired1ee8199(profile, b, state)
+		case 0xd29a27f4:
+			return layerDecodeWired29a27f4(profile, b, state)
+		case 0xd5a41724:
+			return layerDecodeWired5a41724(profile, b, state)
+		case 0xd64c522b:
+			return layerDecodeWired64c522b(profile, b, state)
+		case 0xd6b19546:
+			return layerDecodeWired6b19546(profile, b, state)
+		case 0xd7ca61a2:
+			return layerDecodeWired7ca61a2(profile, b, state)
+		case 0xd8326f0d:
+			return layerDecodeWired8326f0d(profile, b, state)
+		case 0xdc58f31e:
+			return layerDecodeWiredc58f31e(profile, b, state)
+		case 0xdef143d0:
+			return layerDecodeWiredef143d0(profile, b, state)
+		case 0xe32f3d77:
+			return layerDecodeWiree32f3d77(profile, b, state)
+		case 0xe40370a3:
+			return layerDecodeWiree40370a3(profile, b, state)
+		case 0xe511996d:
+			return layerDecodeWiree511996d(profile, b, state)
+		case 0xe5bdf8de:
+			return layerDecodeWiree5bdf8de(profile, b, state)
+		case 0xe8c61aa8:
+			return layerDecodeWiree8c61aa8(profile, b, state)
+		case 0xebe07752:
+			return layerDecodeWireebe07752(profile, b, state)
+		case 0xebe46819:
+			return layerDecodeWireebe46819(profile, b, state)
+		case 0xec05b097:
+			return layerDecodeWireec05b097(profile, b, state)
+		case 0xed85eab5:
+			return layerDecodeWireed85eab5(profile, b, state)
+		case 0xedfc111e:
+			return layerDecodeWireedfc111e(profile, b, state)
+		case 0xee3b272a:
+			return layerDecodeWireee3b272a(profile, b, state)
+		case 0xefbae50e:
+			return layerDecodeWireefbae50e(profile, b, state)
+		case 0xf16269d4:
+			return layerDecodeWiref16269d4(profile, b, state)
+		case 0xf226ac08:
+			return layerDecodeWiref226ac08(profile, b, state)
+		case 0xf2a71983:
+			return layerDecodeWiref2a71983(profile, b, state)
+		case 0xf2ebdb4e:
+			return layerDecodeWiref2ebdb4e(profile, b, state)
+		case 0xf53da717:
+			return layerDecodeWiref53da717(profile, b, state)
+		case 0xf74e932b:
+			return layerDecodeWiref74e932b(profile, b, state)
+		case 0xf8227181:
+			return layerDecodeWiref8227181(profile, b, state)
+		case 0xf89a6a4e:
+			return layerDecodeWiref89a6a4e(profile, b, state)
+		case 0xf9470ab2:
+			return layerDecodeWiref9470ab2(profile, b, state)
+		case 0xfa0f3ca2:
+			return layerDecodeWirefa0f3ca2(profile, b, state)
+		case 0xfa89bef7:
+			return layerDecodeWirefa89bef7(profile, b, state)
+		case 0xfb4c496c:
+			return layerDecodeWirefb4c496c(profile, b, state)
+		case 0xfb9c547a:
+			return layerDecodeWirefb9c547a(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
 	default:
 		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
 	}
@@ -7825,7 +8903,7 @@ func layerDecodeClassUpdates(profile LayerProfile, b *bin.Buffer, state *layerCo
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x313bc7f8:
 			return layerDecodeWire313bc7f8(profile, b, state)
@@ -7864,7 +8942,7 @@ func layerDecodeClassUser(profile LayerProfile, b *bin.Buffer, state *layerCodec
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0xb1b8cc83:
 			return layerDecodeWireb1b8cc83(profile, b, state)
@@ -7884,7 +8962,7 @@ func layerDecodeClassUserProfilePhoto(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x4f11bae1:
 			return layerDecodeWire4f11bae1(profile, b, state)
@@ -7904,7 +8982,7 @@ func layerDecodeClassUserStatus(profile LayerProfile, b *bin.Buffer, state *laye
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x008c703f:
 			return layerDecodeWire008c703f(profile, b, state)
@@ -7926,13 +9004,35 @@ func layerDecodeClassUserStatus(profile LayerProfile, b *bin.Buffer, state *laye
 	}
 }
 
+func layerDecodeClassVideoSize(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.VideoSizeClass, error) {
+	id, err := b.PeekID()
+	if err != nil {
+		return nil, fmt.Errorf("peek class constructor: %w", err)
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch id {
+		case 0x0da082fe:
+			return layerDecodeWire0da082fe(profile, b, state)
+		case 0xde33b094:
+			return layerDecodeWirede33b094(profile, b, state)
+		case 0xf85c413c:
+			return layerDecodeWiref85c413c(profile, b, state)
+		default:
+			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
+		}
+	default:
+		return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "unsupported exact profile"}
+	}
+}
+
 func layerDecodeClassWallPaper(profile LayerProfile, b *bin.Buffer, state *layerCodecState) (tg.WallPaperClass, error) {
 	id, err := b.PeekID()
 	if err != nil {
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0xa437c3ed:
 			return layerDecodeWirea437c3ed(profile, b, state)
@@ -8006,7 +9106,7 @@ func layerDecodeClassWalletTransactionPeer(profile LayerProfile, b *bin.Buffer, 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile236, LayerProfile237:
+	case LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x062cc1bc:
 			return layerDecodeWire062cc1bc(profile, b, state)
@@ -8038,7 +9138,7 @@ func layerDecodeClassWebDocument(profile LayerProfile, b *bin.Buffer, state *lay
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x1c570ed1:
 			return layerDecodeWire1c570ed1(profile, b, state)
@@ -8058,7 +9158,7 @@ func layerDecodeClassWebPage(profile LayerProfile, b *bin.Buffer, state *layerCo
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x211a1788:
 			return layerDecodeWire211a1788(profile, b, state)
@@ -8082,7 +9182,7 @@ func layerDecodeClassWebPageAttribute(profile LayerProfile, b *bin.Buffer, state
 		return nil, fmt.Errorf("peek class constructor: %w", err)
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x01c641c2:
 			return layerDecodeWire01c641c2(profile, b, state)
@@ -8117,7 +9217,7 @@ func layerDecodeClassWidgetQueryType(profile LayerProfile, b *bin.Buffer, state 
 		default:
 			return nil, &LayerCodecError{Operation: "decode", Profile: profile, WireID: id, Reason: "wire ID is not a constructor of exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch id {
 		case 0x16d8cf0b:
 			return layerDecodeWire16d8cf0b(profile, b, state)
@@ -8142,7 +9242,7 @@ func layerEncodeClassAccountChatThemesBody(profile LayerProfile, value tg.Accoun
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountChatThemes:
 			return layerEncodeFamilyAccountChatThemesBody(profile, value, b, state)
@@ -8166,7 +9266,7 @@ func layerEncodeClassAccountEmailVerifiedBody(profile LayerProfile, value tg.Acc
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountEmailVerified:
 			return layerEncodeFamilyAccountEmailVerifiedBody(profile, value, b, state)
@@ -8190,7 +9290,7 @@ func layerEncodeClassAccountEmojiStatusesBody(profile LayerProfile, value tg.Acc
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountEmojiStatuses:
 			return layerEncodeFamilyAccountEmojiStatusesBody(profile, value, b, state)
@@ -8214,7 +9314,7 @@ func layerEncodeClassAccountResetPasswordResultBody(profile LayerProfile, value 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountResetPasswordFailedWait:
 			return layerEncodeFamilyAccountResetPasswordFailedWaitBody(profile, value, b, state)
@@ -8240,7 +9340,7 @@ func layerEncodeClassAccountSavedMusicIDsBody(profile LayerProfile, value tg.Acc
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountSavedMusicIDs:
 			return layerEncodeFamilyAccountSavedMusicIDsBody(profile, value, b, state)
@@ -8264,7 +9364,7 @@ func layerEncodeClassAccountSavedRingtoneBody(profile LayerProfile, value tg.Acc
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountSavedRingtone:
 			return layerEncodeFamilyAccountSavedRingtoneBody(profile, value, b, state)
@@ -8288,7 +9388,7 @@ func layerEncodeClassAccountSavedRingtonesBody(profile LayerProfile, value tg.Ac
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountSavedRingtones:
 			return layerEncodeFamilyAccountSavedRingtonesBody(profile, value, b, state)
@@ -8312,7 +9412,7 @@ func layerEncodeClassAccountThemesBody(profile LayerProfile, value tg.AccountThe
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountThemes:
 			return layerEncodeFamilyAccountThemesBody(profile, value, b, state)
@@ -8336,7 +9436,7 @@ func layerEncodeClassAccountWallPapersBody(profile LayerProfile, value tg.Accoun
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountWallPapers:
 			return layerEncodeFamilyAccountWallPapersBody(profile, value, b, state)
@@ -8366,12 +9466,42 @@ func layerEncodeClassAccountWebBrowserSettingsBody(profile LayerProfile, value t
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AccountWebBrowserSettings:
 			return layerEncodeFamilyAccountWebBrowserSettingsBody(profile, value, b, state)
 		case *tg.AccountWebBrowserSettingsNotModified:
 			return layerEncodeFamilyAccountWebBrowserSettingsNotModifiedBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassAgentProvidersBody(profile LayerProfile, value tg.AgentProvidersClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassAgentProviders(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
+		switch value := projected.(type) {
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	case LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.AgentProviders:
+			return layerEncodeFamilyAgentProvidersBody(profile, value, b, state)
+		case *tg.AgentProvidersNotModified:
+			return layerEncodeFamilyAgentProvidersNotModifiedBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -8390,7 +9520,7 @@ func layerEncodeClassAiComposeToneBody(profile LayerProfile, value tg.AiComposeT
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AiComposeTone:
 			return layerEncodeFamilyAiComposeToneBody(profile, value, b, state)
@@ -8414,7 +9544,7 @@ func layerEncodeClassAicomposeTonesBody(profile LayerProfile, value tg.Aicompose
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AicomposeTones:
 			return layerEncodeFamilyAicomposeTonesBody(profile, value, b, state)
@@ -8438,12 +9568,42 @@ func layerEncodeClassAttachMenuBotsBody(profile LayerProfile, value tg.AttachMen
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AttachMenuBots:
 			return layerEncodeFamilyAttachMenuBotsBody(profile, value, b, state)
 		case *tg.AttachMenuBotsNotModified:
 			return layerEncodeFamilyAttachMenuBotsNotModifiedBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassAttachMenuPeerTypeBody(profile LayerProfile, value tg.AttachMenuPeerTypeClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassAttachMenuPeerType(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.AttachMenuPeerTypeBotPM:
+			return layerEncodeFamilyAttachMenuPeerTypeBotPMBody(profile, value, b, state)
+		case *tg.AttachMenuPeerTypeBroadcast:
+			return layerEncodeFamilyAttachMenuPeerTypeBroadcastBody(profile, value, b, state)
+		case *tg.AttachMenuPeerTypeChat:
+			return layerEncodeFamilyAttachMenuPeerTypeChatBody(profile, value, b, state)
+		case *tg.AttachMenuPeerTypePM:
+			return layerEncodeFamilyAttachMenuPeerTypePMBody(profile, value, b, state)
+		case *tg.AttachMenuPeerTypeSameBotPM:
+			return layerEncodeFamilyAttachMenuPeerTypeSameBotPMBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -8462,7 +9622,7 @@ func layerEncodeClassAuthAuthorizationBody(profile LayerProfile, value tg.AuthAu
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AuthAuthorization:
 			return layerEncodeFamilyAuthAuthorizationBody(profile, value, b, state)
@@ -8486,7 +9646,7 @@ func layerEncodeClassAuthLoginTokenBody(profile LayerProfile, value tg.AuthLogin
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AuthLoginToken:
 			return layerEncodeFamilyAuthLoginTokenBody(profile, value, b, state)
@@ -8512,7 +9672,7 @@ func layerEncodeClassAuthSentCodeBody(profile LayerProfile, value tg.AuthSentCod
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.AuthSentCode:
 			return layerEncodeFamilyAuthSentCodeBody(profile, value, b, state)
@@ -8520,6 +9680,60 @@ func layerEncodeClassAuthSentCodeBody(profile LayerProfile, value tg.AuthSentCod
 			return layerEncodeFamilyAuthSentCodePaymentRequiredBody(profile, value, b, state)
 		case *tg.AuthSentCodeSuccess:
 			return layerEncodeFamilyAuthSentCodeSuccessBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassBaseThemeBody(profile LayerProfile, value tg.BaseThemeClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassBaseTheme(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.BaseThemeArctic:
+			return layerEncodeFamilyBaseThemeArcticBody(profile, value, b, state)
+		case *tg.BaseThemeClassic:
+			return layerEncodeFamilyBaseThemeClassicBody(profile, value, b, state)
+		case *tg.BaseThemeDay:
+			return layerEncodeFamilyBaseThemeDayBody(profile, value, b, state)
+		case *tg.BaseThemeNight:
+			return layerEncodeFamilyBaseThemeNightBody(profile, value, b, state)
+		case *tg.BaseThemeTinted:
+			return layerEncodeFamilyBaseThemeTintedBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassBotAppBody(profile LayerProfile, value tg.BotAppClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassBotApp(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.BotApp:
+			return layerEncodeFamilyBotAppBody(profile, value, b, state)
+		case *tg.BotAppNotModified:
+			return layerEncodeFamilyBotAppNotModifiedBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -8538,7 +9752,7 @@ func layerEncodeClassBotCommandScopeBody(profile LayerProfile, value tg.BotComma
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.BotCommandScopeChatAdmins:
 			return layerEncodeFamilyBotCommandScopeChatAdminsBody(profile, value, b, state)
@@ -8614,7 +9828,7 @@ func layerEncodeClassBotInlineMessageBody(profile LayerProfile, value tg.BotInli
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.BotInlineMessageMediaAuto:
 			return layerEncodeFamilyBotInlineMessageMediaAutoBody(profile, value, b, state)
@@ -8652,7 +9866,7 @@ func layerEncodeClassBotInlineResultBody(profile LayerProfile, value tg.BotInlin
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.BotInlineMediaResult:
 			return layerEncodeFamilyBotInlineMediaResultBody(profile, value, b, state)
@@ -8676,7 +9890,7 @@ func layerEncodeClassBotMenuButtonBody(profile LayerProfile, value tg.BotMenuBut
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.BotMenuButton:
 			return layerEncodeFamilyBotMenuButtonBody(profile, value, b, state)
@@ -8702,7 +9916,7 @@ func layerEncodeClassChannelAdminLogEventActionBody(profile LayerProfile, value 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelAdminLogEventActionChangeAbout:
 			return layerEncodeFamilyChannelAdminLogEventActionChangeAboutBody(profile, value, b, state)
@@ -8826,7 +10040,7 @@ func layerEncodeClassChannelLocationBody(profile LayerProfile, value tg.ChannelL
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelLocation:
 			return layerEncodeFamilyChannelLocationBody(profile, value, b, state)
@@ -8850,7 +10064,7 @@ func layerEncodeClassChannelParticipantBody(profile LayerProfile, value tg.Chann
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelParticipant:
 			return layerEncodeFamilyChannelParticipantBody(profile, value, b, state)
@@ -8882,7 +10096,7 @@ func layerEncodeClassChannelsChannelParticipantsBody(profile LayerProfile, value
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelsChannelParticipants:
 			return layerEncodeFamilyChannelsChannelParticipantsBody(profile, value, b, state)
@@ -8906,7 +10120,7 @@ func layerEncodeClassChannelsSponsoredMessageReportResultBody(profile LayerProfi
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelsSponsoredMessageReportResultAdsHidden:
 			return layerEncodeFamilyChannelsSponsoredMessageReportResultAdsHiddenBody(profile, value, b, state)
@@ -8948,7 +10162,7 @@ func layerEncodeClassChatBody(profile LayerProfile, value tg.ChatClass, b *bin.B
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.Channel:
 			return layerEncodeFamilyChannelBody(profile, value, b, state)
@@ -8992,7 +10206,7 @@ func layerEncodeClassChatFullBody(profile LayerProfile, value tg.ChatFullClass, 
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChannelFull:
 			return layerEncodeFamilyChannelFullBody(profile, value, b, state)
@@ -9018,7 +10232,7 @@ func layerEncodeClassChatInviteBody(profile LayerProfile, value tg.ChatInviteCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatInvite:
 			return layerEncodeFamilyChatInviteBody(profile, value, b, state)
@@ -9044,7 +10258,7 @@ func layerEncodeClassChatParticipantsBody(profile LayerProfile, value tg.ChatPar
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatParticipants:
 			return layerEncodeFamilyChatParticipantsBody(profile, value, b, state)
@@ -9068,7 +10282,7 @@ func layerEncodeClassChatPhotoBody(profile LayerProfile, value tg.ChatPhotoClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatPhoto:
 			return layerEncodeFamilyChatPhotoBody(profile, value, b, state)
@@ -9092,7 +10306,7 @@ func layerEncodeClassChatReactionsBody(profile LayerProfile, value tg.ChatReacti
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatReactionsAll:
 			return layerEncodeFamilyChatReactionsAllBody(profile, value, b, state)
@@ -9118,7 +10332,7 @@ func layerEncodeClassChatThemeBody(profile LayerProfile, value tg.ChatThemeClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatTheme:
 			return layerEncodeFamilyChatThemeBody(profile, value, b, state)
@@ -9142,7 +10356,7 @@ func layerEncodeClassChatlistsChatlistInviteBody(profile LayerProfile, value tg.
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatlistsChatlistInvite:
 			return layerEncodeFamilyChatlistsChatlistInviteBody(profile, value, b, state)
@@ -9166,7 +10380,7 @@ func layerEncodeClassContactsBlockedBody(profile LayerProfile, value tg.Contacts
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ContactsBlocked:
 			return layerEncodeFamilyContactsBlockedBody(profile, value, b, state)
@@ -9190,7 +10404,7 @@ func layerEncodeClassContactsContactsBody(profile LayerProfile, value tg.Contact
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ContactsContacts:
 			return layerEncodeFamilyContactsContactsBody(profile, value, b, state)
@@ -9214,7 +10428,7 @@ func layerEncodeClassContactsSponsoredPeersBody(profile LayerProfile, value tg.C
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ContactsSponsoredPeers:
 			return layerEncodeFamilyContactsSponsoredPeersBody(profile, value, b, state)
@@ -9238,7 +10452,7 @@ func layerEncodeClassContactsTopPeersBody(profile LayerProfile, value tg.Contact
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ContactsTopPeers:
 			return layerEncodeFamilyContactsTopPeersBody(profile, value, b, state)
@@ -9274,7 +10488,7 @@ func layerEncodeClassDialogBody(profile LayerProfile, value tg.DialogClass, b *b
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.Dialog:
 			return layerEncodeFamilyDialogBody(profile, value, b, state)
@@ -9300,7 +10514,7 @@ func layerEncodeClassDialogFilterBody(profile LayerProfile, value tg.DialogFilte
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.DialogFilter:
 			return layerEncodeFamilyDialogFilterBody(profile, value, b, state)
@@ -9336,7 +10550,7 @@ func layerEncodeClassDialogPeerBody(profile LayerProfile, value tg.DialogPeerCla
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.DialogPeer:
 			return layerEncodeFamilyDialogPeerBody(profile, value, b, state)
@@ -9344,6 +10558,42 @@ func layerEncodeClassDialogPeerBody(profile LayerProfile, value tg.DialogPeerCla
 			return layerEncodeFamilyDialogPeerCommunityBody(profile, value, b, state)
 		case *tg.DialogPeerFolder:
 			return layerEncodeFamilyDialogPeerFolderBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassDocumentAttributeBody(profile LayerProfile, value tg.DocumentAttributeClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassDocumentAttribute(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.DocumentAttributeAnimated:
+			return layerEncodeFamilyDocumentAttributeAnimatedBody(profile, value, b, state)
+		case *tg.DocumentAttributeAudio:
+			return layerEncodeFamilyDocumentAttributeAudioBody(profile, value, b, state)
+		case *tg.DocumentAttributeCustomEmoji:
+			return layerEncodeFamilyDocumentAttributeCustomEmojiBody(profile, value, b, state)
+		case *tg.DocumentAttributeFilename:
+			return layerEncodeFamilyDocumentAttributeFilenameBody(profile, value, b, state)
+		case *tg.DocumentAttributeHasStickers:
+			return layerEncodeFamilyDocumentAttributeHasStickersBody(profile, value, b, state)
+		case *tg.DocumentAttributeImageSize:
+			return layerEncodeFamilyDocumentAttributeImageSizeBody(profile, value, b, state)
+		case *tg.DocumentAttributeSticker:
+			return layerEncodeFamilyDocumentAttributeStickerBody(profile, value, b, state)
+		case *tg.DocumentAttributeVideo:
+			return layerEncodeFamilyDocumentAttributeVideoBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -9362,7 +10612,7 @@ func layerEncodeClassDocumentBody(profile LayerProfile, value tg.DocumentClass, 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.Document:
 			return layerEncodeFamilyDocumentBody(profile, value, b, state)
@@ -9386,12 +10636,38 @@ func layerEncodeClassDraftMessageBody(profile LayerProfile, value tg.DraftMessag
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.DraftMessage:
 			return layerEncodeFamilyDraftMessageBody(profile, value, b, state)
 		case *tg.DraftMessageEmpty:
 			return layerEncodeFamilyDraftMessageEmptyBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassEmailVerificationBody(profile LayerProfile, value tg.EmailVerificationClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassEmailVerification(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.EmailVerificationApple:
+			return layerEncodeFamilyEmailVerificationAppleBody(profile, value, b, state)
+		case *tg.EmailVerificationCode:
+			return layerEncodeFamilyEmailVerificationCodeBody(profile, value, b, state)
+		case *tg.EmailVerificationGoogle:
+			return layerEncodeFamilyEmailVerificationGoogleBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -9410,7 +10686,7 @@ func layerEncodeClassEmojiListBody(profile LayerProfile, value tg.EmojiListClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EmojiList:
 			return layerEncodeFamilyEmojiListBody(profile, value, b, state)
@@ -9434,7 +10710,7 @@ func layerEncodeClassEmojiStatusBody(profile LayerProfile, value tg.EmojiStatusC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EmojiStatus:
 			return layerEncodeFamilyEmojiStatusBody(profile, value, b, state)
@@ -9462,7 +10738,7 @@ func layerEncodeClassEncryptedChatBody(profile LayerProfile, value tg.EncryptedC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EncryptedChat:
 			return layerEncodeFamilyEncryptedChatBody(profile, value, b, state)
@@ -9492,7 +10768,7 @@ func layerEncodeClassEncryptedFileBody(profile LayerProfile, value tg.EncryptedF
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EncryptedFile:
 			return layerEncodeFamilyEncryptedFileBody(profile, value, b, state)
@@ -9516,7 +10792,7 @@ func layerEncodeClassEncryptedMessageBody(profile LayerProfile, value tg.Encrypt
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EncryptedMessage:
 			return layerEncodeFamilyEncryptedMessageBody(profile, value, b, state)
@@ -9546,7 +10822,7 @@ func layerEncodeClassEphemeralWelcomeMessagesBody(profile LayerProfile, value tg
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.EphemeralWelcomeMessages:
 			return layerEncodeFamilyEphemeralWelcomeMessagesBody(profile, value, b, state)
@@ -9570,7 +10846,7 @@ func layerEncodeClassExportedChatInviteBody(profile LayerProfile, value tg.Expor
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ChatInviteExported:
 			return layerEncodeFamilyChatInviteExportedBody(profile, value, b, state)
@@ -9600,7 +10876,7 @@ func layerEncodeClassFeedFeedMessagesBody(profile LayerProfile, value tg.FeedFee
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.FeedFeedMessages:
 			return layerEncodeFamilyFeedFeedMessagesBody(profile, value, b, state)
@@ -9630,12 +10906,44 @@ func layerEncodeClassFeedInterestCategoriesBody(profile LayerProfile, value tg.F
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.FeedInterestCategories:
 			return layerEncodeFamilyFeedInterestCategoriesBody(profile, value, b, state)
 		case *tg.FeedInterestCategoriesNotModified:
 			return layerEncodeFamilyFeedInterestCategoriesNotModifiedBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassFeedItemBody(profile LayerProfile, value tg.FeedItemClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassFeedItem(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234:
+		switch value := projected.(type) {
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	case LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.FeedItemInterestCategories:
+			return layerEncodeFamilyFeedItemInterestCategoriesBody(profile, value, b, state)
+		case *tg.FeedItemMessage:
+			return layerEncodeFamilyFeedItemMessageBody(profile, value, b, state)
+		case *tg.FeedItemMessageGroup:
+			return layerEncodeFamilyFeedItemMessageGroupBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -9654,12 +10962,42 @@ func layerEncodeClassForumTopicBody(profile LayerProfile, value tg.ForumTopicCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ForumTopic:
 			return layerEncodeFamilyForumTopicBody(profile, value, b, state)
 		case *tg.ForumTopicDeleted:
 			return layerEncodeFamilyForumTopicDeletedBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassFragmentAssignUsernameResultBody(profile LayerProfile, value tg.FragmentAssignUsernameResultClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassFragmentAssignUsernameResult(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238:
+		switch value := projected.(type) {
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	case LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.FragmentAssignUsernameResultAssigned:
+			return layerEncodeFamilyFragmentAssignUsernameResultAssignedBody(profile, value, b, state)
+		case *tg.FragmentAssignUsernameResultWallet:
+			return layerEncodeFamilyFragmentAssignUsernameResultWalletBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -9678,7 +11016,7 @@ func layerEncodeClassGeoPointBody(profile LayerProfile, value tg.GeoPointClass, 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.GeoPoint:
 			return layerEncodeFamilyGeoPointBody(profile, value, b, state)
@@ -9702,7 +11040,7 @@ func layerEncodeClassGroupCallBody(profile LayerProfile, value tg.GroupCallClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.GroupCall:
 			return layerEncodeFamilyGroupCallBody(profile, value, b, state)
@@ -9726,7 +11064,7 @@ func layerEncodeClassHelpAppConfigBody(profile LayerProfile, value tg.HelpAppCon
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpAppConfig:
 			return layerEncodeFamilyHelpAppConfigBody(profile, value, b, state)
@@ -9750,7 +11088,7 @@ func layerEncodeClassHelpAppUpdateBody(profile LayerProfile, value tg.HelpAppUpd
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpAppUpdate:
 			return layerEncodeFamilyHelpAppUpdateBody(profile, value, b, state)
@@ -9774,7 +11112,7 @@ func layerEncodeClassHelpCountriesListBody(profile LayerProfile, value tg.HelpCo
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpCountriesList:
 			return layerEncodeFamilyHelpCountriesListBody(profile, value, b, state)
@@ -9798,7 +11136,7 @@ func layerEncodeClassHelpDeepLinkInfoBody(profile LayerProfile, value tg.HelpDee
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpDeepLinkInfo:
 			return layerEncodeFamilyHelpDeepLinkInfoBody(profile, value, b, state)
@@ -9822,7 +11160,7 @@ func layerEncodeClassHelpPassportConfigBody(profile LayerProfile, value tg.HelpP
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpPassportConfig:
 			return layerEncodeFamilyHelpPassportConfigBody(profile, value, b, state)
@@ -9846,7 +11184,7 @@ func layerEncodeClassHelpPeerColorsBody(profile LayerProfile, value tg.HelpPeerC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpPeerColors:
 			return layerEncodeFamilyHelpPeerColorsBody(profile, value, b, state)
@@ -9870,7 +11208,7 @@ func layerEncodeClassHelpPromoDataBody(profile LayerProfile, value tg.HelpPromoD
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpPromoData:
 			return layerEncodeFamilyHelpPromoDataBody(profile, value, b, state)
@@ -9894,7 +11232,7 @@ func layerEncodeClassHelpTermsOfServiceUpdateBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpTermsOfServiceUpdate:
 			return layerEncodeFamilyHelpTermsOfServiceUpdateBody(profile, value, b, state)
@@ -9918,7 +11256,7 @@ func layerEncodeClassHelpTimezonesListBody(profile LayerProfile, value tg.HelpTi
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpTimezonesList:
 			return layerEncodeFamilyHelpTimezonesListBody(profile, value, b, state)
@@ -9942,7 +11280,7 @@ func layerEncodeClassHelpUserInfoBody(profile LayerProfile, value tg.HelpUserInf
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.HelpUserInfo:
 			return layerEncodeFamilyHelpUserInfoBody(profile, value, b, state)
@@ -9972,7 +11310,7 @@ func layerEncodeClassInlineButtonTypeBody(profile LayerProfile, value tg.InlineB
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InlineButtonTypeBuy:
 			return layerEncodeFamilyInlineButtonTypeBuyBody(profile, value, b, state)
@@ -10016,7 +11354,7 @@ func layerEncodeClassInlineQueryPeerTypeBody(profile LayerProfile, value tg.Inli
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InlineQueryPeerTypeBotPM:
 			return layerEncodeFamilyInlineQueryPeerTypeBotPMBody(profile, value, b, state)
@@ -10060,7 +11398,7 @@ func layerEncodeClassInputAiComposeToneBody(profile LayerProfile, value tg.Input
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputAiComposeToneDefault:
 			return layerEncodeFamilyInputAiComposeToneDefaultBody(profile, value, b, state)
@@ -10134,7 +11472,7 @@ func layerEncodeClassInputBotInlineMessageBody(profile LayerProfile, value tg.In
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputBotInlineMessageGame:
 			return layerEncodeFamilyInputBotInlineMessageGameBody(profile, value, b, state)
@@ -10176,7 +11514,7 @@ func layerEncodeClassInputBotInlineMessageIDBody(profile LayerProfile, value tg.
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputBotInlineMessageID:
 			return layerEncodeFamilyInputBotInlineMessageIDBody(profile, value, b, state)
@@ -10200,7 +11538,7 @@ func layerEncodeClassInputBotInlineResultBody(profile LayerProfile, value tg.Inp
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputBotInlineResult:
 			return layerEncodeFamilyInputBotInlineResultBody(profile, value, b, state)
@@ -10228,7 +11566,7 @@ func layerEncodeClassInputChannelBody(profile LayerProfile, value tg.InputChanne
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputChannel:
 			return layerEncodeFamilyInputChannelBody(profile, value, b, state)
@@ -10264,7 +11602,7 @@ func layerEncodeClassInputDialogPeerBody(profile LayerProfile, value tg.InputDia
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputDialogPeer:
 			return layerEncodeFamilyInputDialogPeerBody(profile, value, b, state)
@@ -10290,12 +11628,38 @@ func layerEncodeClassInputDocumentBody(profile LayerProfile, value tg.InputDocum
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputDocument:
 			return layerEncodeFamilyInputDocumentBody(profile, value, b, state)
 		case *tg.InputDocumentEmpty:
 			return layerEncodeFamilyInputDocumentEmptyBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassInputFileBody(profile LayerProfile, value tg.InputFileClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassInputFile(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.InputFile:
+			return layerEncodeFamilyInputFileBody(profile, value, b, state)
+		case *tg.InputFileBig:
+			return layerEncodeFamilyInputFileBigBody(profile, value, b, state)
+		case *tg.InputFileStoryDocument:
+			return layerEncodeFamilyInputFileStoryDocumentBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -10314,7 +11678,7 @@ func layerEncodeClassInputGeoPointBody(profile LayerProfile, value tg.InputGeoPo
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputGeoPoint:
 			return layerEncodeFamilyInputGeoPointBody(profile, value, b, state)
@@ -10338,7 +11702,7 @@ func layerEncodeClassInputGroupCallBody(profile LayerProfile, value tg.InputGrou
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputGroupCall:
 			return layerEncodeFamilyInputGroupCallBody(profile, value, b, state)
@@ -10364,7 +11728,7 @@ func layerEncodeClassInputInvoiceBody(profile LayerProfile, value tg.InputInvoic
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputInvoiceBusinessBotTransferStars:
 			return layerEncodeFamilyInputInvoiceBusinessBotTransferStarsBody(profile, value, b, state)
@@ -10460,7 +11824,7 @@ func layerEncodeClassInputMediaBody(profile LayerProfile, value tg.InputMediaCla
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputMediaContact:
 			return layerEncodeFamilyInputMediaContactBody(profile, value, b, state)
@@ -10540,7 +11904,7 @@ func layerEncodeClassInputNotifyPeerBody(profile LayerProfile, value tg.InputNot
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputNotifyBroadcasts:
 			return layerEncodeFamilyInputNotifyBroadcastsBody(profile, value, b, state)
@@ -10572,7 +11936,7 @@ func layerEncodeClassInputPaymentCredentialsBody(profile LayerProfile, value tg.
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPaymentCredentials:
 			return layerEncodeFamilyInputPaymentCredentialsBody(profile, value, b, state)
@@ -10600,7 +11964,7 @@ func layerEncodeClassInputPeerBody(profile LayerProfile, value tg.InputPeerClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPeerChannel:
 			return layerEncodeFamilyInputPeerChannelBody(profile, value, b, state)
@@ -10634,7 +11998,7 @@ func layerEncodeClassInputPhotoBody(profile LayerProfile, value tg.InputPhotoCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPhoto:
 			return layerEncodeFamilyInputPhotoBody(profile, value, b, state)
@@ -10658,7 +12022,7 @@ func layerEncodeClassInputPrivacyRuleBody(profile LayerProfile, value tg.InputPr
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPrivacyValueAllowAll:
 			return layerEncodeFamilyInputPrivacyValueAllowAllBody(profile, value, b, state)
@@ -10702,7 +12066,7 @@ func layerEncodeClassInputQuickReplyShortcutBody(profile LayerProfile, value tg.
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputQuickReplyShortcut:
 			return layerEncodeFamilyInputQuickReplyShortcutBody(profile, value, b, state)
@@ -10738,7 +12102,7 @@ func layerEncodeClassInputReplyToBody(profile LayerProfile, value tg.InputReplyT
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputReplyToEphemeralMessage:
 			return layerEncodeFamilyInputReplyToEphemeralMessageBody(profile, value, b, state)
@@ -10772,7 +12136,7 @@ func layerEncodeClassInputRichMessageBody(profile LayerProfile, value tg.InputRi
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputRichMessage:
 			return layerEncodeFamilyInputRichMessageBody(profile, value, b, state)
@@ -10798,7 +12162,7 @@ func layerEncodeClassInputStorePaymentPurposeBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputStorePaymentAuthCode:
 			return layerEncodeFamilyInputStorePaymentAuthCodeBody(profile, value, b, state)
@@ -10834,7 +12198,7 @@ func layerEncodeClassInputUserBody(profile LayerProfile, value tg.InputUserClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputUser:
 			return layerEncodeFamilyInputUserBody(profile, value, b, state)
@@ -10862,7 +12226,7 @@ func layerEncodeClassLangPackStringBody(profile LayerProfile, value tg.LangPackS
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.LangPackString:
 			return layerEncodeFamilyLangPackStringBody(profile, value, b, state)
@@ -10888,7 +12252,7 @@ func layerEncodeClassMediaAreaBody(profile LayerProfile, value tg.MediaAreaClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputMediaAreaChannelPost:
 			return layerEncodeFamilyInputMediaAreaChannelPostBody(profile, value, b, state)
@@ -11506,7 +12870,7 @@ func layerEncodeClassMessageActionBody(profile LayerProfile, value tg.MessageAct
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessageActionBoostApply:
 			return layerEncodeFamilyMessageActionBoostApplyBody(profile, value, b, state)
@@ -11674,7 +13038,7 @@ func layerEncodeClassMessageBody(profile LayerProfile, value tg.MessageClass, b 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.Message:
 			return layerEncodeFamilyMessageBody(profile, value, b, state)
@@ -11756,7 +13120,7 @@ func layerEncodeClassMessageEntityBody(profile LayerProfile, value tg.MessageEnt
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputMessageEntityMentionName:
 			return layerEncodeFamilyInputMessageEntityMentionNameBody(profile, value, b, state)
@@ -11828,7 +13192,7 @@ func layerEncodeClassMessageExtendedMediaBody(profile LayerProfile, value tg.Mes
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessageExtendedMedia:
 			return layerEncodeFamilyMessageExtendedMediaBody(profile, value, b, state)
@@ -11896,7 +13260,7 @@ func layerEncodeClassMessageMediaBody(profile LayerProfile, value tg.MessageMedi
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessageMediaContact:
 			return layerEncodeFamilyMessageMediaContactBody(profile, value, b, state)
@@ -11956,7 +13320,7 @@ func layerEncodeClassMessagePeerVoteBody(profile LayerProfile, value tg.MessageP
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagePeerVote:
 			return layerEncodeFamilyMessagePeerVoteBody(profile, value, b, state)
@@ -11982,7 +13346,7 @@ func layerEncodeClassMessageReplyHeaderBody(profile LayerProfile, value tg.Messa
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessageReplyHeader:
 			return layerEncodeFamilyMessageReplyHeaderBody(profile, value, b, state)
@@ -12006,7 +13370,7 @@ func layerEncodeClassMessagesAllStickersBody(profile LayerProfile, value tg.Mess
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesAllStickers:
 			return layerEncodeFamilyMessagesAllStickersBody(profile, value, b, state)
@@ -12030,7 +13394,7 @@ func layerEncodeClassMessagesAvailableEffectsBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesAvailableEffects:
 			return layerEncodeFamilyMessagesAvailableEffectsBody(profile, value, b, state)
@@ -12054,7 +13418,7 @@ func layerEncodeClassMessagesAvailableReactionsBody(profile LayerProfile, value 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesAvailableReactions:
 			return layerEncodeFamilyMessagesAvailableReactionsBody(profile, value, b, state)
@@ -12084,7 +13448,7 @@ func layerEncodeClassMessagesChatInviteJoinResultBody(profile LayerProfile, valu
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesChatInviteJoinResultOk:
 			return layerEncodeFamilyMessagesChatInviteJoinResultOkBody(profile, value, b, state)
@@ -12108,7 +13472,7 @@ func layerEncodeClassMessagesChatsBody(profile LayerProfile, value tg.MessagesCh
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesChats:
 			return layerEncodeFamilyMessagesChatsBody(profile, value, b, state)
@@ -12132,7 +13496,7 @@ func layerEncodeClassMessagesDhConfigBody(profile LayerProfile, value tg.Message
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesDhConfig:
 			return layerEncodeFamilyMessagesDhConfigBody(profile, value, b, state)
@@ -12156,7 +13520,7 @@ func layerEncodeClassMessagesDialogsBody(profile LayerProfile, value tg.Messages
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesDialogs:
 			return layerEncodeFamilyMessagesDialogsBody(profile, value, b, state)
@@ -12182,7 +13546,7 @@ func layerEncodeClassMessagesEmojiGameInfoBody(profile LayerProfile, value tg.Me
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesEmojiGameDiceInfo:
 			return layerEncodeFamilyMessagesEmojiGameDiceInfoBody(profile, value, b, state)
@@ -12206,7 +13570,7 @@ func layerEncodeClassMessagesEmojiGroupsBody(profile LayerProfile, value tg.Mess
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesEmojiGroups:
 			return layerEncodeFamilyMessagesEmojiGroupsBody(profile, value, b, state)
@@ -12230,7 +13594,7 @@ func layerEncodeClassMessagesExportedChatInviteBody(profile LayerProfile, value 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesExportedChatInvite:
 			return layerEncodeFamilyMessagesExportedChatInviteBody(profile, value, b, state)
@@ -12254,7 +13618,7 @@ func layerEncodeClassMessagesFavedStickersBody(profile LayerProfile, value tg.Me
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesFavedStickers:
 			return layerEncodeFamilyMessagesFavedStickersBody(profile, value, b, state)
@@ -12278,7 +13642,7 @@ func layerEncodeClassMessagesFeaturedStickersBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesFeaturedStickers:
 			return layerEncodeFamilyMessagesFeaturedStickersBody(profile, value, b, state)
@@ -12302,7 +13666,7 @@ func layerEncodeClassMessagesFilterBody(profile LayerProfile, value tg.MessagesF
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputMessagesFilterChatPhotos:
 			return layerEncodeFamilyInputMessagesFilterChatPhotosBody(profile, value, b, state)
@@ -12358,7 +13722,7 @@ func layerEncodeClassMessagesFoundStickerSetsBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesFoundStickerSets:
 			return layerEncodeFamilyMessagesFoundStickerSetsBody(profile, value, b, state)
@@ -12382,7 +13746,7 @@ func layerEncodeClassMessagesFoundStickersBody(profile LayerProfile, value tg.Me
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesFoundStickers:
 			return layerEncodeFamilyMessagesFoundStickersBody(profile, value, b, state)
@@ -12406,7 +13770,7 @@ func layerEncodeClassMessagesMessagesBody(profile LayerProfile, value tg.Message
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesChannelMessages:
 			return layerEncodeFamilyMessagesChannelMessagesBody(profile, value, b, state)
@@ -12434,7 +13798,7 @@ func layerEncodeClassMessagesQuickRepliesBody(profile LayerProfile, value tg.Mes
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesQuickReplies:
 			return layerEncodeFamilyMessagesQuickRepliesBody(profile, value, b, state)
@@ -12458,7 +13822,7 @@ func layerEncodeClassMessagesReactionsBody(profile LayerProfile, value tg.Messag
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesReactions:
 			return layerEncodeFamilyMessagesReactionsBody(profile, value, b, state)
@@ -12482,7 +13846,7 @@ func layerEncodeClassMessagesRecentStickersBody(profile LayerProfile, value tg.M
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesRecentStickers:
 			return layerEncodeFamilyMessagesRecentStickersBody(profile, value, b, state)
@@ -12506,7 +13870,7 @@ func layerEncodeClassMessagesSavedDialogsBody(profile LayerProfile, value tg.Mes
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesSavedDialogs:
 			return layerEncodeFamilyMessagesSavedDialogsBody(profile, value, b, state)
@@ -12532,7 +13896,7 @@ func layerEncodeClassMessagesSavedGifsBody(profile LayerProfile, value tg.Messag
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesSavedGifs:
 			return layerEncodeFamilyMessagesSavedGifsBody(profile, value, b, state)
@@ -12556,7 +13920,7 @@ func layerEncodeClassMessagesSavedReactionTagsBody(profile LayerProfile, value t
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesSavedReactionTags:
 			return layerEncodeFamilyMessagesSavedReactionTagsBody(profile, value, b, state)
@@ -12580,7 +13944,7 @@ func layerEncodeClassMessagesSentEncryptedMessageBody(profile LayerProfile, valu
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesSentEncryptedFile:
 			return layerEncodeFamilyMessagesSentEncryptedFileBody(profile, value, b, state)
@@ -12604,7 +13968,7 @@ func layerEncodeClassMessagesSponsoredMessagesBody(profile LayerProfile, value t
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesSponsoredMessages:
 			return layerEncodeFamilyMessagesSponsoredMessagesBody(profile, value, b, state)
@@ -12628,7 +13992,7 @@ func layerEncodeClassMessagesStickerSetBody(profile LayerProfile, value tg.Messa
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesStickerSet:
 			return layerEncodeFamilyMessagesStickerSetBody(profile, value, b, state)
@@ -12652,7 +14016,7 @@ func layerEncodeClassMessagesStickerSetInstallResultBody(profile LayerProfile, v
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesStickerSetInstallResultArchive:
 			return layerEncodeFamilyMessagesStickerSetInstallResultArchiveBody(profile, value, b, state)
@@ -12676,7 +14040,7 @@ func layerEncodeClassMessagesStickersBody(profile LayerProfile, value tg.Message
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesStickers:
 			return layerEncodeFamilyMessagesStickersBody(profile, value, b, state)
@@ -12706,7 +14070,7 @@ func layerEncodeClassMessagesWidgetPublicDataBody(profile LayerProfile, value tg
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MessagesWidgetPublicData:
 			return layerEncodeFamilyMessagesWidgetPublicDataBody(profile, value, b, state)
@@ -12746,7 +14110,7 @@ func layerEncodeClassNotifyPeerBody(profile LayerProfile, value tg.NotifyPeerCla
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.NotifyBroadcasts:
 			return layerEncodeFamilyNotifyBroadcastsBody(profile, value, b, state)
@@ -12926,7 +14290,7 @@ func layerEncodeClassPageBlockBody(profile LayerProfile, value tg.PageBlockClass
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPageBlockMap:
 			return layerEncodeFamilyInputPageBlockMapBody(profile, value, b, state)
@@ -13028,7 +14392,7 @@ func layerEncodeClassPageListItemBody(profile LayerProfile, value tg.PageListIte
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PageListItemBlocks:
 			return layerEncodeFamilyPageListItemBlocksBody(profile, value, b, state)
@@ -13052,7 +14416,7 @@ func layerEncodeClassPageListOrderedItemBody(profile LayerProfile, value tg.Page
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PageListOrderedItemBlocks:
 			return layerEncodeFamilyPageListOrderedItemBlocksBody(profile, value, b, state)
@@ -13076,7 +14440,7 @@ func layerEncodeClassPaymentsCheckCanSendGiftResultBody(profile LayerProfile, va
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsCheckCanSendGiftResultFail:
 			return layerEncodeFamilyPaymentsCheckCanSendGiftResultFailBody(profile, value, b, state)
@@ -13100,7 +14464,7 @@ func layerEncodeClassPaymentsGiveawayInfoBody(profile LayerProfile, value tg.Pay
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsGiveawayInfo:
 			return layerEncodeFamilyPaymentsGiveawayInfoBody(profile, value, b, state)
@@ -13124,7 +14488,7 @@ func layerEncodeClassPaymentsPaymentFormBody(profile LayerProfile, value tg.Paym
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsPaymentForm:
 			return layerEncodeFamilyPaymentsPaymentFormBody(profile, value, b, state)
@@ -13150,7 +14514,7 @@ func layerEncodeClassPaymentsPaymentReceiptBody(profile LayerProfile, value tg.P
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsPaymentReceipt:
 			return layerEncodeFamilyPaymentsPaymentReceiptBody(profile, value, b, state)
@@ -13174,7 +14538,7 @@ func layerEncodeClassPaymentsPaymentResultBody(profile LayerProfile, value tg.Pa
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsPaymentResult:
 			return layerEncodeFamilyPaymentsPaymentResultBody(profile, value, b, state)
@@ -13198,7 +14562,7 @@ func layerEncodeClassPaymentsStarGiftActiveAuctionsBody(profile LayerProfile, va
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsStarGiftActiveAuctions:
 			return layerEncodeFamilyPaymentsStarGiftActiveAuctionsBody(profile, value, b, state)
@@ -13222,7 +14586,7 @@ func layerEncodeClassPaymentsStarGiftCollectionsBody(profile LayerProfile, value
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsStarGiftCollections:
 			return layerEncodeFamilyPaymentsStarGiftCollectionsBody(profile, value, b, state)
@@ -13252,7 +14616,7 @@ func layerEncodeClassPaymentsStarGiftOnchainSalePayloadBody(profile LayerProfile
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsStarGiftOnchainFixedSalePayload:
 			return layerEncodeFamilyPaymentsStarGiftOnchainFixedSalePayloadBody(profile, value, b, state)
@@ -13276,7 +14640,7 @@ func layerEncodeClassPaymentsStarGiftsBody(profile LayerProfile, value tg.Paymen
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PaymentsStarGifts:
 			return layerEncodeFamilyPaymentsStarGiftsBody(profile, value, b, state)
@@ -13300,7 +14664,7 @@ func layerEncodeClassPeerBody(profile LayerProfile, value tg.PeerClass, b *bin.B
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PeerChannel:
 			return layerEncodeFamilyPeerChannelBody(profile, value, b, state)
@@ -13326,7 +14690,7 @@ func layerEncodeClassPeerColorBody(profile LayerProfile, value tg.PeerColorClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPeerColorCollectible:
 			return layerEncodeFamilyInputPeerColorCollectibleBody(profile, value, b, state)
@@ -13352,7 +14716,7 @@ func layerEncodeClassPhoneCallBody(profile LayerProfile, value tg.PhoneCallClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PhoneCall:
 			return layerEncodeFamilyPhoneCallBody(profile, value, b, state)
@@ -13384,12 +14748,44 @@ func layerEncodeClassPhotoBody(profile LayerProfile, value tg.PhotoClass, b *bin
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.Photo:
 			return layerEncodeFamilyPhotoBody(profile, value, b, state)
 		case *tg.PhotoEmpty:
 			return layerEncodeFamilyPhotoEmptyBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassPhotoSizeBody(profile LayerProfile, value tg.PhotoSizeClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassPhotoSize(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.PhotoCachedSize:
+			return layerEncodeFamilyPhotoCachedSizeBody(profile, value, b, state)
+		case *tg.PhotoPathSize:
+			return layerEncodeFamilyPhotoPathSizeBody(profile, value, b, state)
+		case *tg.PhotoSize:
+			return layerEncodeFamilyPhotoSizeBody(profile, value, b, state)
+		case *tg.PhotoSizeEmpty:
+			return layerEncodeFamilyPhotoSizeEmptyBody(profile, value, b, state)
+		case *tg.PhotoSizeProgressive:
+			return layerEncodeFamilyPhotoSizeProgressiveBody(profile, value, b, state)
+		case *tg.PhotoStrippedSize:
+			return layerEncodeFamilyPhotoStrippedSizeBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -13408,7 +14804,7 @@ func layerEncodeClassPhotosPhotosBody(profile LayerProfile, value tg.PhotosPhoto
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PhotosPhotos:
 			return layerEncodeFamilyPhotosPhotosBody(profile, value, b, state)
@@ -13432,7 +14828,7 @@ func layerEncodeClassPollAnswerBody(profile LayerProfile, value tg.PollAnswerCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputPollAnswer:
 			return layerEncodeFamilyInputPollAnswerBody(profile, value, b, state)
@@ -13456,7 +14852,7 @@ func layerEncodeClassPrivacyRuleBody(profile LayerProfile, value tg.PrivacyRuleC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PrivacyValueAllowAll:
 			return layerEncodeFamilyPrivacyValueAllowAllBody(profile, value, b, state)
@@ -13500,7 +14896,7 @@ func layerEncodeClassProfileTabBody(profile LayerProfile, value tg.ProfileTabCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ProfileTabFiles:
 			return layerEncodeFamilyProfileTabFilesBody(profile, value, b, state)
@@ -13536,7 +14932,7 @@ func layerEncodeClassPublicForwardBody(profile LayerProfile, value tg.PublicForw
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.PublicForwardMessage:
 			return layerEncodeFamilyPublicForwardMessageBody(profile, value, b, state)
@@ -13560,7 +14956,7 @@ func layerEncodeClassReactionBody(profile LayerProfile, value tg.ReactionClass, 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ReactionCustomEmoji:
 			return layerEncodeFamilyReactionCustomEmojiBody(profile, value, b, state)
@@ -13588,7 +14984,7 @@ func layerEncodeClassRecentMeURLBody(profile LayerProfile, value tg.RecentMeURLC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.RecentMeURLChat:
 			return layerEncodeFamilyRecentMeURLChatBody(profile, value, b, state)
@@ -13618,7 +15014,7 @@ func layerEncodeClassReplyMarkupBody(profile LayerProfile, value tg.ReplyMarkupC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ReplyInlineMarkup:
 			return layerEncodeFamilyReplyInlineMarkupBody(profile, value, b, state)
@@ -13646,7 +15042,7 @@ func layerEncodeClassReportResultBody(profile LayerProfile, value tg.ReportResul
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ReportResultAddComment:
 			return layerEncodeFamilyReportResultAddCommentBody(profile, value, b, state)
@@ -13672,7 +15068,7 @@ func layerEncodeClassRequestPeerTypeBody(profile LayerProfile, value tg.RequestP
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.RequestPeerTypeBroadcast:
 			return layerEncodeFamilyRequestPeerTypeBroadcastBody(profile, value, b, state)
@@ -13700,7 +15096,7 @@ func layerEncodeClassRequirementToContactBody(profile LayerProfile, value tg.Req
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.RequirementToContactEmpty:
 			return layerEncodeFamilyRequirementToContactEmptyBody(profile, value, b, state)
@@ -13962,7 +15358,7 @@ func layerEncodeClassRichTextBody(profile LayerProfile, value tg.RichTextClass, 
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.TextAnchor:
 			return layerEncodeFamilyTextAnchorBody(profile, value, b, state)
@@ -14046,7 +15442,7 @@ func layerEncodeClassSavedDialogBody(profile LayerProfile, value tg.SavedDialogC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.MonoForumDialog:
 			return layerEncodeFamilyMonoForumDialogBody(profile, value, b, state)
@@ -14070,7 +15466,7 @@ func layerEncodeClassSecureRequiredTypeBody(profile LayerProfile, value tg.Secur
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.SecureRequiredType:
 			return layerEncodeFamilySecureRequiredTypeBody(profile, value, b, state)
@@ -14094,7 +15490,7 @@ func layerEncodeClassSecureValueErrorBody(profile LayerProfile, value tg.SecureV
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.SecureValueError:
 			return layerEncodeFamilySecureValueErrorBody(profile, value, b, state)
@@ -14224,7 +15620,7 @@ func layerEncodeClassSendMessageActionBody(profile LayerProfile, value tg.SendMe
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputSendMessageRichMessageDraftAction:
 			return layerEncodeFamilyInputSendMessageRichMessageDraftActionBody(profile, value, b, state)
@@ -14294,7 +15690,7 @@ func layerEncodeClassShareThemeBackdropsBody(profile LayerProfile, value tg.Shar
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.ShareThemeBackdrops:
 			return layerEncodeFamilyShareThemeBackdropsBody(profile, value, b, state)
@@ -14324,7 +15720,7 @@ func layerEncodeClassShareThemeBody(profile LayerProfile, value tg.ShareThemeCla
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.InputShareThemeGift:
 			return layerEncodeFamilyInputShareThemeGiftBody(profile, value, b, state)
@@ -14352,7 +15748,7 @@ func layerEncodeClassStarGiftAttributeBody(profile LayerProfile, value tg.StarGi
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarGiftAttributeBackdrop:
 			return layerEncodeFamilyStarGiftAttributeBackdropBody(profile, value, b, state)
@@ -14380,7 +15776,7 @@ func layerEncodeClassStarGiftAttributeIDBody(profile LayerProfile, value tg.Star
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarGiftAttributeIDBackdrop:
 			return layerEncodeFamilyStarGiftAttributeIDBackdropBody(profile, value, b, state)
@@ -14388,6 +15784,36 @@ func layerEncodeClassStarGiftAttributeIDBody(profile LayerProfile, value tg.Star
 			return layerEncodeFamilyStarGiftAttributeIDModelBody(profile, value, b, state)
 		case *tg.StarGiftAttributeIDPattern:
 			return layerEncodeFamilyStarGiftAttributeIDPatternBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassStarGiftAttributeRarityBody(profile LayerProfile, value tg.StarGiftAttributeRarityClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassStarGiftAttributeRarity(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.StarGiftAttributeRarity:
+			return layerEncodeFamilyStarGiftAttributeRarityBody(profile, value, b, state)
+		case *tg.StarGiftAttributeRarityEpic:
+			return layerEncodeFamilyStarGiftAttributeRarityEpicBody(profile, value, b, state)
+		case *tg.StarGiftAttributeRarityLegendary:
+			return layerEncodeFamilyStarGiftAttributeRarityLegendaryBody(profile, value, b, state)
+		case *tg.StarGiftAttributeRarityRare:
+			return layerEncodeFamilyStarGiftAttributeRarityRareBody(profile, value, b, state)
+		case *tg.StarGiftAttributeRarityUncommon:
+			return layerEncodeFamilyStarGiftAttributeRarityUncommonBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -14406,7 +15832,7 @@ func layerEncodeClassStarGiftAuctionStateBody(profile LayerProfile, value tg.Sta
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarGiftAuctionState:
 			return layerEncodeFamilyStarGiftAuctionStateBody(profile, value, b, state)
@@ -14432,7 +15858,7 @@ func layerEncodeClassStarGiftBody(profile LayerProfile, value tg.StarGiftClass, 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarGift:
 			return layerEncodeFamilyStarGiftBody(profile, value, b, state)
@@ -14456,7 +15882,7 @@ func layerEncodeClassStarsAmountBody(profile LayerProfile, value tg.StarsAmountC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarsAmount:
 			return layerEncodeFamilyStarsAmountBody(profile, value, b, state)
@@ -14480,7 +15906,7 @@ func layerEncodeClassStarsTransactionPeerBody(profile LayerProfile, value tg.Sta
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StarsTransactionPeer:
 			return layerEncodeFamilyStarsTransactionPeerBody(profile, value, b, state)
@@ -14516,7 +15942,7 @@ func layerEncodeClassStatsGraphBody(profile LayerProfile, value tg.StatsGraphCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StatsGraph:
 			return layerEncodeFamilyStatsGraphBody(profile, value, b, state)
@@ -14542,7 +15968,7 @@ func layerEncodeClassStickerSetCoveredBody(profile LayerProfile, value tg.Sticke
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StickerSetCovered:
 			return layerEncodeFamilyStickerSetCoveredBody(profile, value, b, state)
@@ -14570,7 +15996,7 @@ func layerEncodeClassStoriesAlbumsBody(profile LayerProfile, value tg.StoriesAlb
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StoriesAlbums:
 			return layerEncodeFamilyStoriesAlbumsBody(profile, value, b, state)
@@ -14594,7 +16020,7 @@ func layerEncodeClassStoriesAllStoriesBody(profile LayerProfile, value tg.Storie
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StoriesAllStories:
 			return layerEncodeFamilyStoriesAllStoriesBody(profile, value, b, state)
@@ -14618,7 +16044,7 @@ func layerEncodeClassStoryItemBody(profile LayerProfile, value tg.StoryItemClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StoryItem:
 			return layerEncodeFamilyStoryItemBody(profile, value, b, state)
@@ -14644,7 +16070,7 @@ func layerEncodeClassStoryReactionBody(profile LayerProfile, value tg.StoryReact
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StoryReaction:
 			return layerEncodeFamilyStoryReactionBody(profile, value, b, state)
@@ -14670,7 +16096,7 @@ func layerEncodeClassStoryViewBody(profile LayerProfile, value tg.StoryViewClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.StoryView:
 			return layerEncodeFamilyStoryViewBody(profile, value, b, state)
@@ -14720,7 +16146,7 @@ func layerEncodeClassTopPeerCategoryBody(profile LayerProfile, value tg.TopPeerC
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.TopPeerCategoryBotsApp:
 			return layerEncodeFamilyTopPeerCategoryBotsAppBody(profile, value, b, state)
@@ -14760,7 +16186,7 @@ func layerEncodeClassURLAuthResultBody(profile LayerProfile, value tg.URLAuthRes
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.URLAuthResultAccepted:
 			return layerEncodeFamilyURLAuthResultAcceptedBody(profile, value, b, state)
@@ -17170,7 +18596,7 @@ func layerEncodeClassUpdateBody(profile LayerProfile, value tg.UpdateClass, b *b
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile237:
+	case LayerProfile237, LayerProfile238:
 		switch value := projected.(type) {
 		case *tg.UpdateAiComposeTones:
 			return layerEncodeFamilyUpdateAiComposeTonesBody(profile, value, b, state)
@@ -17540,6 +18966,380 @@ func layerEncodeClassUpdateBody(profile LayerProfile, value tg.UpdateClass, b *b
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
+	case LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.UpdateAgentSettings:
+			return layerEncodeFamilyUpdateAgentSettingsBody(profile, value, b, state)
+		case *tg.UpdateAiComposeTones:
+			return layerEncodeFamilyUpdateAiComposeTonesBody(profile, value, b, state)
+		case *tg.UpdateAttachMenuBots:
+			return layerEncodeFamilyUpdateAttachMenuBotsBody(profile, value, b, state)
+		case *tg.UpdateAutoSaveSettings:
+			return layerEncodeFamilyUpdateAutoSaveSettingsBody(profile, value, b, state)
+		case *tg.UpdateBotBusinessConnect:
+			return layerEncodeFamilyUpdateBotBusinessConnectBody(profile, value, b, state)
+		case *tg.UpdateBotCallbackQuery:
+			return layerEncodeFamilyUpdateBotCallbackQueryBody(profile, value, b, state)
+		case *tg.UpdateBotChatBoost:
+			return layerEncodeFamilyUpdateBotChatBoostBody(profile, value, b, state)
+		case *tg.UpdateBotChatInviteRequester:
+			return layerEncodeFamilyUpdateBotChatInviteRequesterBody(profile, value, b, state)
+		case *tg.UpdateBotCommands:
+			return layerEncodeFamilyUpdateBotCommandsBody(profile, value, b, state)
+		case *tg.UpdateBotDeleteBusinessMessage:
+			return layerEncodeFamilyUpdateBotDeleteBusinessMessageBody(profile, value, b, state)
+		case *tg.UpdateBotEditBusinessMessage:
+			return layerEncodeFamilyUpdateBotEditBusinessMessageBody(profile, value, b, state)
+		case *tg.UpdateBotGuestChatQuery:
+			return layerEncodeFamilyUpdateBotGuestChatQueryBody(profile, value, b, state)
+		case *tg.UpdateBotInlineQuery:
+			return layerEncodeFamilyUpdateBotInlineQueryBody(profile, value, b, state)
+		case *tg.UpdateBotInlineSend:
+			return layerEncodeFamilyUpdateBotInlineSendBody(profile, value, b, state)
+		case *tg.UpdateBotMenuButton:
+			return layerEncodeFamilyUpdateBotMenuButtonBody(profile, value, b, state)
+		case *tg.UpdateBotMessageReaction:
+			return layerEncodeFamilyUpdateBotMessageReactionBody(profile, value, b, state)
+		case *tg.UpdateBotMessageReactions:
+			return layerEncodeFamilyUpdateBotMessageReactionsBody(profile, value, b, state)
+		case *tg.UpdateBotNewBusinessMessage:
+			return layerEncodeFamilyUpdateBotNewBusinessMessageBody(profile, value, b, state)
+		case *tg.UpdateBotPrecheckoutQuery:
+			return layerEncodeFamilyUpdateBotPrecheckoutQueryBody(profile, value, b, state)
+		case *tg.UpdateBotProfileWidget:
+			return layerEncodeFamilyUpdateBotProfileWidgetBody(profile, value, b, state)
+		case *tg.UpdateBotProfileWidgetData:
+			return layerEncodeFamilyUpdateBotProfileWidgetDataBody(profile, value, b, state)
+		case *tg.UpdateBotProfileWidgetQuery:
+			return layerEncodeFamilyUpdateBotProfileWidgetQueryBody(profile, value, b, state)
+		case *tg.UpdateBotPurchasedPaidMedia:
+			return layerEncodeFamilyUpdateBotPurchasedPaidMediaBody(profile, value, b, state)
+		case *tg.UpdateBotShippingQuery:
+			return layerEncodeFamilyUpdateBotShippingQueryBody(profile, value, b, state)
+		case *tg.UpdateBotStarsSubscription:
+			return layerEncodeFamilyUpdateBotStarsSubscriptionBody(profile, value, b, state)
+		case *tg.UpdateBotStopped:
+			return layerEncodeFamilyUpdateBotStoppedBody(profile, value, b, state)
+		case *tg.UpdateBotWebhookJSON:
+			return layerEncodeFamilyUpdateBotWebhookJSONBody(profile, value, b, state)
+		case *tg.UpdateBotWebhookJSONQuery:
+			return layerEncodeFamilyUpdateBotWebhookJSONQueryBody(profile, value, b, state)
+		case *tg.UpdateBotWidgetCopyQuery:
+			return layerEncodeFamilyUpdateBotWidgetCopyQueryBody(profile, value, b, state)
+		case *tg.UpdateBotWidgetQuery:
+			return layerEncodeFamilyUpdateBotWidgetQueryBody(profile, value, b, state)
+		case *tg.UpdateBusinessBotCallbackQuery:
+			return layerEncodeFamilyUpdateBusinessBotCallbackQueryBody(profile, value, b, state)
+		case *tg.UpdateChannel:
+			return layerEncodeFamilyUpdateChannelBody(profile, value, b, state)
+		case *tg.UpdateChannelAvailableMessages:
+			return layerEncodeFamilyUpdateChannelAvailableMessagesBody(profile, value, b, state)
+		case *tg.UpdateChannelMessageForwards:
+			return layerEncodeFamilyUpdateChannelMessageForwardsBody(profile, value, b, state)
+		case *tg.UpdateChannelMessageViews:
+			return layerEncodeFamilyUpdateChannelMessageViewsBody(profile, value, b, state)
+		case *tg.UpdateChannelParticipant:
+			return layerEncodeFamilyUpdateChannelParticipantBody(profile, value, b, state)
+		case *tg.UpdateChannelReadMessagesContents:
+			return layerEncodeFamilyUpdateChannelReadMessagesContentsBody(profile, value, b, state)
+		case *tg.UpdateChannelTooLong:
+			return layerEncodeFamilyUpdateChannelTooLongBody(profile, value, b, state)
+		case *tg.UpdateChannelUserTyping:
+			return layerEncodeFamilyUpdateChannelUserTypingBody(profile, value, b, state)
+		case *tg.UpdateChannelViewForumAsMessages:
+			return layerEncodeFamilyUpdateChannelViewForumAsMessagesBody(profile, value, b, state)
+		case *tg.UpdateChannelWebPage:
+			return layerEncodeFamilyUpdateChannelWebPageBody(profile, value, b, state)
+		case *tg.UpdateChat:
+			return layerEncodeFamilyUpdateChatBody(profile, value, b, state)
+		case *tg.UpdateChatDefaultBannedRights:
+			return layerEncodeFamilyUpdateChatDefaultBannedRightsBody(profile, value, b, state)
+		case *tg.UpdateChatParticipant:
+			return layerEncodeFamilyUpdateChatParticipantBody(profile, value, b, state)
+		case *tg.UpdateChatParticipantAdd:
+			return layerEncodeFamilyUpdateChatParticipantAddBody(profile, value, b, state)
+		case *tg.UpdateChatParticipantAdmin:
+			return layerEncodeFamilyUpdateChatParticipantAdminBody(profile, value, b, state)
+		case *tg.UpdateChatParticipantDelete:
+			return layerEncodeFamilyUpdateChatParticipantDeleteBody(profile, value, b, state)
+		case *tg.UpdateChatParticipantRank:
+			return layerEncodeFamilyUpdateChatParticipantRankBody(profile, value, b, state)
+		case *tg.UpdateChatParticipants:
+			return layerEncodeFamilyUpdateChatParticipantsBody(profile, value, b, state)
+		case *tg.UpdateChatUserTyping:
+			return layerEncodeFamilyUpdateChatUserTypingBody(profile, value, b, state)
+		case *tg.UpdateConfig:
+			return layerEncodeFamilyUpdateConfigBody(profile, value, b, state)
+		case *tg.UpdateContactsReset:
+			return layerEncodeFamilyUpdateContactsResetBody(profile, value, b, state)
+		case *tg.UpdateDCOptions:
+			return layerEncodeFamilyUpdateDCOptionsBody(profile, value, b, state)
+		case *tg.UpdateDeleteChannelMessages:
+			return layerEncodeFamilyUpdateDeleteChannelMessagesBody(profile, value, b, state)
+		case *tg.UpdateDeleteEphemeralMessages:
+			return layerEncodeFamilyUpdateDeleteEphemeralMessagesBody(profile, value, b, state)
+		case *tg.UpdateDeleteGroupCallMessages:
+			return layerEncodeFamilyUpdateDeleteGroupCallMessagesBody(profile, value, b, state)
+		case *tg.UpdateDeleteMessages:
+			return layerEncodeFamilyUpdateDeleteMessagesBody(profile, value, b, state)
+		case *tg.UpdateDeleteMessagesUpTo:
+			return layerEncodeFamilyUpdateDeleteMessagesUpToBody(profile, value, b, state)
+		case *tg.UpdateDeleteQuickReply:
+			return layerEncodeFamilyUpdateDeleteQuickReplyBody(profile, value, b, state)
+		case *tg.UpdateDeleteQuickReplyMessages:
+			return layerEncodeFamilyUpdateDeleteQuickReplyMessagesBody(profile, value, b, state)
+		case *tg.UpdateDeleteScheduledMessages:
+			return layerEncodeFamilyUpdateDeleteScheduledMessagesBody(profile, value, b, state)
+		case *tg.UpdateDialogFilter:
+			return layerEncodeFamilyUpdateDialogFilterBody(profile, value, b, state)
+		case *tg.UpdateDialogFilterOrder:
+			return layerEncodeFamilyUpdateDialogFilterOrderBody(profile, value, b, state)
+		case *tg.UpdateDialogFilters:
+			return layerEncodeFamilyUpdateDialogFiltersBody(profile, value, b, state)
+		case *tg.UpdateDialogPinned:
+			return layerEncodeFamilyUpdateDialogPinnedBody(profile, value, b, state)
+		case *tg.UpdateDialogUnreadMark:
+			return layerEncodeFamilyUpdateDialogUnreadMarkBody(profile, value, b, state)
+		case *tg.UpdateDraftMessage:
+			return layerEncodeFamilyUpdateDraftMessageBody(profile, value, b, state)
+		case *tg.UpdateEditChannelMessage:
+			return layerEncodeFamilyUpdateEditChannelMessageBody(profile, value, b, state)
+		case *tg.UpdateEditEphemeralMessage:
+			return layerEncodeFamilyUpdateEditEphemeralMessageBody(profile, value, b, state)
+		case *tg.UpdateEditForumTopic:
+			return layerEncodeFamilyUpdateEditForumTopicBody(profile, value, b, state)
+		case *tg.UpdateEditMessage:
+			return layerEncodeFamilyUpdateEditMessageBody(profile, value, b, state)
+		case *tg.UpdateEmojiGameInfo:
+			return layerEncodeFamilyUpdateEmojiGameInfoBody(profile, value, b, state)
+		case *tg.UpdateEncryptedChatTyping:
+			return layerEncodeFamilyUpdateEncryptedChatTypingBody(profile, value, b, state)
+		case *tg.UpdateEncryptedMessagesRead:
+			return layerEncodeFamilyUpdateEncryptedMessagesReadBody(profile, value, b, state)
+		case *tg.UpdateEncryption:
+			return layerEncodeFamilyUpdateEncryptionBody(profile, value, b, state)
+		case *tg.UpdateEphemeralBotCallbackQuery:
+			return layerEncodeFamilyUpdateEphemeralBotCallbackQueryBody(profile, value, b, state)
+		case *tg.UpdateFavedStickers:
+			return layerEncodeFamilyUpdateFavedStickersBody(profile, value, b, state)
+		case *tg.UpdateFolderPeers:
+			return layerEncodeFamilyUpdateFolderPeersBody(profile, value, b, state)
+		case *tg.UpdateForYouSettings:
+			return layerEncodeFamilyUpdateForYouSettingsBody(profile, value, b, state)
+		case *tg.UpdateGeoLiveViewed:
+			return layerEncodeFamilyUpdateGeoLiveViewedBody(profile, value, b, state)
+		case *tg.UpdateGroupCall:
+			return layerEncodeFamilyUpdateGroupCallBody(profile, value, b, state)
+		case *tg.UpdateGroupCallChainBlocks:
+			return layerEncodeFamilyUpdateGroupCallChainBlocksBody(profile, value, b, state)
+		case *tg.UpdateGroupCallConnection:
+			return layerEncodeFamilyUpdateGroupCallConnectionBody(profile, value, b, state)
+		case *tg.UpdateGroupCallEncryptedMessage:
+			return layerEncodeFamilyUpdateGroupCallEncryptedMessageBody(profile, value, b, state)
+		case *tg.UpdateGroupCallMessage:
+			return layerEncodeFamilyUpdateGroupCallMessageBody(profile, value, b, state)
+		case *tg.UpdateGroupCallParticipants:
+			return layerEncodeFamilyUpdateGroupCallParticipantsBody(profile, value, b, state)
+		case *tg.UpdateInlineBotCallbackQuery:
+			return layerEncodeFamilyUpdateInlineBotCallbackQueryBody(profile, value, b, state)
+		case *tg.UpdateInlineBotWidgetQuery:
+			return layerEncodeFamilyUpdateInlineBotWidgetQueryBody(profile, value, b, state)
+		case *tg.UpdateJoinChatWebViewDecision:
+			return layerEncodeFamilyUpdateJoinChatWebViewDecisionBody(profile, value, b, state)
+		case *tg.UpdateLangPack:
+			return layerEncodeFamilyUpdateLangPackBody(profile, value, b, state)
+		case *tg.UpdateLangPackTooLong:
+			return layerEncodeFamilyUpdateLangPackTooLongBody(profile, value, b, state)
+		case *tg.UpdateLoginToken:
+			return layerEncodeFamilyUpdateLoginTokenBody(profile, value, b, state)
+		case *tg.UpdateManagedBot:
+			return layerEncodeFamilyUpdateManagedBotBody(profile, value, b, state)
+		case *tg.UpdateMessageExtendedMedia:
+			return layerEncodeFamilyUpdateMessageExtendedMediaBody(profile, value, b, state)
+		case *tg.UpdateMessageID:
+			return layerEncodeFamilyUpdateMessageIDBody(profile, value, b, state)
+		case *tg.UpdateMessagePoll:
+			return layerEncodeFamilyUpdateMessagePollBody(profile, value, b, state)
+		case *tg.UpdateMessagePollVote:
+			return layerEncodeFamilyUpdateMessagePollVoteBody(profile, value, b, state)
+		case *tg.UpdateMessageReactions:
+			return layerEncodeFamilyUpdateMessageReactionsBody(profile, value, b, state)
+		case *tg.UpdateMessageWidgetData:
+			return layerEncodeFamilyUpdateMessageWidgetDataBody(profile, value, b, state)
+		case *tg.UpdateMonoForumNoPaidException:
+			return layerEncodeFamilyUpdateMonoForumNoPaidExceptionBody(profile, value, b, state)
+		case *tg.UpdateMoveStickerSetToTop:
+			return layerEncodeFamilyUpdateMoveStickerSetToTopBody(profile, value, b, state)
+		case *tg.UpdateNewAuthorization:
+			return layerEncodeFamilyUpdateNewAuthorizationBody(profile, value, b, state)
+		case *tg.UpdateNewBotConnection:
+			return layerEncodeFamilyUpdateNewBotConnectionBody(profile, value, b, state)
+		case *tg.UpdateNewChannelMessage:
+			return layerEncodeFamilyUpdateNewChannelMessageBody(profile, value, b, state)
+		case *tg.UpdateNewEncryptedMessage:
+			return layerEncodeFamilyUpdateNewEncryptedMessageBody(profile, value, b, state)
+		case *tg.UpdateNewEphemeralMessage:
+			return layerEncodeFamilyUpdateNewEphemeralMessageBody(profile, value, b, state)
+		case *tg.UpdateNewMessage:
+			return layerEncodeFamilyUpdateNewMessageBody(profile, value, b, state)
+		case *tg.UpdateNewQuickReply:
+			return layerEncodeFamilyUpdateNewQuickReplyBody(profile, value, b, state)
+		case *tg.UpdateNewScheduledMessage:
+			return layerEncodeFamilyUpdateNewScheduledMessageBody(profile, value, b, state)
+		case *tg.UpdateNewStickerSet:
+			return layerEncodeFamilyUpdateNewStickerSetBody(profile, value, b, state)
+		case *tg.UpdateNewStoryReaction:
+			return layerEncodeFamilyUpdateNewStoryReactionBody(profile, value, b, state)
+		case *tg.UpdateNotifySettings:
+			return layerEncodeFamilyUpdateNotifySettingsBody(profile, value, b, state)
+		case *tg.UpdatePaidReactionPrivacy:
+			return layerEncodeFamilyUpdatePaidReactionPrivacyBody(profile, value, b, state)
+		case *tg.UpdatePeerBlocked:
+			return layerEncodeFamilyUpdatePeerBlockedBody(profile, value, b, state)
+		case *tg.UpdatePeerHistoryTTL:
+			return layerEncodeFamilyUpdatePeerHistoryTTLBody(profile, value, b, state)
+		case *tg.UpdatePeerLocated:
+			return layerEncodeFamilyUpdatePeerLocatedBody(profile, value, b, state)
+		case *tg.UpdatePeerSettings:
+			return layerEncodeFamilyUpdatePeerSettingsBody(profile, value, b, state)
+		case *tg.UpdatePeerWallpaper:
+			return layerEncodeFamilyUpdatePeerWallpaperBody(profile, value, b, state)
+		case *tg.UpdatePendingJoinRequests:
+			return layerEncodeFamilyUpdatePendingJoinRequestsBody(profile, value, b, state)
+		case *tg.UpdatePhoneCall:
+			return layerEncodeFamilyUpdatePhoneCallBody(profile, value, b, state)
+		case *tg.UpdatePhoneCallSignalingData:
+			return layerEncodeFamilyUpdatePhoneCallSignalingDataBody(profile, value, b, state)
+		case *tg.UpdatePinnedChannelMessages:
+			return layerEncodeFamilyUpdatePinnedChannelMessagesBody(profile, value, b, state)
+		case *tg.UpdatePinnedDialogs:
+			return layerEncodeFamilyUpdatePinnedDialogsBody(profile, value, b, state)
+		case *tg.UpdatePinnedForumTopic:
+			return layerEncodeFamilyUpdatePinnedForumTopicBody(profile, value, b, state)
+		case *tg.UpdatePinnedForumTopics:
+			return layerEncodeFamilyUpdatePinnedForumTopicsBody(profile, value, b, state)
+		case *tg.UpdatePinnedMessages:
+			return layerEncodeFamilyUpdatePinnedMessagesBody(profile, value, b, state)
+		case *tg.UpdatePinnedSavedDialogs:
+			return layerEncodeFamilyUpdatePinnedSavedDialogsBody(profile, value, b, state)
+		case *tg.UpdatePrivacy:
+			return layerEncodeFamilyUpdatePrivacyBody(profile, value, b, state)
+		case *tg.UpdatePtsChanged:
+			return layerEncodeFamilyUpdatePtsChangedBody(profile, value, b, state)
+		case *tg.UpdateQuickReplies:
+			return layerEncodeFamilyUpdateQuickRepliesBody(profile, value, b, state)
+		case *tg.UpdateQuickReplyMessage:
+			return layerEncodeFamilyUpdateQuickReplyMessageBody(profile, value, b, state)
+		case *tg.UpdateReadChannelDiscussionInbox:
+			return layerEncodeFamilyUpdateReadChannelDiscussionInboxBody(profile, value, b, state)
+		case *tg.UpdateReadChannelDiscussionOutbox:
+			return layerEncodeFamilyUpdateReadChannelDiscussionOutboxBody(profile, value, b, state)
+		case *tg.UpdateReadChannelInbox:
+			return layerEncodeFamilyUpdateReadChannelInboxBody(profile, value, b, state)
+		case *tg.UpdateReadChannelOutbox:
+			return layerEncodeFamilyUpdateReadChannelOutboxBody(profile, value, b, state)
+		case *tg.UpdateReadFeaturedEmojiStickers:
+			return layerEncodeFamilyUpdateReadFeaturedEmojiStickersBody(profile, value, b, state)
+		case *tg.UpdateReadFeaturedStickers:
+			return layerEncodeFamilyUpdateReadFeaturedStickersBody(profile, value, b, state)
+		case *tg.UpdateReadFeed:
+			return layerEncodeFamilyUpdateReadFeedBody(profile, value, b, state)
+		case *tg.UpdateReadHistoryInbox:
+			return layerEncodeFamilyUpdateReadHistoryInboxBody(profile, value, b, state)
+		case *tg.UpdateReadHistoryOutbox:
+			return layerEncodeFamilyUpdateReadHistoryOutboxBody(profile, value, b, state)
+		case *tg.UpdateReadMessagesContents:
+			return layerEncodeFamilyUpdateReadMessagesContentsBody(profile, value, b, state)
+		case *tg.UpdateReadMonoForumInbox:
+			return layerEncodeFamilyUpdateReadMonoForumInboxBody(profile, value, b, state)
+		case *tg.UpdateReadMonoForumOutbox:
+			return layerEncodeFamilyUpdateReadMonoForumOutboxBody(profile, value, b, state)
+		case *tg.UpdateReadStories:
+			return layerEncodeFamilyUpdateReadStoriesBody(profile, value, b, state)
+		case *tg.UpdateRecentEmojiStatuses:
+			return layerEncodeFamilyUpdateRecentEmojiStatusesBody(profile, value, b, state)
+		case *tg.UpdateRecentReactions:
+			return layerEncodeFamilyUpdateRecentReactionsBody(profile, value, b, state)
+		case *tg.UpdateRecentStickers:
+			return layerEncodeFamilyUpdateRecentStickersBody(profile, value, b, state)
+		case *tg.UpdateSMSJob:
+			return layerEncodeFamilyUpdateSMSJobBody(profile, value, b, state)
+		case *tg.UpdateSavedDialogPinned:
+			return layerEncodeFamilyUpdateSavedDialogPinnedBody(profile, value, b, state)
+		case *tg.UpdateSavedGifs:
+			return layerEncodeFamilyUpdateSavedGifsBody(profile, value, b, state)
+		case *tg.UpdateSavedReactionTags:
+			return layerEncodeFamilyUpdateSavedReactionTagsBody(profile, value, b, state)
+		case *tg.UpdateSavedRingtones:
+			return layerEncodeFamilyUpdateSavedRingtonesBody(profile, value, b, state)
+		case *tg.UpdateSentPhoneCode:
+			return layerEncodeFamilyUpdateSentPhoneCodeBody(profile, value, b, state)
+		case *tg.UpdateSentStoryReaction:
+			return layerEncodeFamilyUpdateSentStoryReactionBody(profile, value, b, state)
+		case *tg.UpdateSentWalletTransaction:
+			return layerEncodeFamilyUpdateSentWalletTransactionBody(profile, value, b, state)
+		case *tg.UpdateServiceNotification:
+			return layerEncodeFamilyUpdateServiceNotificationBody(profile, value, b, state)
+		case *tg.UpdateSimBindState:
+			return layerEncodeFamilyUpdateSimBindStateBody(profile, value, b, state)
+		case *tg.UpdateStarGiftAuctionState:
+			return layerEncodeFamilyUpdateStarGiftAuctionStateBody(profile, value, b, state)
+		case *tg.UpdateStarGiftAuctionUserState:
+			return layerEncodeFamilyUpdateStarGiftAuctionUserStateBody(profile, value, b, state)
+		case *tg.UpdateStarGiftCraftFail:
+			return layerEncodeFamilyUpdateStarGiftCraftFailBody(profile, value, b, state)
+		case *tg.UpdateStarsBalance:
+			return layerEncodeFamilyUpdateStarsBalanceBody(profile, value, b, state)
+		case *tg.UpdateStarsRevenueStatus:
+			return layerEncodeFamilyUpdateStarsRevenueStatusBody(profile, value, b, state)
+		case *tg.UpdateStickerSets:
+			return layerEncodeFamilyUpdateStickerSetsBody(profile, value, b, state)
+		case *tg.UpdateStickerSetsOrder:
+			return layerEncodeFamilyUpdateStickerSetsOrderBody(profile, value, b, state)
+		case *tg.UpdateStoriesStealthMode:
+			return layerEncodeFamilyUpdateStoriesStealthModeBody(profile, value, b, state)
+		case *tg.UpdateStory:
+			return layerEncodeFamilyUpdateStoryBody(profile, value, b, state)
+		case *tg.UpdateStoryID:
+			return layerEncodeFamilyUpdateStoryIDBody(profile, value, b, state)
+		case *tg.UpdateTheme:
+			return layerEncodeFamilyUpdateThemeBody(profile, value, b, state)
+		case *tg.UpdateTranscribedAudio:
+			return layerEncodeFamilyUpdateTranscribedAudioBody(profile, value, b, state)
+		case *tg.UpdateTranscribedAudioFile:
+			return layerEncodeFamilyUpdateTranscribedAudioFileBody(profile, value, b, state)
+		case *tg.UpdateUser:
+			return layerEncodeFamilyUpdateUserBody(profile, value, b, state)
+		case *tg.UpdateUserEmojiStatus:
+			return layerEncodeFamilyUpdateUserEmojiStatusBody(profile, value, b, state)
+		case *tg.UpdateUserName:
+			return layerEncodeFamilyUpdateUserNameBody(profile, value, b, state)
+		case *tg.UpdateUserPhone:
+			return layerEncodeFamilyUpdateUserPhoneBody(profile, value, b, state)
+		case *tg.UpdateUserStatus:
+			return layerEncodeFamilyUpdateUserStatusBody(profile, value, b, state)
+		case *tg.UpdateUserTyping:
+			return layerEncodeFamilyUpdateUserTypingBody(profile, value, b, state)
+		case *tg.UpdateWalletGaslessInfo:
+			return layerEncodeFamilyUpdateWalletGaslessInfoBody(profile, value, b, state)
+		case *tg.UpdateWalletState:
+			return layerEncodeFamilyUpdateWalletStateBody(profile, value, b, state)
+		case *tg.UpdateWalletTonConnectPendingDisconnect:
+			return layerEncodeFamilyUpdateWalletTonConnectPendingDisconnectBody(profile, value, b, state)
+		case *tg.UpdateWalletTonConnectSession:
+			return layerEncodeFamilyUpdateWalletTonConnectSessionBody(profile, value, b, state)
+		case *tg.UpdateWebBrowserException:
+			return layerEncodeFamilyUpdateWebBrowserExceptionBody(profile, value, b, state)
+		case *tg.UpdateWebBrowserSettings:
+			return layerEncodeFamilyUpdateWebBrowserSettingsBody(profile, value, b, state)
+		case *tg.UpdateWebPage:
+			return layerEncodeFamilyUpdateWebPageBody(profile, value, b, state)
+		case *tg.UpdateWebViewResultSent:
+			return layerEncodeFamilyUpdateWebViewResultSentBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
 	default:
 		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
 	}
@@ -17554,7 +19354,7 @@ func layerEncodeClassUpdatesBody(profile LayerProfile, value tg.UpdatesClass, b 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UpdateShort:
 			return layerEncodeFamilyUpdateShortBody(profile, value, b, state)
@@ -17588,7 +19388,7 @@ func layerEncodeClassUpdatesChannelDifferenceBody(profile LayerProfile, value tg
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UpdatesChannelDifference:
 			return layerEncodeFamilyUpdatesChannelDifferenceBody(profile, value, b, state)
@@ -17614,7 +19414,7 @@ func layerEncodeClassUpdatesDifferenceBody(profile LayerProfile, value tg.Update
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UpdatesDifference:
 			return layerEncodeFamilyUpdatesDifferenceBody(profile, value, b, state)
@@ -17642,7 +19442,7 @@ func layerEncodeClassUploadCDNFileBody(profile LayerProfile, value tg.UploadCDNF
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UploadCDNFile:
 			return layerEncodeFamilyUploadCDNFileBody(profile, value, b, state)
@@ -17666,7 +19466,7 @@ func layerEncodeClassUploadFileBody(profile LayerProfile, value tg.UploadFileCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UploadFile:
 			return layerEncodeFamilyUploadFileBody(profile, value, b, state)
@@ -17690,7 +19490,7 @@ func layerEncodeClassUserBody(profile LayerProfile, value tg.UserClass, b *bin.B
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.User:
 			return layerEncodeFamilyUserBody(profile, value, b, state)
@@ -17714,7 +19514,7 @@ func layerEncodeClassUserProfilePhotoBody(profile LayerProfile, value tg.UserPro
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UserProfilePhoto:
 			return layerEncodeFamilyUserProfilePhotoBody(profile, value, b, state)
@@ -17738,7 +19538,7 @@ func layerEncodeClassUserStatusBody(profile LayerProfile, value tg.UserStatusCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UserStatusEmpty:
 			return layerEncodeFamilyUserStatusEmptyBody(profile, value, b, state)
@@ -17770,7 +19570,7 @@ func layerEncodeClassUsersSavedMusicBody(profile LayerProfile, value tg.UsersSav
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UsersSavedMusic:
 			return layerEncodeFamilyUsersSavedMusicBody(profile, value, b, state)
@@ -17794,12 +19594,38 @@ func layerEncodeClassUsersUsersBody(profile LayerProfile, value tg.UsersUsersCla
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.UsersUsers:
 			return layerEncodeFamilyUsersUsersBody(profile, value, b, state)
 		case *tg.UsersUsersSlice:
 			return layerEncodeFamilyUsersUsersSliceBody(profile, value, b, state)
+		default:
+			_ = value
+			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
+		}
+	default:
+		return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "unsupported exact profile"}
+	}
+}
+
+func layerEncodeClassVideoSizeBody(profile LayerProfile, value tg.VideoSizeClass, b *bin.Buffer, state *layerCodecState) error {
+	projected, keep, err := layerProjectClassVideoSize(profile, value)
+	if err != nil {
+		return err
+	}
+	if !keep {
+		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
+	}
+	switch profile {
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
+		switch value := projected.(type) {
+		case *tg.VideoSize:
+			return layerEncodeFamilyVideoSizeBody(profile, value, b, state)
+		case *tg.VideoSizeEmojiMarkup:
+			return layerEncodeFamilyVideoSizeEmojiMarkupBody(profile, value, b, state)
+		case *tg.VideoSizeStickerMarkup:
+			return layerEncodeFamilyVideoSizeStickerMarkupBody(profile, value, b, state)
 		default:
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
@@ -17818,7 +19644,7 @@ func layerEncodeClassWallPaperBody(profile LayerProfile, value tg.WallPaperClass
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WallPaper:
 			return layerEncodeFamilyWallPaperBody(profile, value, b, state)
@@ -17848,7 +19674,7 @@ func layerEncodeClassWalletStateBody(profile LayerProfile, value tg.WalletStateC
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WalletState:
 			return layerEncodeFamilyWalletStateBody(profile, value, b, state)
@@ -17930,7 +19756,7 @@ func layerEncodeClassWalletTransactionPeerBody(profile LayerProfile, value tg.Wa
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile236, LayerProfile237:
+	case LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WalletTransactionPeerAddress:
 			return layerEncodeFamilyWalletTransactionPeerAddressBody(profile, value, b, state)
@@ -17966,7 +19792,7 @@ func layerEncodeClassWebDocumentBody(profile LayerProfile, value tg.WebDocumentC
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WebDocument:
 			return layerEncodeFamilyWebDocumentBody(profile, value, b, state)
@@ -17990,7 +19816,7 @@ func layerEncodeClassWebPageAttributeBody(profile LayerProfile, value tg.WebPage
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WebPageAttributeAiComposeTone:
 			return layerEncodeFamilyWebPageAttributeAiComposeToneBody(profile, value, b, state)
@@ -18024,7 +19850,7 @@ func layerEncodeClassWebPageBody(profile LayerProfile, value tg.WebPageClass, b 
 		return &LayerProjectionError{Profile: profile, Dropped: true, Reason: "class value was projected out before encoding"}
 	}
 	switch profile {
-	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile225, LayerProfile226, LayerProfile227, LayerProfile228, LayerProfile229, LayerProfile230, LayerProfile231, LayerProfile232, LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WebPage:
 			return layerEncodeFamilyWebPageBody(profile, value, b, state)
@@ -18058,7 +19884,7 @@ func layerEncodeClassWidgetQueryTypeBody(profile LayerProfile, value tg.WidgetQu
 			_ = value
 			return &LayerCodecError{Operation: "encode", Profile: profile, Reason: "constructor is unavailable in exact class profile"}
 		}
-	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237:
+	case LayerProfile233, LayerProfile234, LayerProfile235, LayerProfile236, LayerProfile237, LayerProfile238, LayerProfile239:
 		switch value := projected.(type) {
 		case *tg.WidgetQueryTypeData:
 			return layerEncodeFamilyWidgetQueryTypeDataBody(profile, value, b, state)
@@ -18385,6 +20211,36 @@ func layerProjectClassAccountWebBrowserSettings(profile LayerProfile, value tg.A
 	}
 }
 
+func layerProjectClassAgentProviders(profile LayerProfile, value tg.AgentProvidersClass) (tg.AgentProvidersClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.AgentProviders:
+		projected, keep, err := layerProjectFamilyAgentProviders(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AgentProvidersClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAgentProviders, Reason: "project hook returned a constructor outside class agent.Providers"}
+		}
+		return result, true, nil
+	case *tg.AgentProvidersNotModified:
+		projected, keep, err := layerProjectFamilyAgentProvidersNotModified(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AgentProvidersClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAgentProvidersNotModified, Reason: "project hook returned a constructor outside class agent.Providers"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
 func layerProjectClassAiComposeTone(profile LayerProfile, value tg.AiComposeToneClass) (tg.AiComposeToneClass, bool, error) {
 	if value == nil {
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
@@ -18468,6 +20324,66 @@ func layerProjectClassAttachMenuBots(profile LayerProfile, value tg.AttachMenuBo
 		result, ok := projected.(tg.AttachMenuBotsClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuBotsNotModified, Reason: "project hook returned a constructor outside class AttachMenuBots"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassAttachMenuPeerType(profile LayerProfile, value tg.AttachMenuPeerTypeClass) (tg.AttachMenuPeerTypeClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.AttachMenuPeerTypeBotPM:
+		projected, keep, err := layerProjectFamilyAttachMenuPeerTypeBotPM(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AttachMenuPeerTypeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuPeerTypeBotPM, Reason: "project hook returned a constructor outside class AttachMenuPeerType"}
+		}
+		return result, true, nil
+	case *tg.AttachMenuPeerTypeBroadcast:
+		projected, keep, err := layerProjectFamilyAttachMenuPeerTypeBroadcast(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AttachMenuPeerTypeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuPeerTypeBroadcast, Reason: "project hook returned a constructor outside class AttachMenuPeerType"}
+		}
+		return result, true, nil
+	case *tg.AttachMenuPeerTypeChat:
+		projected, keep, err := layerProjectFamilyAttachMenuPeerTypeChat(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AttachMenuPeerTypeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuPeerTypeChat, Reason: "project hook returned a constructor outside class AttachMenuPeerType"}
+		}
+		return result, true, nil
+	case *tg.AttachMenuPeerTypePM:
+		projected, keep, err := layerProjectFamilyAttachMenuPeerTypePM(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AttachMenuPeerTypeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuPeerTypePM, Reason: "project hook returned a constructor outside class AttachMenuPeerType"}
+		}
+		return result, true, nil
+	case *tg.AttachMenuPeerTypeSameBotPM:
+		projected, keep, err := layerProjectFamilyAttachMenuPeerTypeSameBotPM(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.AttachMenuPeerTypeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAttachMenuPeerTypeSameBotPM, Reason: "project hook returned a constructor outside class AttachMenuPeerType"}
 		}
 		return result, true, nil
 	default:
@@ -18578,6 +20494,96 @@ func layerProjectClassAuthSentCode(profile LayerProfile, value tg.AuthSentCodeCl
 		result, ok := projected.(tg.AuthSentCodeClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeAuthSentCodeSuccess, Reason: "project hook returned a constructor outside class auth.SentCode"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassBaseTheme(profile LayerProfile, value tg.BaseThemeClass) (tg.BaseThemeClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.BaseThemeArctic:
+		projected, keep, err := layerProjectFamilyBaseThemeArctic(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BaseThemeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBaseThemeArctic, Reason: "project hook returned a constructor outside class BaseTheme"}
+		}
+		return result, true, nil
+	case *tg.BaseThemeClassic:
+		projected, keep, err := layerProjectFamilyBaseThemeClassic(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BaseThemeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBaseThemeClassic, Reason: "project hook returned a constructor outside class BaseTheme"}
+		}
+		return result, true, nil
+	case *tg.BaseThemeDay:
+		projected, keep, err := layerProjectFamilyBaseThemeDay(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BaseThemeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBaseThemeDay, Reason: "project hook returned a constructor outside class BaseTheme"}
+		}
+		return result, true, nil
+	case *tg.BaseThemeNight:
+		projected, keep, err := layerProjectFamilyBaseThemeNight(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BaseThemeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBaseThemeNight, Reason: "project hook returned a constructor outside class BaseTheme"}
+		}
+		return result, true, nil
+	case *tg.BaseThemeTinted:
+		projected, keep, err := layerProjectFamilyBaseThemeTinted(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BaseThemeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBaseThemeTinted, Reason: "project hook returned a constructor outside class BaseTheme"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassBotApp(profile LayerProfile, value tg.BotAppClass) (tg.BotAppClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.BotApp:
+		projected, keep, err := layerProjectFamilyBotApp(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BotAppClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBotApp, Reason: "project hook returned a constructor outside class BotApp"}
+		}
+		return result, true, nil
+	case *tg.BotAppNotModified:
+		projected, keep, err := layerProjectFamilyBotAppNotModified(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.BotAppClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeBotAppNotModified, Reason: "project hook returned a constructor outside class BotApp"}
 		}
 		return result, true, nil
 	default:
@@ -20135,6 +22141,96 @@ func layerProjectClassDocument(profile LayerProfile, value tg.DocumentClass) (tg
 	}
 }
 
+func layerProjectClassDocumentAttribute(profile LayerProfile, value tg.DocumentAttributeClass) (tg.DocumentAttributeClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.DocumentAttributeAnimated:
+		projected, keep, err := layerProjectFamilyDocumentAttributeAnimated(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeAnimated, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeAudio:
+		projected, keep, err := layerProjectFamilyDocumentAttributeAudio(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeAudio, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeCustomEmoji:
+		projected, keep, err := layerProjectFamilyDocumentAttributeCustomEmoji(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeCustomEmoji, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeFilename:
+		projected, keep, err := layerProjectFamilyDocumentAttributeFilename(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeFilename, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeHasStickers:
+		projected, keep, err := layerProjectFamilyDocumentAttributeHasStickers(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeHasStickers, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeImageSize:
+		projected, keep, err := layerProjectFamilyDocumentAttributeImageSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeImageSize, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeSticker:
+		projected, keep, err := layerProjectFamilyDocumentAttributeSticker(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeSticker, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	case *tg.DocumentAttributeVideo:
+		projected, keep, err := layerProjectFamilyDocumentAttributeVideo(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.DocumentAttributeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDocumentAttributeVideo, Reason: "project hook returned a constructor outside class DocumentAttribute"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
 func layerProjectClassDraftMessage(profile LayerProfile, value tg.DraftMessageClass) (tg.DraftMessageClass, bool, error) {
 	if value == nil {
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
@@ -20158,6 +22254,46 @@ func layerProjectClassDraftMessage(profile LayerProfile, value tg.DraftMessageCl
 		result, ok := projected.(tg.DraftMessageClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeDraftMessageEmpty, Reason: "project hook returned a constructor outside class DraftMessage"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassEmailVerification(profile LayerProfile, value tg.EmailVerificationClass) (tg.EmailVerificationClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.EmailVerificationApple:
+		projected, keep, err := layerProjectFamilyEmailVerificationApple(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.EmailVerificationClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeEmailVerificationApple, Reason: "project hook returned a constructor outside class EmailVerification"}
+		}
+		return result, true, nil
+	case *tg.EmailVerificationCode:
+		projected, keep, err := layerProjectFamilyEmailVerificationCode(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.EmailVerificationClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeEmailVerificationCode, Reason: "project hook returned a constructor outside class EmailVerification"}
+		}
+		return result, true, nil
+	case *tg.EmailVerificationGoogle:
+		projected, keep, err := layerProjectFamilyEmailVerificationGoogle(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.EmailVerificationClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeEmailVerificationGoogle, Reason: "project hook returned a constructor outside class EmailVerification"}
 		}
 		return result, true, nil
 	default:
@@ -20485,6 +22621,46 @@ func layerProjectClassFeedInterestCategories(profile LayerProfile, value tg.Feed
 	}
 }
 
+func layerProjectClassFeedItem(profile LayerProfile, value tg.FeedItemClass) (tg.FeedItemClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.FeedItemInterestCategories:
+		projected, keep, err := layerProjectFamilyFeedItemInterestCategories(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.FeedItemClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeFeedItemInterestCategories, Reason: "project hook returned a constructor outside class FeedItem"}
+		}
+		return result, true, nil
+	case *tg.FeedItemMessage:
+		projected, keep, err := layerProjectFamilyFeedItemMessage(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.FeedItemClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeFeedItemMessage, Reason: "project hook returned a constructor outside class FeedItem"}
+		}
+		return result, true, nil
+	case *tg.FeedItemMessageGroup:
+		projected, keep, err := layerProjectFamilyFeedItemMessageGroup(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.FeedItemClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeFeedItemMessageGroup, Reason: "project hook returned a constructor outside class FeedItem"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
 func layerProjectClassForumTopic(profile LayerProfile, value tg.ForumTopicClass) (tg.ForumTopicClass, bool, error) {
 	if value == nil {
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
@@ -20508,6 +22684,36 @@ func layerProjectClassForumTopic(profile LayerProfile, value tg.ForumTopicClass)
 		result, ok := projected.(tg.ForumTopicClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeForumTopicDeleted, Reason: "project hook returned a constructor outside class ForumTopic"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassFragmentAssignUsernameResult(profile LayerProfile, value tg.FragmentAssignUsernameResultClass) (tg.FragmentAssignUsernameResultClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.FragmentAssignUsernameResultAssigned:
+		projected, keep, err := layerProjectFamilyFragmentAssignUsernameResultAssigned(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.FragmentAssignUsernameResultClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeFragmentAssignUsernameResultAssigned, Reason: "project hook returned a constructor outside class fragment.AssignUsernameResult"}
+		}
+		return result, true, nil
+	case *tg.FragmentAssignUsernameResultWallet:
+		projected, keep, err := layerProjectFamilyFragmentAssignUsernameResultWallet(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.FragmentAssignUsernameResultClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeFragmentAssignUsernameResultWallet, Reason: "project hook returned a constructor outside class fragment.AssignUsernameResult"}
 		}
 		return result, true, nil
 	default:
@@ -21428,6 +23634,46 @@ func layerProjectClassInputDocument(profile LayerProfile, value tg.InputDocument
 		result, ok := projected.(tg.InputDocumentClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeInputDocumentEmpty, Reason: "project hook returned a constructor outside class InputDocument"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassInputFile(profile LayerProfile, value tg.InputFileClass) (tg.InputFileClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.InputFile:
+		projected, keep, err := layerProjectFamilyInputFile(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.InputFileClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeInputFile, Reason: "project hook returned a constructor outside class InputFile"}
+		}
+		return result, true, nil
+	case *tg.InputFileBig:
+		projected, keep, err := layerProjectFamilyInputFileBig(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.InputFileClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeInputFileBig, Reason: "project hook returned a constructor outside class InputFile"}
+		}
+		return result, true, nil
+	case *tg.InputFileStoryDocument:
+		projected, keep, err := layerProjectFamilyInputFileStoryDocument(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.InputFileClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeInputFileStoryDocument, Reason: "project hook returned a constructor outside class InputFile"}
 		}
 		return result, true, nil
 	default:
@@ -26075,6 +28321,76 @@ func layerProjectClassPhoto(profile LayerProfile, value tg.PhotoClass) (tg.Photo
 	}
 }
 
+func layerProjectClassPhotoSize(profile LayerProfile, value tg.PhotoSizeClass) (tg.PhotoSizeClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.PhotoCachedSize:
+		projected, keep, err := layerProjectFamilyPhotoCachedSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoCachedSize, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	case *tg.PhotoPathSize:
+		projected, keep, err := layerProjectFamilyPhotoPathSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoPathSize, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	case *tg.PhotoSize:
+		projected, keep, err := layerProjectFamilyPhotoSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoSize, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	case *tg.PhotoSizeEmpty:
+		projected, keep, err := layerProjectFamilyPhotoSizeEmpty(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoSizeEmpty, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	case *tg.PhotoSizeProgressive:
+		projected, keep, err := layerProjectFamilyPhotoSizeProgressive(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoSizeProgressive, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	case *tg.PhotoStrippedSize:
+		projected, keep, err := layerProjectFamilyPhotoStrippedSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.PhotoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypePhotoStrippedSize, Reason: "project hook returned a constructor outside class PhotoSize"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
 func layerProjectClassPhotosPhotos(profile LayerProfile, value tg.PhotosPhotosClass) (tg.PhotosPhotosClass, bool, error) {
 	if value == nil {
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
@@ -27595,6 +29911,66 @@ func layerProjectClassStarGiftAttributeID(profile LayerProfile, value tg.StarGif
 	}
 }
 
+func layerProjectClassStarGiftAttributeRarity(profile LayerProfile, value tg.StarGiftAttributeRarityClass) (tg.StarGiftAttributeRarityClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.StarGiftAttributeRarity:
+		projected, keep, err := layerProjectFamilyStarGiftAttributeRarity(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.StarGiftAttributeRarityClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeStarGiftAttributeRarity, Reason: "project hook returned a constructor outside class StarGiftAttributeRarity"}
+		}
+		return result, true, nil
+	case *tg.StarGiftAttributeRarityEpic:
+		projected, keep, err := layerProjectFamilyStarGiftAttributeRarityEpic(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.StarGiftAttributeRarityClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeStarGiftAttributeRarityEpic, Reason: "project hook returned a constructor outside class StarGiftAttributeRarity"}
+		}
+		return result, true, nil
+	case *tg.StarGiftAttributeRarityLegendary:
+		projected, keep, err := layerProjectFamilyStarGiftAttributeRarityLegendary(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.StarGiftAttributeRarityClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeStarGiftAttributeRarityLegendary, Reason: "project hook returned a constructor outside class StarGiftAttributeRarity"}
+		}
+		return result, true, nil
+	case *tg.StarGiftAttributeRarityRare:
+		projected, keep, err := layerProjectFamilyStarGiftAttributeRarityRare(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.StarGiftAttributeRarityClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeStarGiftAttributeRarityRare, Reason: "project hook returned a constructor outside class StarGiftAttributeRarity"}
+		}
+		return result, true, nil
+	case *tg.StarGiftAttributeRarityUncommon:
+		projected, keep, err := layerProjectFamilyStarGiftAttributeRarityUncommon(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.StarGiftAttributeRarityClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeStarGiftAttributeRarityUncommon, Reason: "project hook returned a constructor outside class StarGiftAttributeRarity"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
 func layerProjectClassStarGiftAuctionState(profile LayerProfile, value tg.StarGiftAuctionStateClass) (tg.StarGiftAuctionStateClass, bool, error) {
 	if value == nil {
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
@@ -28180,6 +30556,16 @@ func layerProjectClassUpdate(profile LayerProfile, value tg.UpdateClass) (tg.Upd
 		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
 	}
 	switch value := value.(type) {
+	case *tg.UpdateAgentSettings:
+		projected, keep, err := layerProjectFamilyUpdateAgentSettings(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.UpdateClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeUpdateAgentSettings, Reason: "project hook returned a constructor outside class Update"}
+		}
+		return result, true, nil
 	case *tg.UpdateAiComposeTones:
 		projected, keep, err := layerProjectFamilyUpdateAiComposeTones(profile, value)
 		if err != nil || !keep {
@@ -28738,6 +31124,16 @@ func layerProjectClassUpdate(profile LayerProfile, value tg.UpdateClass) (tg.Upd
 		result, ok := projected.(tg.UpdateClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeUpdateDeleteMessages, Reason: "project hook returned a constructor outside class Update"}
+		}
+		return result, true, nil
+	case *tg.UpdateDeleteMessagesUpTo:
+		projected, keep, err := layerProjectFamilyUpdateDeleteMessagesUpTo(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.UpdateClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeUpdateDeleteMessagesUpTo, Reason: "project hook returned a constructor outside class Update"}
 		}
 		return result, true, nil
 	case *tg.UpdateDeleteQuickReply:
@@ -30418,6 +32814,46 @@ func layerProjectClassUsersUsers(profile LayerProfile, value tg.UsersUsersClass)
 		result, ok := projected.(tg.UsersUsersClass)
 		if !ok {
 			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeUsersUsersSlice, Reason: "project hook returned a constructor outside class users.Users"}
+		}
+		return result, true, nil
+	default:
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "unknown canonical class constructor"}
+	}
+}
+
+func layerProjectClassVideoSize(profile LayerProfile, value tg.VideoSizeClass) (tg.VideoSizeClass, bool, error) {
+	if value == nil {
+		return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Reason: "nil class value"}
+	}
+	switch value := value.(type) {
+	case *tg.VideoSize:
+		projected, keep, err := layerProjectFamilyVideoSize(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.VideoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeVideoSize, Reason: "project hook returned a constructor outside class VideoSize"}
+		}
+		return result, true, nil
+	case *tg.VideoSizeEmojiMarkup:
+		projected, keep, err := layerProjectFamilyVideoSizeEmojiMarkup(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.VideoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeVideoSizeEmojiMarkup, Reason: "project hook returned a constructor outside class VideoSize"}
+		}
+		return result, true, nil
+	case *tg.VideoSizeStickerMarkup:
+		projected, keep, err := layerProjectFamilyVideoSizeStickerMarkup(profile, value)
+		if err != nil || !keep {
+			return nil, keep, err
+		}
+		result, ok := projected.(tg.VideoSizeClass)
+		if !ok {
+			return nil, false, &LayerCodecError{Operation: "project", Profile: profile, Semantic: LayerSemanticTypeVideoSizeStickerMarkup, Reason: "project hook returned a constructor outside class VideoSize"}
 		}
 		return result, true, nil
 	default:

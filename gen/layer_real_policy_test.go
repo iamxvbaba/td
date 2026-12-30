@@ -56,7 +56,7 @@ func TestRealLayerPolicy(t *testing.T) {
 	if unresolved := resolved.LayerConversionPlan().Report.Unresolved(); len(unresolved) != 0 {
 		t.Fatalf("real policy leaves %d unresolved obligations; first=%+v", len(unresolved), unresolved[0])
 	}
-	if got, want := len(document.Entries), 381; got != want {
+	if got, want := len(document.Entries), 437; got != want {
 		t.Fatalf("reviewed policy entry count = %d, want %d", got, want)
 	}
 	codec, err := resolved.buildLayerCodecModel("tg")
@@ -356,6 +356,15 @@ func realRequiredLayerResolution(obligation LayerObligation) (LayerObligationRes
 		// unable to toggle forums, as the v1.6.0 withdrawal rejection did for
 		// collectible gift export.
 		if obligation.Direction == LayerDirectionProfileToCanonical && obligation.OtherField == "sidebar" {
+			return defaulted()
+		}
+	case "fragment.collectibleInfo":
+		// Layer 239 makes chats/users mandatory on the collectible response.
+		// Historical profiles 225-238 never carried those vectors, so their
+		// historical shape has no chat/user rows to attach; default them to
+		// empty instead of rejecting the collectible lookup.
+		if obligation.Direction == LayerDirectionProfileToCanonical &&
+			(obligation.OtherField == "chats" || obligation.OtherField == "users") {
 			return defaulted()
 		}
 	case "auth.sentCodePaymentRequired", "pageListOrderedItemBlocks", "pageListOrderedItemText":

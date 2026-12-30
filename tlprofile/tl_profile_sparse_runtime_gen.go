@@ -33,6 +33,8 @@ const (
 	LayerProfile235       = Profile235
 	LayerProfile236       = Profile236
 	LayerProfile237       = Profile237
+	LayerProfile238       = Profile238
+	LayerProfile239       = Profile239
 	LayerProfileCanonical = ProfileCanonical
 )
 
@@ -75,6 +77,7 @@ const (
 	LayerSemanticTypeAccountSavedRingtonesNotModified                                  = SemanticTypeAccountSavedRingtonesNotModified
 	LayerSemanticTypeAccountSentEmailCode                                              = SemanticTypeAccountSentEmailCode
 	LayerSemanticTypeAccountSimBindChallenge                                           = SemanticTypeAccountSimBindChallenge
+	LayerSemanticTypeAccountSimBindNonce                                               = SemanticTypeAccountSimBindNonce
 	LayerSemanticTypeAccountSimBindState                                               = SemanticTypeAccountSimBindState
 	LayerSemanticTypeAccountTakeout                                                    = SemanticTypeAccountTakeout
 	LayerSemanticTypeAccountThemes                                                     = SemanticTypeAccountThemes
@@ -86,6 +89,13 @@ const (
 	LayerSemanticTypeAccountWebBrowserSettings                                         = SemanticTypeAccountWebBrowserSettings
 	LayerSemanticTypeAccountWebBrowserSettingsNotModified                              = SemanticTypeAccountWebBrowserSettingsNotModified
 	LayerSemanticTypeAccountDaysTTL                                                    = SemanticTypeAccountDaysTTL
+	LayerSemanticTypeAgentModels                                                       = SemanticTypeAgentModels
+	LayerSemanticTypeAgentProviderKey                                                  = SemanticTypeAgentProviderKey
+	LayerSemanticTypeAgentProviders                                                    = SemanticTypeAgentProviders
+	LayerSemanticTypeAgentProvidersNotModified                                         = SemanticTypeAgentProvidersNotModified
+	LayerSemanticTypeAgentSettings                                                     = SemanticTypeAgentSettings
+	LayerSemanticTypeAgentModel                                                        = SemanticTypeAgentModel
+	LayerSemanticTypeAgentProvider                                                     = SemanticTypeAgentProvider
 	LayerSemanticTypeAiComposeTone                                                     = SemanticTypeAiComposeTone
 	LayerSemanticTypeAiComposeToneDefault                                              = SemanticTypeAiComposeToneDefault
 	LayerSemanticTypeAiComposeToneExample                                              = SemanticTypeAiComposeToneExample
@@ -434,6 +444,8 @@ const (
 	LayerSemanticTypeForumTopic                                                        = SemanticTypeForumTopic
 	LayerSemanticTypeForumTopicDeleted                                                 = SemanticTypeForumTopicDeleted
 	LayerSemanticTypeFoundStory                                                        = SemanticTypeFoundStory
+	LayerSemanticTypeFragmentAssignUsernameResultAssigned                              = SemanticTypeFragmentAssignUsernameResultAssigned
+	LayerSemanticTypeFragmentAssignUsernameResultWallet                                = SemanticTypeFragmentAssignUsernameResultWallet
 	LayerSemanticTypeFragmentCollectibleInfo                                           = SemanticTypeFragmentCollectibleInfo
 	LayerSemanticTypeGame                                                              = SemanticTypeGame
 	LayerSemanticTypeGeoPoint                                                          = SemanticTypeGeoPoint
@@ -735,7 +747,10 @@ const (
 	LayerSemanticTypeInputShareThemeGift                                               = SemanticTypeInputShareThemeGift
 	LayerSemanticTypeInputSimBindDiagnosticEvent                                       = SemanticTypeInputSimBindDiagnosticEvent
 	LayerSemanticTypeInputSimBindDiagnosticSubscription                                = SemanticTypeInputSimBindDiagnosticSubscription
+	LayerSemanticTypeInputSimEnvironment                                               = SemanticTypeInputSimEnvironment
 	LayerSemanticTypeInputSimInfo                                                      = SemanticTypeInputSimInfo
+	LayerSemanticTypeInputSimSlot                                                      = SemanticTypeInputSimSlot
+	LayerSemanticTypeInputSimStatus                                                    = SemanticTypeInputSimStatus
 	LayerSemanticTypeInputSingleMedia                                                  = SemanticTypeInputSingleMedia
 	LayerSemanticTypeInputStarGiftAuction                                              = SemanticTypeInputStarGiftAuction
 	LayerSemanticTypeInputStarGiftAuctionSlug                                          = SemanticTypeInputStarGiftAuctionSlug
@@ -1195,6 +1210,7 @@ const (
 	LayerSemanticTypePaymentsSuggestedStarRefBots                                      = SemanticTypePaymentsSuggestedStarRefBots
 	LayerSemanticTypePaymentsUniqueStarGift                                            = SemanticTypePaymentsUniqueStarGift
 	LayerSemanticTypePaymentsUniqueStarGiftValueInfo                                   = SemanticTypePaymentsUniqueStarGiftValueInfo
+	LayerSemanticTypePaymentsUnlistedStarGifts                                         = SemanticTypePaymentsUnlistedStarGifts
 	LayerSemanticTypePaymentsValidatedRequestedInfo                                    = SemanticTypePaymentsValidatedRequestedInfo
 	LayerSemanticTypePeerBlocked                                                       = SemanticTypePeerBlocked
 	LayerSemanticTypePeerChannel                                                       = SemanticTypePeerChannel
@@ -1309,6 +1325,7 @@ const (
 	LayerSemanticTypeRecentMeURLUnknown                                                = SemanticTypeRecentMeURLUnknown
 	LayerSemanticTypeRecentMeURLUser                                                   = SemanticTypeRecentMeURLUser
 	LayerSemanticTypeRecentStory                                                       = SemanticTypeRecentStory
+	LayerSemanticTypeRect                                                              = SemanticTypeRect
 	LayerSemanticTypeReplyInlineMarkup                                                 = SemanticTypeReplyInlineMarkup
 	LayerSemanticTypeReplyKeyboardForceReply                                           = SemanticTypeReplyKeyboardForceReply
 	LayerSemanticTypeReplyKeyboardHide                                                 = SemanticTypeReplyKeyboardHide
@@ -1400,6 +1417,15 @@ const (
 	LayerSemanticTypeShareThemeEmojiBackdrop                                           = SemanticTypeShareThemeEmojiBackdrop
 	LayerSemanticTypeShareThemeGift                                                    = SemanticTypeShareThemeGift
 	LayerSemanticTypeShippingOption                                                    = SemanticTypeShippingOption
+	LayerSemanticTypeSimBindPromptBind                                                 = SemanticTypeSimBindPromptBind
+	LayerSemanticTypeSimBindPromptPermission                                           = SemanticTypeSimBindPromptPermission
+	LayerSemanticTypeSimBindPromptWarning                                              = SemanticTypeSimBindPromptWarning
+	LayerSemanticTypeSimMatchStatusMatched                                             = SemanticTypeSimMatchStatusMatched
+	LayerSemanticTypeSimMatchStatusNoNumberOnSim                                       = SemanticTypeSimMatchStatusNoNumberOnSim
+	LayerSemanticTypeSimMatchStatusNoPermission                                        = SemanticTypeSimMatchStatusNoPermission
+	LayerSemanticTypeSimMatchStatusNumberMismatch                                      = SemanticTypeSimMatchStatusNumberMismatch
+	LayerSemanticTypeSimMatchStatusSimMissing                                          = SemanticTypeSimMatchStatusSimMissing
+	LayerSemanticTypeSimMatchStatusUnsupported                                         = SemanticTypeSimMatchStatusUnsupported
 	LayerSemanticTypeSMSJob                                                            = SemanticTypeSMSJob
 	LayerSemanticTypeSMSJobsEligibleToJoin                                             = SemanticTypeSMSJobsEligibleToJoin
 	LayerSemanticTypeSMSJobsStatus                                                     = SemanticTypeSMSJobsStatus
@@ -1571,7 +1597,9 @@ const (
 	LayerSemanticTypeTopPeerCategoryPeers                                              = SemanticTypeTopPeerCategoryPeers
 	LayerSemanticTypeTopPeerCategoryPhoneCalls                                         = SemanticTypeTopPeerCategoryPhoneCalls
 	LayerSemanticTypeTranscriptionModel                                                = SemanticTypeTranscriptionModel
+	LayerSemanticTypeTranscriptionTimestamp                                            = SemanticTypeTranscriptionTimestamp
 	LayerSemanticTypeTrue                                                              = SemanticTypeTrue
+	LayerSemanticTypeUpdateAgentSettings                                               = SemanticTypeUpdateAgentSettings
 	LayerSemanticTypeUpdateAiComposeTones                                              = SemanticTypeUpdateAiComposeTones
 	LayerSemanticTypeUpdateAttachMenuBots                                              = SemanticTypeUpdateAttachMenuBots
 	LayerSemanticTypeUpdateAutoSaveSettings                                            = SemanticTypeUpdateAutoSaveSettings
@@ -1628,6 +1656,7 @@ const (
 	LayerSemanticTypeUpdateDeleteEphemeralMessages                                     = SemanticTypeUpdateDeleteEphemeralMessages
 	LayerSemanticTypeUpdateDeleteGroupCallMessages                                     = SemanticTypeUpdateDeleteGroupCallMessages
 	LayerSemanticTypeUpdateDeleteMessages                                              = SemanticTypeUpdateDeleteMessages
+	LayerSemanticTypeUpdateDeleteMessagesUpTo                                          = SemanticTypeUpdateDeleteMessagesUpTo
 	LayerSemanticTypeUpdateDeleteQuickReply                                            = SemanticTypeUpdateDeleteQuickReply
 	LayerSemanticTypeUpdateDeleteQuickReplyMessages                                    = SemanticTypeUpdateDeleteQuickReplyMessages
 	LayerSemanticTypeUpdateDeleteScheduledMessages                                     = SemanticTypeUpdateDeleteScheduledMessages
@@ -1795,6 +1824,18 @@ const (
 	LayerSemanticTypeUsersUserFull                                                     = SemanticTypeUsersUserFull
 	LayerSemanticTypeUsersUsers                                                        = SemanticTypeUsersUsers
 	LayerSemanticTypeUsersUsersSlice                                                   = SemanticTypeUsersUsersSlice
+	LayerSemanticTypeVideoMessageDisplayMetadata                                       = SemanticTypeVideoMessageDisplayMetadata
+	LayerSemanticTypeVideoMessageMappedTrack                                           = SemanticTypeVideoMessageMappedTrack
+	LayerSemanticTypeVideoMessageShapeCircle                                           = SemanticTypeVideoMessageShapeCircle
+	LayerSemanticTypeVideoMessageShapeHeart                                            = SemanticTypeVideoMessageShapeHeart
+	LayerSemanticTypeVideoMessageShapeHexagon                                          = SemanticTypeVideoMessageShapeHexagon
+	LayerSemanticTypeVideoMessageShapeSquircle                                         = SemanticTypeVideoMessageShapeSquircle
+	LayerSemanticTypeVideoMessageTrackEvent                                            = SemanticTypeVideoMessageTrackEvent
+	LayerSemanticTypeVideoMessageTrackEventDataLayout                                  = SemanticTypeVideoMessageTrackEventDataLayout
+	LayerSemanticTypeVideoMessageTrackEventDataPipCorner                               = SemanticTypeVideoMessageTrackEventDataPipCorner
+	LayerSemanticTypeVideoMessageTrackEventDataPipMove                                 = SemanticTypeVideoMessageTrackEventDataPipMove
+	LayerSemanticTypeVideoMessageTrackEventDataShape                                   = SemanticTypeVideoMessageTrackEventDataShape
+	LayerSemanticTypeVideoMessageTrackEventDataTrackMap                                = SemanticTypeVideoMessageTrackEventDataTrackMap
 	LayerSemanticTypeVideoSize                                                         = SemanticTypeVideoSize
 	LayerSemanticTypeVideoSizeEmojiMarkup                                              = SemanticTypeVideoSizeEmojiMarkup
 	LayerSemanticTypeVideoSizeStickerMarkup                                            = SemanticTypeVideoSizeStickerMarkup
@@ -1873,6 +1914,7 @@ const (
 	LayerSemanticMethodAccountConfirmPasswordEmail                                     = SemanticMethodAccountConfirmPasswordEmail
 	LayerSemanticMethodAccountConfirmPhone                                             = SemanticMethodAccountConfirmPhone
 	LayerSemanticMethodAccountConfirmSimBind                                           = SemanticMethodAccountConfirmSimBind
+	LayerSemanticMethodAccountConfirmSimBindNative                                     = SemanticMethodAccountConfirmSimBindNative
 	LayerSemanticMethodAccountConfirmSimBindOutbound                                   = SemanticMethodAccountConfirmSimBindOutbound
 	LayerSemanticMethodAccountCreateBusinessChatLink                                   = SemanticMethodAccountCreateBusinessChatLink
 	LayerSemanticMethodAccountCreateTheme                                              = SemanticMethodAccountCreateTheme
@@ -1940,7 +1982,9 @@ const (
 	LayerSemanticMethodAccountReportProfilePhoto                                       = SemanticMethodAccountReportProfilePhoto
 	LayerSemanticMethodAccountReportSimBindDiagnostics                                 = SemanticMethodAccountReportSimBindDiagnostics
 	LayerSemanticMethodAccountReportSimState                                           = SemanticMethodAccountReportSimState
+	LayerSemanticMethodAccountReportSimStatus                                          = SemanticMethodAccountReportSimStatus
 	LayerSemanticMethodAccountRequestSimBind                                           = SemanticMethodAccountRequestSimBind
+	LayerSemanticMethodAccountRequestSimBindNative                                     = SemanticMethodAccountRequestSimBindNative
 	LayerSemanticMethodAccountRequestSimBindOutbound                                   = SemanticMethodAccountRequestSimBindOutbound
 	LayerSemanticMethodAccountResendPasswordEmail                                      = SemanticMethodAccountResendPasswordEmail
 	LayerSemanticMethodAccountResetAuthorization                                       = SemanticMethodAccountResetAuthorization
@@ -1998,6 +2042,14 @@ const (
 	LayerSemanticMethodAccountUploadWallPaper                                          = SemanticMethodAccountUploadWallPaper
 	LayerSemanticMethodAccountVerifyEmail                                              = SemanticMethodAccountVerifyEmail
 	LayerSemanticMethodAccountVerifyPhone                                              = SemanticMethodAccountVerifyPhone
+	LayerSemanticMethodAgentConnect                                                    = SemanticMethodAgentConnect
+	LayerSemanticMethodAgentDisconnect                                                 = SemanticMethodAgentDisconnect
+	LayerSemanticMethodAgentGetModels                                                  = SemanticMethodAgentGetModels
+	LayerSemanticMethodAgentGetProviders                                               = SemanticMethodAgentGetProviders
+	LayerSemanticMethodAgentGetSettings                                                = SemanticMethodAgentGetSettings
+	LayerSemanticMethodAgentSetActiveProvider                                          = SemanticMethodAgentSetActiveProvider
+	LayerSemanticMethodAgentSetEffort                                                  = SemanticMethodAgentSetEffort
+	LayerSemanticMethodAgentSetModel                                                   = SemanticMethodAgentSetModel
 	LayerSemanticMethodAicomposeCreateTone                                             = SemanticMethodAicomposeCreateTone
 	LayerSemanticMethodAicomposeDeleteTone                                             = SemanticMethodAicomposeDeleteTone
 	LayerSemanticMethodAicomposeGetTone                                                = SemanticMethodAicomposeGetTone
@@ -2214,6 +2266,7 @@ const (
 	LayerSemanticMethodFeedSetSelectedTab                                              = SemanticMethodFeedSetSelectedTab
 	LayerSemanticMethodFeedTranslatePosts                                              = SemanticMethodFeedTranslatePosts
 	LayerSemanticMethodFoldersEditPeerFolders                                          = SemanticMethodFoldersEditPeerFolders
+	LayerSemanticMethodFragmentAssignUsername                                          = SemanticMethodFragmentAssignUsername
 	LayerSemanticMethodFragmentGetCollectibleInfo                                      = SemanticMethodFragmentGetCollectibleInfo
 	LayerSemanticMethodHelpAcceptTermsOfService                                        = SemanticMethodHelpAcceptTermsOfService
 	LayerSemanticMethodHelpDismissSuggestion                                           = SemanticMethodHelpDismissSuggestion
@@ -2597,6 +2650,7 @@ const (
 	LayerSemanticMethodPaymentsGetSuggestedStarRefBots                                 = SemanticMethodPaymentsGetSuggestedStarRefBots
 	LayerSemanticMethodPaymentsGetUniqueStarGift                                       = SemanticMethodPaymentsGetUniqueStarGift
 	LayerSemanticMethodPaymentsGetUniqueStarGiftValueInfo                              = SemanticMethodPaymentsGetUniqueStarGiftValueInfo
+	LayerSemanticMethodPaymentsGetUnlistedStarGifts                                    = SemanticMethodPaymentsGetUnlistedStarGifts
 	LayerSemanticMethodPaymentsLaunchPrepaidGiveaway                                   = SemanticMethodPaymentsLaunchPrepaidGiveaway
 	LayerSemanticMethodPaymentsRefundStarsCharge                                       = SemanticMethodPaymentsRefundStarsCharge
 	LayerSemanticMethodPaymentsReorderStarGiftCollections                              = SemanticMethodPaymentsReorderStarGiftCollections

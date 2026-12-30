@@ -49,7 +49,9 @@ const (
 	Profile235       Profile = 235
 	Profile236       Profile = 236
 	Profile237       Profile = 237
-	ProfileCanonical Profile = 237
+	Profile238       Profile = 238
+	Profile239       Profile = 239
+	ProfileCanonical Profile = 239
 )
 
 // ResolveProfile accepts only exact generated profiles.
@@ -81,6 +83,10 @@ func ResolveProfile(layer int) (Profile, bool) {
 		return Profile236, true
 	case Profile237:
 		return Profile237, true
+	case Profile238:
+		return Profile238, true
+	case Profile239:
+		return Profile239, true
 	default:
 		return 0, false
 	}
@@ -125,6 +131,7 @@ const (
 	SemanticTypeAccountSavedRingtonesNotModified                                  SemanticID = 0xc2bd2a23091016d2
 	SemanticTypeAccountSentEmailCode                                              SemanticID = 0x7d6d428c5834d532
 	SemanticTypeAccountSimBindChallenge                                           SemanticID = 0xd8f95365584fc25d
+	SemanticTypeAccountSimBindNonce                                               SemanticID = 0x775a5f69a202a87e
 	SemanticTypeAccountSimBindState                                               SemanticID = 0x38c29955f478a668
 	SemanticTypeAccountTakeout                                                    SemanticID = 0xaaf1ca4f361291ed
 	SemanticTypeAccountThemes                                                     SemanticID = 0x6e145dfbcd18a8b4
@@ -136,6 +143,13 @@ const (
 	SemanticTypeAccountWebBrowserSettings                                         SemanticID = 0x235e67e6124636d4
 	SemanticTypeAccountWebBrowserSettingsNotModified                              SemanticID = 0xa88b595f6f55cee5
 	SemanticTypeAccountDaysTTL                                                    SemanticID = 0x270c3eccd8bc673a
+	SemanticTypeAgentModels                                                       SemanticID = 0xcd352da8a4b3e414
+	SemanticTypeAgentProviderKey                                                  SemanticID = 0x7ee3a39554d03dbc
+	SemanticTypeAgentProviders                                                    SemanticID = 0xa5675c137029e63b
+	SemanticTypeAgentProvidersNotModified                                         SemanticID = 0x725311f417560775
+	SemanticTypeAgentSettings                                                     SemanticID = 0xfd28060f4fe40b12
+	SemanticTypeAgentModel                                                        SemanticID = 0x4e291bb29222aa6f
+	SemanticTypeAgentProvider                                                     SemanticID = 0x1666dbfeb70909eb
 	SemanticTypeAiComposeTone                                                     SemanticID = 0x37228d9c531a1af6
 	SemanticTypeAiComposeToneDefault                                              SemanticID = 0x472f66e11bbed9cf
 	SemanticTypeAiComposeToneExample                                              SemanticID = 0xe7531b58380afb8f
@@ -484,6 +498,8 @@ const (
 	SemanticTypeForumTopic                                                        SemanticID = 0x8bd4ec0b2946b162
 	SemanticTypeForumTopicDeleted                                                 SemanticID = 0xca37e21c7c925c26
 	SemanticTypeFoundStory                                                        SemanticID = 0x933e9dc1e0699e37
+	SemanticTypeFragmentAssignUsernameResultAssigned                              SemanticID = 0xee436e978554f5f6
+	SemanticTypeFragmentAssignUsernameResultWallet                                SemanticID = 0x64745171550d5d9d
 	SemanticTypeFragmentCollectibleInfo                                           SemanticID = 0x8d90e3b60b504cfc
 	SemanticTypeGame                                                              SemanticID = 0x98568dc10f8ca128
 	SemanticTypeGeoPoint                                                          SemanticID = 0x2d54d5d0749edd27
@@ -785,7 +801,10 @@ const (
 	SemanticTypeInputShareThemeGift                                               SemanticID = 0x621c9ee12dc6ccb4
 	SemanticTypeInputSimBindDiagnosticEvent                                       SemanticID = 0x13cdad8fd88c0019
 	SemanticTypeInputSimBindDiagnosticSubscription                                SemanticID = 0x907ffcb6c5cf9f47
+	SemanticTypeInputSimEnvironment                                               SemanticID = 0xb71e923675d8fe3e
 	SemanticTypeInputSimInfo                                                      SemanticID = 0x61a3d3fcbfe95828
+	SemanticTypeInputSimSlot                                                      SemanticID = 0x7678f8831e75637a
+	SemanticTypeInputSimStatus                                                    SemanticID = 0x337f62c8ad74aa8c
 	SemanticTypeInputSingleMedia                                                  SemanticID = 0x4738bd312dc813c1
 	SemanticTypeInputStarGiftAuction                                              SemanticID = 0xfe02fa8b6080b167
 	SemanticTypeInputStarGiftAuctionSlug                                          SemanticID = 0x6989d59683ca3f7d
@@ -1245,6 +1264,7 @@ const (
 	SemanticTypePaymentsSuggestedStarRefBots                                      SemanticID = 0x8fe0bf18de54a713
 	SemanticTypePaymentsUniqueStarGift                                            SemanticID = 0x1ecd3b01467e56dc
 	SemanticTypePaymentsUniqueStarGiftValueInfo                                   SemanticID = 0xfb6e66609c856e04
+	SemanticTypePaymentsUnlistedStarGifts                                         SemanticID = 0xbcadfd66c41f7d91
 	SemanticTypePaymentsValidatedRequestedInfo                                    SemanticID = 0x39725f49f6c4e7e0
 	SemanticTypePeerBlocked                                                       SemanticID = 0x3bfeb64e4dbc02df
 	SemanticTypePeerChannel                                                       SemanticID = 0xff3a7b6be1ab71fb
@@ -1359,6 +1379,7 @@ const (
 	SemanticTypeRecentMeURLUnknown                                                SemanticID = 0x8c9f894cec4b57d5
 	SemanticTypeRecentMeURLUser                                                   SemanticID = 0xb42ccbd59d16d674
 	SemanticTypeRecentStory                                                       SemanticID = 0x4dc5cbc9fb582d27
+	SemanticTypeRect                                                              SemanticID = 0x21b5bea22a3bfc29
 	SemanticTypeReplyInlineMarkup                                                 SemanticID = 0x623411a8de6cdd64
 	SemanticTypeReplyKeyboardForceReply                                           SemanticID = 0x62db68d683eadb67
 	SemanticTypeReplyKeyboardHide                                                 SemanticID = 0xc67d953106979641
@@ -1450,6 +1471,15 @@ const (
 	SemanticTypeShareThemeEmojiBackdrop                                           SemanticID = 0x65aa30a099ada51d
 	SemanticTypeShareThemeGift                                                    SemanticID = 0xdbeda6e5408f2717
 	SemanticTypeShippingOption                                                    SemanticID = 0xdb8b5e7b19009fc1
+	SemanticTypeSimBindPromptBind                                                 SemanticID = 0x33fb67b012f895c4
+	SemanticTypeSimBindPromptPermission                                           SemanticID = 0x4791d8fb95fdee86
+	SemanticTypeSimBindPromptWarning                                              SemanticID = 0x6f121e9003af905b
+	SemanticTypeSimMatchStatusMatched                                             SemanticID = 0x41850aad5f47398d
+	SemanticTypeSimMatchStatusNoNumberOnSim                                       SemanticID = 0x628ec2ed14ae958e
+	SemanticTypeSimMatchStatusNoPermission                                        SemanticID = 0x274c07df07b323b1
+	SemanticTypeSimMatchStatusNumberMismatch                                      SemanticID = 0x0348e2918aba8cb8
+	SemanticTypeSimMatchStatusSimMissing                                          SemanticID = 0x7474bd425169c12c
+	SemanticTypeSimMatchStatusUnsupported                                         SemanticID = 0x54fcc1d5b4b4dcec
 	SemanticTypeSMSJob                                                            SemanticID = 0x257028c6707802e8
 	SemanticTypeSMSJobsEligibleToJoin                                             SemanticID = 0x290b776a1a2645ce
 	SemanticTypeSMSJobsStatus                                                     SemanticID = 0x0a5057a4d497d5da
@@ -1621,7 +1651,9 @@ const (
 	SemanticTypeTopPeerCategoryPeers                                              SemanticID = 0xc7584644c6a855f8
 	SemanticTypeTopPeerCategoryPhoneCalls                                         SemanticID = 0x2b10448ba82ce8a3
 	SemanticTypeTranscriptionModel                                                SemanticID = 0x3aecd528ff5cd801
+	SemanticTypeTranscriptionTimestamp                                            SemanticID = 0x367367abefd63aa4
 	SemanticTypeTrue                                                              SemanticID = 0x04d1762842e5f13f
+	SemanticTypeUpdateAgentSettings                                               SemanticID = 0x610d7e1128735996
 	SemanticTypeUpdateAiComposeTones                                              SemanticID = 0xdc48cc38635854a8
 	SemanticTypeUpdateAttachMenuBots                                              SemanticID = 0x0d7521f18f516250
 	SemanticTypeUpdateAutoSaveSettings                                            SemanticID = 0x25126198f4013709
@@ -1678,6 +1710,7 @@ const (
 	SemanticTypeUpdateDeleteEphemeralMessages                                     SemanticID = 0x9ef1edaed1658c79
 	SemanticTypeUpdateDeleteGroupCallMessages                                     SemanticID = 0xdf5516178ab5e82b
 	SemanticTypeUpdateDeleteMessages                                              SemanticID = 0xf68380facb94c605
+	SemanticTypeUpdateDeleteMessagesUpTo                                          SemanticID = 0x39d6c6020e1dbe5c
 	SemanticTypeUpdateDeleteQuickReply                                            SemanticID = 0x07339df9090c3602
 	SemanticTypeUpdateDeleteQuickReplyMessages                                    SemanticID = 0xe152a907d5ee57d6
 	SemanticTypeUpdateDeleteScheduledMessages                                     SemanticID = 0xe68c1699f77e766c
@@ -1845,6 +1878,18 @@ const (
 	SemanticTypeUsersUserFull                                                     SemanticID = 0xd9e3cd178046ff12
 	SemanticTypeUsersUsers                                                        SemanticID = 0x59c3f064f3c2543b
 	SemanticTypeUsersUsersSlice                                                   SemanticID = 0x4add5ae38ff9faf4
+	SemanticTypeVideoMessageDisplayMetadata                                       SemanticID = 0xe7a57d8105f7d98b
+	SemanticTypeVideoMessageMappedTrack                                           SemanticID = 0x15ebd4eb518d620a
+	SemanticTypeVideoMessageShapeCircle                                           SemanticID = 0x99adc10bb61fc563
+	SemanticTypeVideoMessageShapeHeart                                            SemanticID = 0x0f1cc047caae22b3
+	SemanticTypeVideoMessageShapeHexagon                                          SemanticID = 0x701a2520f160d322
+	SemanticTypeVideoMessageShapeSquircle                                         SemanticID = 0xc057f20ccc3191de
+	SemanticTypeVideoMessageTrackEvent                                            SemanticID = 0xc43391cd9253710e
+	SemanticTypeVideoMessageTrackEventDataLayout                                  SemanticID = 0x5ca5ffc77bf81f7d
+	SemanticTypeVideoMessageTrackEventDataPipCorner                               SemanticID = 0x47b2b4aa0ab8f6f1
+	SemanticTypeVideoMessageTrackEventDataPipMove                                 SemanticID = 0x7e1d6402b27674ee
+	SemanticTypeVideoMessageTrackEventDataShape                                   SemanticID = 0xa18b072def29611d
+	SemanticTypeVideoMessageTrackEventDataTrackMap                                SemanticID = 0x3aa92e87b01b70d6
 	SemanticTypeVideoSize                                                         SemanticID = 0xa693807ed3c2f42b
 	SemanticTypeVideoSizeEmojiMarkup                                              SemanticID = 0xe31779ca2d1e2de3
 	SemanticTypeVideoSizeStickerMarkup                                            SemanticID = 0x4aaa47c835688697
@@ -1923,6 +1968,7 @@ const (
 	SemanticMethodAccountConfirmPasswordEmail                                     SemanticID = 0x04d4ea2153a40b7b
 	SemanticMethodAccountConfirmPhone                                             SemanticID = 0x59785979f2214e89
 	SemanticMethodAccountConfirmSimBind                                           SemanticID = 0x9a0903155b63f31f
+	SemanticMethodAccountConfirmSimBindNative                                     SemanticID = 0xb26e0d234f25fad6
 	SemanticMethodAccountConfirmSimBindOutbound                                   SemanticID = 0x09796d692dc2556d
 	SemanticMethodAccountCreateBusinessChatLink                                   SemanticID = 0x5c0bb2a6fed85c29
 	SemanticMethodAccountCreateTheme                                              SemanticID = 0x71858e4aa9d7290e
@@ -1990,7 +2036,9 @@ const (
 	SemanticMethodAccountReportProfilePhoto                                       SemanticID = 0x2b1986fb6debcbdb
 	SemanticMethodAccountReportSimBindDiagnostics                                 SemanticID = 0xf458c5de81b91f38
 	SemanticMethodAccountReportSimState                                           SemanticID = 0x126788ea2ed16981
+	SemanticMethodAccountReportSimStatus                                          SemanticID = 0xf73f13631131fa8b
 	SemanticMethodAccountRequestSimBind                                           SemanticID = 0x6af4e43c94e4d9f3
+	SemanticMethodAccountRequestSimBindNative                                     SemanticID = 0x4996499c98406523
 	SemanticMethodAccountRequestSimBindOutbound                                   SemanticID = 0x4778a92b1380debc
 	SemanticMethodAccountResendPasswordEmail                                      SemanticID = 0x8a72989b2d30d43f
 	SemanticMethodAccountResetAuthorization                                       SemanticID = 0x99d6769d782eb004
@@ -2048,6 +2096,14 @@ const (
 	SemanticMethodAccountUploadWallPaper                                          SemanticID = 0x7a20246676cfbca5
 	SemanticMethodAccountVerifyEmail                                              SemanticID = 0x4015727710700672
 	SemanticMethodAccountVerifyPhone                                              SemanticID = 0x8e4a65ff9f31952e
+	SemanticMethodAgentConnect                                                    SemanticID = 0x283d9102d868c13f
+	SemanticMethodAgentDisconnect                                                 SemanticID = 0x16daf38973f852ad
+	SemanticMethodAgentGetModels                                                  SemanticID = 0x8249214ad8a029b9
+	SemanticMethodAgentGetProviders                                               SemanticID = 0x5a106e0e39c8d841
+	SemanticMethodAgentGetSettings                                                SemanticID = 0xe763a1e6fccbf4ce
+	SemanticMethodAgentSetActiveProvider                                          SemanticID = 0x5f68b0851d9115ea
+	SemanticMethodAgentSetEffort                                                  SemanticID = 0x3d9018eeb82c48a9
+	SemanticMethodAgentSetModel                                                   SemanticID = 0x8e3cf3bacaf47ed8
 	SemanticMethodAicomposeCreateTone                                             SemanticID = 0x5560484a55806ffd
 	SemanticMethodAicomposeDeleteTone                                             SemanticID = 0x5abacef0105989a2
 	SemanticMethodAicomposeGetTone                                                SemanticID = 0xbe83cc044ce8a4c6
@@ -2264,6 +2320,7 @@ const (
 	SemanticMethodFeedSetSelectedTab                                              SemanticID = 0xf09827dc811871e3
 	SemanticMethodFeedTranslatePosts                                              SemanticID = 0xbf33e0c130123850
 	SemanticMethodFoldersEditPeerFolders                                          SemanticID = 0x9a42556d276afb78
+	SemanticMethodFragmentAssignUsername                                          SemanticID = 0x137ddbfe54aec58f
 	SemanticMethodFragmentGetCollectibleInfo                                      SemanticID = 0x73dc22d2f7556d23
 	SemanticMethodHelpAcceptTermsOfService                                        SemanticID = 0x3680bc9559aa7310
 	SemanticMethodHelpDismissSuggestion                                           SemanticID = 0x0d8390d0d88b9d81
@@ -2647,6 +2704,7 @@ const (
 	SemanticMethodPaymentsGetSuggestedStarRefBots                                 SemanticID = 0x940d3a161669f805
 	SemanticMethodPaymentsGetUniqueStarGift                                       SemanticID = 0x3aa08dcfbfec8918
 	SemanticMethodPaymentsGetUniqueStarGiftValueInfo                              SemanticID = 0xabc4e44b7b2b5cc8
+	SemanticMethodPaymentsGetUnlistedStarGifts                                    SemanticID = 0x9bf07fb3483aee6d
 	SemanticMethodPaymentsLaunchPrepaidGiveaway                                   SemanticID = 0xf927cd0912c44cf3
 	SemanticMethodPaymentsRefundStarsCharge                                       SemanticID = 0xda83fcb32686086c
 	SemanticMethodPaymentsReorderStarGiftCollections                              SemanticID = 0xceead11cfcec83df
@@ -2834,957 +2892,982 @@ const (
 // Generated stable identities for request fields that may be inspected by a
 // bounded admission policy before typed materialization.
 const (
-	FieldAccountAcceptAuthorizationPublicKey                FieldID = 0xa1e494f5f65dd3c6
-	FieldAccountAcceptAuthorizationScope                    FieldID = 0xa641c67fb94fc184
-	FieldAccountAcceptAuthorizationValueHashes              FieldID = 0x8e47a1597330929e
-	FieldAccountChangePhonePhoneCode                        FieldID = 0x50b9cfad2d932d48
-	FieldAccountChangePhonePhoneCodeHash                    FieldID = 0x2eb0934177f6d4f5
-	FieldAccountChangePhonePhoneNumber                      FieldID = 0xa3e9b460710fb7d2
-	FieldAccountCheckUsernameUsername                       FieldID = 0x2fc9443a98ba59d5
-	FieldAccountConfirmPasswordEmailCode                    FieldID = 0xbd679167d5a24893
-	FieldAccountConfirmPhonePhoneCode                       FieldID = 0xf9e7bd43d2e17674
-	FieldAccountConfirmPhonePhoneCodeHash                   FieldID = 0xbd817ba4ac546028
-	FieldAccountConfirmSimBindPhoneCode                     FieldID = 0x1cecfa618cd865ff
-	FieldAccountConfirmSimBindPhoneCodeHash                 FieldID = 0xaa177ad046f4e25d
-	FieldAccountConfirmSimBindOutboundToken                 FieldID = 0x6a128e36b6f8c2de
-	FieldAccountCreateThemeSettings                         FieldID = 0xd296a827a6b5292e
-	FieldAccountCreateThemeSlug                             FieldID = 0x3d935e9c93599fc4
-	FieldAccountCreateThemeTitle                            FieldID = 0xc7cfb2edd45ef6ad
-	FieldAccountDeleteAccountReason                         FieldID = 0x837f215748cda859
-	FieldAccountDeleteBusinessChatLinkSlug                  FieldID = 0x82cbbfd98c6d63c7
-	FieldAccountDeletePasskeyID                             FieldID = 0x5b1ffc072f6edd28
-	FieldAccountDeleteSecureValueTypes                      FieldID = 0x73299a921e094dc3
-	FieldAccountEditBusinessChatLinkSlug                    FieldID = 0x89957b1eb8344622
-	FieldAccountGetAuthorizationFormPublicKey               FieldID = 0x640fe2a70bb70d13
-	FieldAccountGetAuthorizationFormScope                   FieldID = 0x7dd0b0f97a983a76
-	FieldAccountGetBotBusinessConnectionConnectionID        FieldID = 0xf3f3dcb8b04d0f6f
-	FieldAccountGetMultiWallPapersWallpapers                FieldID = 0xd14460179dd411ce
-	FieldAccountGetSecureValueTypes                         FieldID = 0x433d2994fd0ed51c
-	FieldAccountGetThemeFormat                              FieldID = 0x08af962f729564af
-	FieldAccountGetThemesFormat                             FieldID = 0x7917b7ba8fddd76c
-	FieldAccountGetTmpPasswordPeriod                        FieldID = 0x1b2c96b293c8a9ed
-	FieldAccountGetUniqueGiftChatThemesLimit                FieldID = 0x5accbbe858d41ec6
-	FieldAccountGetUniqueGiftChatThemesOffset               FieldID = 0x943f25bf19f4dc67
-	FieldAccountInstallThemeFormat                          FieldID = 0xc04b3e4db77f85ec
-	FieldAccountInvalidateSignInCodesCodes                  FieldID = 0x338f96d5fbd05858
-	FieldAccountRegisterDeviceOtherUIDs                     FieldID = 0x373bf93bd40e1854
-	FieldAccountRegisterDeviceSecret                        FieldID = 0x905cd8e507a6f3b8
-	FieldAccountRegisterDeviceToken                         FieldID = 0x12ce5d9d853964f5
-	FieldAccountRegisterDeviceTokenType                     FieldID = 0x16c690468d6c45c8
-	FieldAccountReorderUsernamesOrder                       FieldID = 0xddfae040b265bd54
-	FieldAccountReportPeerMessage                           FieldID = 0x17f92aebee5401c8
-	FieldAccountReportProfilePhotoMessage                   FieldID = 0x97de70f568edfebd
-	FieldAccountReportSimBindDiagnosticsEvents              FieldID = 0xed78e5af14eb2500
-	FieldAccountResolveBusinessChatLinkSlug                 FieldID = 0x943580f56bdc3492
-	FieldAccountSendChangePhoneCodePhoneNumber              FieldID = 0x3c9b20443ac324e9
-	FieldAccountSendConfirmPhoneCodeHash                    FieldID = 0x1d270bf83d69d83d
-	FieldAccountSendVerifyEmailCodeEmail                    FieldID = 0xe6617f3ede7e9c12
-	FieldAccountSendVerifyPhoneCodePhoneNumber              FieldID = 0x1beb47abfd638e12
-	FieldAccountSetAuthorizationTTLAuthorizationTTLDays     FieldID = 0xf2e72886deeaffbe
-	FieldAccountSetPrivacyRules                             FieldID = 0xa33af3949ec3a703
-	FieldAccountToggleUsernameUsername                      FieldID = 0xb7e6a9fec7ee49e3
-	FieldAccountToggleWebBrowserSettingsExceptionURL        FieldID = 0xe9cbd023d4a6dd1d
-	FieldAccountUnregisterDeviceOtherUIDs                   FieldID = 0xf56f156d9998983a
-	FieldAccountUnregisterDeviceToken                       FieldID = 0xd5840fdf2e6f4f1f
-	FieldAccountUnregisterDeviceTokenType                   FieldID = 0x8289bc9889205797
-	FieldAccountUpdateBusinessLocationAddress               FieldID = 0xbc67c5f2254c960f
-	FieldAccountUpdateDeviceLockedPeriod                    FieldID = 0x3faa38f6ab7c16fb
-	FieldAccountUpdateProfileAbout                          FieldID = 0x29320a002b8111d7
-	FieldAccountUpdateProfileFirstName                      FieldID = 0xcb61161afe879329
-	FieldAccountUpdateProfileLastName                       FieldID = 0x56456623d7db2855
-	FieldAccountUpdateThemeFormat                           FieldID = 0xbd6a10c00f73f861
-	FieldAccountUpdateThemeSettings                         FieldID = 0x9e6857c85a9d02b3
-	FieldAccountUpdateThemeSlug                             FieldID = 0x44add2ded3725ed0
-	FieldAccountUpdateThemeTitle                            FieldID = 0x3ba745ec4904462b
-	FieldAccountUpdateUsernameUsername                      FieldID = 0x7356a82de2007b37
-	FieldAccountUploadRingtoneFileName                      FieldID = 0x4e5cba52eb8548e5
-	FieldAccountUploadRingtoneMimeType                      FieldID = 0xc02aaed2133f4785
-	FieldAccountUploadThemeFileName                         FieldID = 0x8a185e7defd9c36f
-	FieldAccountUploadThemeMimeType                         FieldID = 0x7fe38b81d6a57987
-	FieldAccountUploadWallPaperMimeType                     FieldID = 0x9f743ef5bd29ef95
-	FieldAccountVerifyPhonePhoneCode                        FieldID = 0x58c2f631c57aa961
-	FieldAccountVerifyPhonePhoneCodeHash                    FieldID = 0xafc67422de67fd55
-	FieldAccountVerifyPhonePhoneNumber                      FieldID = 0x9ab52f072aa637f8
-	FieldAicomposeCreateTonePrompt                          FieldID = 0x118bc512f023ac0a
-	FieldAicomposeCreateToneTitle                           FieldID = 0x2d9daeaf268b4ef3
-	FieldAicomposeGetToneExampleNum                         FieldID = 0x1de08b79e100eb38
-	FieldAicomposeUpdateTonePrompt                          FieldID = 0x265b8f93ae1a5c65
-	FieldAicomposeUpdateToneTitle                           FieldID = 0x7159be1c58d6b7f9
-	FieldAuthAcceptLoginTokenToken                          FieldID = 0x49c531dc386949ac
-	FieldAuthBindTempAuthKeyEncryptedMessage                FieldID = 0x4445338572b29faf
-	FieldAuthBindTempAuthKeyExpiresAt                       FieldID = 0x6b27f4a3e1958d93
-	FieldAuthCancelCodePhoneCodeHash                        FieldID = 0x4f94ee211c671100
-	FieldAuthCancelCodePhoneNumber                          FieldID = 0x0957a0ac54484a5d
-	FieldAuthCancelWebTokenAuthorizationWebAuthToken        FieldID = 0x156105df79e05f67
-	FieldAuthCheckPaidAuthPhoneCodeHash                     FieldID = 0xb836256b9f022d00
-	FieldAuthCheckPaidAuthPhoneNumber                       FieldID = 0x9c35d92fdd6d86af
-	FieldAuthCheckRecoveryPasswordCode                      FieldID = 0x06f3c11bada7982e
-	FieldAuthDropTempAuthKeysExceptAuthKeys                 FieldID = 0x58a6e17538e442ec
-	FieldAuthExportAuthorizationDCID                        FieldID = 0xde1c47548dda4b93
-	FieldAuthExportLoginTokenAPIHash                        FieldID = 0x4c2459429f9b94f1
-	FieldAuthExportLoginTokenAPIID                          FieldID = 0x3d4a28760059b714
-	FieldAuthExportLoginTokenExceptIDs                      FieldID = 0x2df3950ada1c8a7b
-	FieldAuthFinishFirebasePnvLoginGoogleToken              FieldID = 0x783abf4487ea36e9
-	FieldAuthFinishPasskeyLoginFromDCID                     FieldID = 0x489eb3fbd53d65c2
-	FieldAuthFirebasePnvSignUpFirstName                     FieldID = 0x4d01ce8d7ede0dce
-	FieldAuthFirebasePnvSignUpLastName                      FieldID = 0x9f77bbbaa48cf41b
-	FieldAuthImportAuthorizationBytes                       FieldID = 0x2c0e789d4458781b
-	FieldAuthImportBotAuthorizationAPIHash                  FieldID = 0xabc038b10a91193e
-	FieldAuthImportBotAuthorizationAPIID                    FieldID = 0xab2dc07ee222eac5
-	FieldAuthImportBotAuthorizationBotAuthToken             FieldID = 0xb2b313a6035232dc
-	FieldAuthImportBotAuthorizationFlags                    FieldID = 0xed7b148cfbf0718d
-	FieldAuthImportLoginTokenToken                          FieldID = 0x9282553cda4e7b4f
-	FieldAuthImportWebTokenAuthorizationAPIHash             FieldID = 0xca9235bb341f4031
-	FieldAuthImportWebTokenAuthorizationAPIID               FieldID = 0x6258b808d53f5a02
-	FieldAuthImportWebTokenAuthorizationWebAuthToken        FieldID = 0x2f27d917317cf5d3
-	FieldAuthInitFirebasePnvLoginAPIHash                    FieldID = 0xacd63eab310273f9
-	FieldAuthInitFirebasePnvLoginAPIID                      FieldID = 0xb4d39a2aade0cef0
-	FieldAuthInitFirebasePnvLoginExceptIDs                  FieldID = 0x278f665878a598a1
-	FieldAuthInitPasskeyLoginAPIHash                        FieldID = 0xb789b45d0cc57c04
-	FieldAuthInitPasskeyLoginAPIID                          FieldID = 0xba868bdd90158f60
-	FieldAuthRecoverPasswordCode                            FieldID = 0xd46f9b99bf0a94e4
-	FieldAuthReportMissingCodeMnc                           FieldID = 0x4baf2623ac6a98b5
-	FieldAuthReportMissingCodePhoneCodeHash                 FieldID = 0xc102b0e25a366c20
-	FieldAuthReportMissingCodePhoneNumber                   FieldID = 0xa7ce41350833e1fb
-	FieldAuthRequestFirebaseSMSIosPushSecret                FieldID = 0x7002970fafb45d61
-	FieldAuthRequestFirebaseSMSPhoneCodeHash                FieldID = 0x687a8f83880727de
-	FieldAuthRequestFirebaseSMSPhoneNumber                  FieldID = 0xb72feed79535a881
-	FieldAuthRequestFirebaseSMSPlayIntegrityToken           FieldID = 0x90178b5a0c8948f7
-	FieldAuthRequestFirebaseSMSSafetyNetToken               FieldID = 0x5835af4e2447c49a
-	FieldAuthResendCodePhoneCodeHash                        FieldID = 0x530f57591deb8242
-	FieldAuthResendCodePhoneNumber                          FieldID = 0x9656c29d74223b25
-	FieldAuthResendCodeReason                               FieldID = 0x585d821fdbc635af
-	FieldAuthResetLoginEmailPhoneCodeHash                   FieldID = 0x71c87b3e2f8c509e
-	FieldAuthResetLoginEmailPhoneNumber                     FieldID = 0x24ed9b37a683a0e0
-	FieldAuthSendCodeAPIHash                                FieldID = 0xd4f63351caf2673b
-	FieldAuthSendCodeAPIID                                  FieldID = 0xb7ed37f503e9517d
-	FieldAuthSendCodePhoneNumber                            FieldID = 0x438cd7f53d28b776
-	FieldAuthSignInPhoneCode                                FieldID = 0xad3d3104c187f91a
-	FieldAuthSignInPhoneCodeHash                            FieldID = 0xef7baa1e9fa4561a
-	FieldAuthSignInPhoneNumber                              FieldID = 0x4953687e57f7359a
-	FieldAuthSignUpFirstName                                FieldID = 0x23509d2d0217ef67
-	FieldAuthSignUpLastName                                 FieldID = 0x70806147de739b2b
-	FieldAuthSignUpPhoneCodeHash                            FieldID = 0xb272e82cc80a551b
-	FieldAuthSignUpPhoneNumber                              FieldID = 0xa1d96a2e61222bcf
-	FieldBotsAddPreviewMediaLangCode                        FieldID = 0x4d0889acae0b48da
-	FieldBotsAddUsernameUsername                            FieldID = 0xf23749e6067c013f
-	FieldBotsCheckDownloadFileParamsFileName                FieldID = 0x1c9053710965fbd7
-	FieldBotsCheckDownloadFileParamsURL                     FieldID = 0x3ec88e2b4a75edac
-	FieldBotsCheckUsernameUsername                          FieldID = 0x487d7b1fd26c74b7
-	FieldBotsCreateBotName                                  FieldID = 0x5d9781bfdd84f849
-	FieldBotsCreateBotUsername                              FieldID = 0xbfdf19a4a8510c22
-	FieldBotsDeletePreviewMediaLangCode                     FieldID = 0x518a7380c42e5787
-	FieldBotsDeletePreviewMediaMedia                        FieldID = 0x27f57f1efa301b72
-	FieldBotsEditAccessSettingsAddUsers                     FieldID = 0xa90b065d9a3c7c3b
-	FieldBotsEditPreviewMediaLangCode                       FieldID = 0xb62b4b87157d97e0
-	FieldBotsEditProfileWidgetChatDataChatData              FieldID = 0xa15a9b86f2c4c84f
-	FieldBotsEditProfileWidgetDataCacheTime                 FieldID = 0xce117c2f5dc37213
-	FieldBotsEditProfileWidgetDataPublicData                FieldID = 0x18d7f9f7ea43c343
-	FieldBotsGetBotCommandsLangCode                         FieldID = 0x5a42e019c1289d71
-	FieldBotsGetBotInfoLangCode                             FieldID = 0xb215832596bbe08c
-	FieldBotsGetPopularAppBotsLimit                         FieldID = 0x44c1f3d5baad4df4
-	FieldBotsGetPopularAppBotsOffset                        FieldID = 0x62cf2dc24881ebff
-	FieldBotsGetPreviewInfoLangCode                         FieldID = 0x926c97ffa2162a08
-	FieldBotsGetProfileWidgetQueryAnswerData                FieldID = 0x6b9ea8c5bfcc2a17
-	FieldBotsGetRequestedWebViewButtonWebappReqID           FieldID = 0xefa48339cd722a7b
-	FieldBotsInvokeWebViewCustomMethodCustomMethod          FieldID = 0x589ad1c171d55b2d
-	FieldBotsRemoveUsernameUsername                         FieldID = 0x747fe710bc7411c5
-	FieldBotsReorderPreviewMediasLangCode                   FieldID = 0xf14d4e2bb017d597
-	FieldBotsReorderPreviewMediasOrder                      FieldID = 0xcbe723ff3c90f77b
-	FieldBotsReorderUsernamesOrder                          FieldID = 0x75368e2c0c37d28d
-	FieldBotsResetBotCommandsLangCode                       FieldID = 0xce0ff1ea83b9e973
-	FieldBotsSendCustomRequestCustomMethod                  FieldID = 0x8f836ea0d6018532
-	FieldBotsSetBotCommandsCommands                         FieldID = 0x6391937868ec39ec
-	FieldBotsSetBotCommandsLangCode                         FieldID = 0xe8903e6ba14c2e41
-	FieldBotsSetBotInfoAbout                                FieldID = 0x2fde3c425d6d29c9
-	FieldBotsSetBotInfoDescription                          FieldID = 0xdb6189dba8b15197
-	FieldBotsSetBotInfoLangCode                             FieldID = 0x0dc25515309835db
-	FieldBotsSetBotInfoName                                 FieldID = 0x04cbe8942051514c
-	FieldBotsSetBotSettingsCallbackMode                     FieldID = 0x4057f79d1c6043e8
-	FieldBotsSetBotSettingsInlineFeedback                   FieldID = 0x8d488c96501f415a
-	FieldBotsSetBotSettingsInlinePlaceholder                FieldID = 0xdca57dbe9bd9be70
-	FieldBotsToggleUsernameUsername                         FieldID = 0x2a62c70769809513
-	FieldBotsUpdateStarRefProgramCommissionPermille         FieldID = 0xbf27890b85d0ac56
-	FieldBotsUpdateStarRefProgramDurationMonths             FieldID = 0xc04e7a47cc763cab
-	FieldChannelsCheckSearchPostsFloodQuery                 FieldID = 0x098953ceb5155fdb
-	FieldChannelsCheckUsernameUsername                      FieldID = 0xee61e1a879865b16
-	FieldChannelsCreateChannelAbout                         FieldID = 0x7c85f79211ecf2cb
-	FieldChannelsCreateChannelAddress                       FieldID = 0x048435847417d9df
-	FieldChannelsCreateChannelTitle                         FieldID = 0xd9809632f57a9d3c
-	FieldChannelsCreateChannelTTLPeriod                     FieldID = 0x6b0accfae1aa4ea7
-	FieldChannelsDeleteHistoryMaxID                         FieldID = 0xee8bb4a8aa8e0a08
-	FieldChannelsDeleteMessagesID                           FieldID = 0xf305c539876726f9
-	FieldChannelsEditAdminRank                              FieldID = 0x7124a293eb88e7d3
-	FieldChannelsEditLocationAddress                        FieldID = 0x55eac935eb0ed515
-	FieldChannelsEditTitleTitle                             FieldID = 0xc8832b9d42d5bf72
-	FieldChannelsExportMessageLinkID                        FieldID = 0xcd50361842267d23
-	FieldChannelsGetAdminLogAdmins                          FieldID = 0xc3f6922dc797b4ba
-	FieldChannelsGetAdminLogLimit                           FieldID = 0xc44f72f2751e2856
-	FieldChannelsGetAdminLogQ                               FieldID = 0x10bed23b3dc73b10
-	FieldChannelsGetChannelsID                              FieldID = 0xf2c317c32bc12592
-	FieldChannelsGetLeftChannelsOffset                      FieldID = 0x17d0b4cd42a4a078
-	FieldChannelsGetMessageAuthorID                         FieldID = 0x1c06408d8856def3
-	FieldChannelsGetMessagesID                              FieldID = 0x6161a59d242ef41d
-	FieldChannelsGetParticipantsLimit                       FieldID = 0x92b2e94a3a99ebaf
-	FieldChannelsGetParticipantsOffset                      FieldID = 0xd0b64df5c1db19af
-	FieldChannelsInviteToChannelUsers                       FieldID = 0x08ffc9c9998a11ee
-	FieldChannelsReadHistoryMaxID                           FieldID = 0x68221296a4355632
-	FieldChannelsReadMessageContentsID                      FieldID = 0x5c82506205edbd40
-	FieldChannelsReorderUsernamesOrder                      FieldID = 0x9f50c2fd30c1ead3
-	FieldChannelsReportAntiSpamFalsePositiveMsgID           FieldID = 0x359bc746ec7c8a72
-	FieldChannelsReportSpamID                               FieldID = 0x6eb42a2579c91f66
-	FieldChannelsSearchPostsHashtag                         FieldID = 0xf46fbd659679efbb
-	FieldChannelsSearchPostsLimit                           FieldID = 0x64900c9582e7d5d8
-	FieldChannelsSearchPostsOffsetID                        FieldID = 0x436e7b7d7bfea79f
-	FieldChannelsSearchPostsOffsetRate                      FieldID = 0x6e2bddebedce13f4
-	FieldChannelsSearchPostsQuery                           FieldID = 0xd606f0377458216d
-	FieldChannelsSetBoostsToUnblockRestrictionsBoosts       FieldID = 0x79c5c401f8b656fc
-	FieldChannelsToggleSlowModeSeconds                      FieldID = 0x8f8ca5ca48233dd4
-	FieldChannelsToggleUsernameUsername                     FieldID = 0x8d13c300121a56de
-	FieldChannelsUpdateColorColor                           FieldID = 0xf5d46b7048cbeefc
-	FieldChannelsUpdateUsernameUsername                     FieldID = 0x5eca5e16455930d1
-	FieldChatlistsCheckChatlistInviteSlug                   FieldID = 0xbebd20bf9cba58aa
-	FieldChatlistsDeleteExportedInviteSlug                  FieldID = 0x96893fbd0acf0449
-	FieldChatlistsEditExportedInvitePeers                   FieldID = 0xc5e2ade7afea0b6e
-	FieldChatlistsEditExportedInviteSlug                    FieldID = 0x7648d458520d9827
-	FieldChatlistsEditExportedInviteTitle                   FieldID = 0x17c7f2421e1ed38c
-	FieldChatlistsExportChatlistInvitePeers                 FieldID = 0xfbaf81654fe211b7
-	FieldChatlistsExportChatlistInviteTitle                 FieldID = 0x0de99a46c681099a
-	FieldChatlistsJoinChatlistInvitePeers                   FieldID = 0xbcf81006010f81a9
-	FieldChatlistsJoinChatlistInviteSlug                    FieldID = 0x88b9164f084eb9a7
-	FieldChatlistsJoinChatlistUpdatesPeers                  FieldID = 0xba81b18a49254b9a
-	FieldChatlistsLeaveChatlistPeers                        FieldID = 0x02ad39a016f5afea
-	FieldCommunitiesCreateAbout                             FieldID = 0xbc3dcefae29ba85e
-	FieldCommunitiesCreateTitle                             FieldID = 0xcc83d7aeb84c6eef
-	FieldCommunitiesGetPeerLinkRequestsLimit                FieldID = 0x1c599a7966661063
-	FieldCommunitiesGetPeerLinkRequestsOffset               FieldID = 0x95f013c753a9e7a7
-	FieldContactsAddContactFirstName                        FieldID = 0xe81f2cabcaafa74c
-	FieldContactsAddContactLastName                         FieldID = 0x87c971653a57fa66
-	FieldContactsAddContactPhone                            FieldID = 0x0faf2a5a1099a54f
-	FieldContactsBlockFromRepliesMsgID                      FieldID = 0x1127960378b1f5b1
-	FieldContactsDeleteByPhonesPhones                       FieldID = 0xad953a68f2c81426
-	FieldContactsDeleteContactsID                           FieldID = 0x858fe01260e1003e
-	FieldContactsEditCloseFriendsID                         FieldID = 0xd5fc61d6cdafda68
-	FieldContactsGetBlockedLimit                            FieldID = 0x2aa9d4d066d2735d
-	FieldContactsGetBlockedOffset                           FieldID = 0x0235cc8d881fe70c
-	FieldContactsGetLocatedSelfExpires                      FieldID = 0xbc325f3bf9362ec6
-	FieldContactsGetSponsoredPeersQ                         FieldID = 0xa4e4d92c25a7d5dd
-	FieldContactsGetTopPeersLimit                           FieldID = 0xb6cfe110d53f8e76
-	FieldContactsGetTopPeersOffset                          FieldID = 0x63b111fda380ff40
-	FieldContactsImportContactTokenToken                    FieldID = 0xa77dc942bb027efa
-	FieldContactsImportContactsContacts                     FieldID = 0x643b96faf4176e10
-	FieldContactsImportNoPaidMessagesTokenToken             FieldID = 0x0524ddc6f5682668
-	FieldContactsResolvePhonePhone                          FieldID = 0x5b5a0fd1f8922df9
-	FieldContactsResolveUsernameReferer                     FieldID = 0x89b74dcbc50f7993
-	FieldContactsResolveUsernameUsername                    FieldID = 0x649ca63f478683ab
-	FieldContactsSearchLimit                                FieldID = 0x9b136eab45770c97
-	FieldContactsSearchQ                                    FieldID = 0x0f9f220d8ac6e8e7
-	FieldContactsSetBlockedID                               FieldID = 0xf76773a33dd57718
-	FieldContactsSetBlockedLimit                            FieldID = 0x4419f458650e09dc
-	FieldEphemeralDeleteMessageID                           FieldID = 0xeb51069cef207c26
-	FieldEphemeralDeleteWelcomeMessageID                    FieldID = 0x81830eccda8dea64
-	FieldEphemeralEditMessageEntities                       FieldID = 0x1c600299abe039a7
-	FieldEphemeralEditMessageID                             FieldID = 0x99020f5617ad104a
-	FieldEphemeralEditMessageMessage                        FieldID = 0xdcd93ed713caf5fb
-	FieldEphemeralGetCallbackAnswerData                     FieldID = 0xe0d44c23429b35b0
-	FieldEphemeralGetCallbackAnswerID                       FieldID = 0xf054bb214e86ba90
-	FieldEphemeralReportMessageID                           FieldID = 0x745cb7daf74a25ce
-	FieldEphemeralReportMessageMessage                      FieldID = 0xe5778dd3d8a90b53
-	FieldEphemeralReportMessageOption                       FieldID = 0x84eb32956568813d
-	FieldEphemeralSendMessageEntities                       FieldID = 0x606c4816513ac3c4
-	FieldEphemeralSendMessageMessage                        FieldID = 0x0005d2cd32f2b810
-	FieldFeedDislikePostMsgID                               FieldID = 0xd00feecc059e373f
-	FieldFeedGetFeedAddOffset                               FieldID = 0xfed6838f853748dc
-	FieldFeedGetFeedFilterID                                FieldID = 0xecac12f8a1a80c01
-	FieldFeedGetFeedLimit                                   FieldID = 0xe23d36792bcccef6
-	FieldFeedGetForYouLimit                                 FieldID = 0x5aa2a2e4478b9398
-	FieldFeedGetForYouQuery                                 FieldID = 0xa7b411af757b969d
-	FieldFeedGetHiddenChannelsLimit                         FieldID = 0x00306b97f6c818bf
-	FieldFeedGetHiddenChannelsOffset                        FieldID = 0x288131f7c4e0beb0
-	FieldFeedGetHiddenChannelsQuery                         FieldID = 0xb782675890cdaf62
-	FieldFeedLikePostMsgID                                  FieldID = 0x6f1e8b5d4297363b
-	FieldFeedReadFeedFilterID                               FieldID = 0x3bc705a0e1ecb43b
-	FieldFeedSetForYouSettingsDoNotTranslateLangs           FieldID = 0x84bdb529b0d101f2
-	FieldFeedSetForYouSettingsTranslateToLang               FieldID = 0xab7f50f014d2bfae
-	FieldFeedSetInterestCategoriesCategoryIDs               FieldID = 0x7e1c94c56207e822
-	FieldFeedTranslatePostsPosts                            FieldID = 0x3e01140a8b5c386c
-	FieldFeedTranslatePostsToLang                           FieldID = 0xc528664e32f73e73
-	FieldFoldersEditPeerFoldersFolderPeers                  FieldID = 0xf1273f3966b14af2
-	FieldHelpDismissSuggestionSuggestion                    FieldID = 0x73c907f88cc53464
-	FieldHelpEditUserInfoEntities                           FieldID = 0x3da7e39c1d7abd73
-	FieldHelpEditUserInfoMessage                            FieldID = 0xcb470b6d0c5e1880
-	FieldHelpGetAppConfigHash                               FieldID = 0xb847578f9a5bb192
-	FieldHelpGetAppUpdateSource                             FieldID = 0xb0b9d7ff6bd81588
-	FieldHelpGetCountriesListHash                           FieldID = 0x18d462c8163b23b3
-	FieldHelpGetCountriesListLangCode                       FieldID = 0x6b9534bf15c1e779
-	FieldHelpGetDeepLinkInfoPath                            FieldID = 0xabf5e890fb3ed3d0
-	FieldHelpGetPassportConfigHash                          FieldID = 0xe195a8981e97bac8
-	FieldHelpGetPeerColorsHash                              FieldID = 0x67228dcbd7e210b5
-	FieldHelpGetPeerProfileColorsHash                       FieldID = 0xddb2f85695055c35
-	FieldHelpGetRecentMeURLsReferer                         FieldID = 0x255f1341a61762c4
-	FieldHelpGetTimezonesListHash                           FieldID = 0x7b21820e33b0a730
-	FieldHelpSaveAppLogEvents                               FieldID = 0x928e243d806e39b3
-	FieldHelpSetBotUpdatesStatusMessage                     FieldID = 0xbd31dff60a442d6d
-	FieldHelpSetBotUpdatesStatusPendingUpdatesCount         FieldID = 0xfdc2488585b52946
-	FieldLangpackGetDifferenceFromVersion                   FieldID = 0x2196de3ef3dd1ed2
-	FieldLangpackGetDifferenceLangCode                      FieldID = 0xd77ac26a5333a046
-	FieldLangpackGetDifferenceLangPack                      FieldID = 0xd091982237449448
-	FieldLangpackGetLangPackLangCode                        FieldID = 0x2164ed9fc4ac5061
-	FieldLangpackGetLangPackLangPack                        FieldID = 0xf0dda1638cadf90f
-	FieldLangpackGetLanguageLangCode                        FieldID = 0xbcacbc42e8bcef90
-	FieldLangpackGetLanguageLangPack                        FieldID = 0x2006bba8a5c9b4a4
-	FieldLangpackGetLanguagesLangPack                       FieldID = 0x5dfc7d81676db7b2
-	FieldLangpackGetStringsKeys                             FieldID = 0x43eb8ce229f508d2
-	FieldLangpackGetStringsLangCode                         FieldID = 0x1300b9b7e8a5c741
-	FieldLangpackGetStringsLangPack                         FieldID = 0x80d5b2342987820b
-	FieldMessagesAcceptEncryptionGB                         FieldID = 0x86bb735ebac07849
-	FieldMessagesAcceptURLAuthButtonID                      FieldID = 0x53f8d715680d3b34
-	FieldMessagesAcceptURLAuthMatchCode                     FieldID = 0xe95d30b370dd9f54
-	FieldMessagesAcceptURLAuthMsgID                         FieldID = 0xd266b06930879a47
-	FieldMessagesAcceptURLAuthURL                           FieldID = 0xcd497f29422734d2
-	FieldMessagesAddChatUserFwdLimit                        FieldID = 0xdc27acdcc5bd419c
-	FieldMessagesAddPollAnswerMsgID                         FieldID = 0xb1ffcf1340d46d8b
-	FieldMessagesAppendTodoListList                         FieldID = 0xc0a6443755978b70
-	FieldMessagesAppendTodoListMsgID                        FieldID = 0xdd1b29f7d90f5b08
-	FieldMessagesCheckChatInviteHash                        FieldID = 0x5053d2dde3614bdf
-	FieldMessagesCheckHistoryImportImportHead               FieldID = 0x7a24891f53ecfcef
-	FieldMessagesCheckQuickReplyShortcutShortcut            FieldID = 0x1c7504910d91f6d9
-	FieldMessagesCheckURLAuthMatchCodeMatchCode             FieldID = 0xb35572b6da7a076c
-	FieldMessagesCheckURLAuthMatchCodeURL                   FieldID = 0xed671858471a9541
-	FieldMessagesClickSponsoredMessageRandomID              FieldID = 0x039f8aa7caa142a6
-	FieldMessagesComposeMessageWithAITranslateToLang        FieldID = 0x376698cefea3f326
-	FieldMessagesComposeRichMessageWithAITranslateToLang    FieldID = 0x2be3b956b9539969
-	FieldMessagesCreateChatTitle                            FieldID = 0x44696bf83e2e3b2d
-	FieldMessagesCreateChatTTLPeriod                        FieldID = 0xa7d2c9e921d6aab1
-	FieldMessagesCreateChatUsers                            FieldID = 0xa13bfde8b8a889db
-	FieldMessagesCreateForumTopicIconColor                  FieldID = 0x7dc9034b207609e2
-	FieldMessagesCreateForumTopicTitle                      FieldID = 0xd62603f1f2a0e53c
-	FieldMessagesDeclineURLAuthURL                          FieldID = 0x3009ca5ae9edd4f1
-	FieldMessagesDeleteExportedChatInviteLink               FieldID = 0x696c6510df21bcaf
-	FieldMessagesDeleteFactCheckMsgID                       FieldID = 0x1f920c11d0a245b7
-	FieldMessagesDeleteHistoryMaxDate                       FieldID = 0x1b45aac4ac19cf62
-	FieldMessagesDeleteHistoryMaxID                         FieldID = 0x27c73d67c8dff5c8
-	FieldMessagesDeleteHistoryMinDate                       FieldID = 0xae887cea6b4a9c4d
-	FieldMessagesDeleteMessagesID                           FieldID = 0x28eac6f962afbc42
-	FieldMessagesDeleteParticipantReactionMsgID             FieldID = 0xbe6608f8aa0eb5f9
-	FieldMessagesDeletePollAnswerMsgID                      FieldID = 0x314d806ce0abb5b0
-	FieldMessagesDeletePollAnswerOption                     FieldID = 0x95b04ae482e3ac63
-	FieldMessagesDeleteQuickReplyMessagesID                 FieldID = 0xda62f757aa2c3f77
-	FieldMessagesDeleteQuickReplyMessagesShortcutID         FieldID = 0x013003c03609fa93
-	FieldMessagesDeleteQuickReplyShortcutShortcutID         FieldID = 0x9e11c3599c4884b2
-	FieldMessagesDeleteSavedHistoryMaxDate                  FieldID = 0x90c9536f350279ca
-	FieldMessagesDeleteSavedHistoryMaxID                    FieldID = 0x5e3607704a0a8d54
-	FieldMessagesDeleteSavedHistoryMinDate                  FieldID = 0x698aac2b1a43d16a
-	FieldMessagesDeleteScheduledMessagesID                  FieldID = 0xb32d159caa6a568f
-	FieldMessagesDeleteTopicHistoryTopMsgID                 FieldID = 0xe275c2c2671972d1
-	FieldMessagesDiscardEncryptionChatID                    FieldID = 0x573804b30ddc5ec2
-	FieldMessagesEditChatAboutAbout                         FieldID = 0x6c8843a49b6001a6
-	FieldMessagesEditChatParticipantRankRank                FieldID = 0xe9ed5edd3a5375ab
-	FieldMessagesEditChatTitleTitle                         FieldID = 0x3fe9851c5bd23951
-	FieldMessagesEditExportedChatInviteExpireDate           FieldID = 0x899a40d8bbf4df58
-	FieldMessagesEditExportedChatInviteLink                 FieldID = 0x3dc877bf56bfdf07
-	FieldMessagesEditExportedChatInviteTitle                FieldID = 0xac5f8fa5dca62655
-	FieldMessagesEditExportedChatInviteUsageLimit           FieldID = 0x080081534d987af4
-	FieldMessagesEditFactCheckMsgID                         FieldID = 0x8e90a4ede4a7501e
-	FieldMessagesEditForumTopicTitle                        FieldID = 0x2e2c290671e206aa
-	FieldMessagesEditForumTopicTopicID                      FieldID = 0xa0bce325453d3948
-	FieldMessagesEditInlineBotMessageEntities               FieldID = 0x60fa73ef30e97197
-	FieldMessagesEditInlineBotMessageMessage                FieldID = 0x65408ca2e9c9588f
-	FieldMessagesEditInlineBotMessageWidgetDataChatData     FieldID = 0xdd47236b7f331dee
-	FieldMessagesEditInlineBotMessageWidgetDataPublicData   FieldID = 0xaf899b593fc737aa
-	FieldMessagesEditMessageEntities                        FieldID = 0xc1b09d5989395602
-	FieldMessagesEditMessageID                              FieldID = 0x4c9b12d63750de0e
-	FieldMessagesEditMessageMessage                         FieldID = 0x1f153866a6887ea2
-	FieldMessagesEditMessageQuickReplyShortcutID            FieldID = 0x49622b90b0c7621c
-	FieldMessagesEditMessageScheduleDate                    FieldID = 0x0d134e9e8abd7b02
-	FieldMessagesEditMessageScheduleRepeatPeriod            FieldID = 0x19792c14fc22d680
-	FieldMessagesEditMessageWidgetDataChatData              FieldID = 0x8c69336608c0528e
-	FieldMessagesEditMessageWidgetDataID                    FieldID = 0xaea0afe81b7a59cb
-	FieldMessagesEditMessageWidgetDataPublicData            FieldID = 0x78f3b5bf947c392a
-	FieldMessagesEditQuickReplyShortcutShortcut             FieldID = 0x8e0952aa8185da30
-	FieldMessagesEditQuickReplyShortcutShortcutID           FieldID = 0xa6adc8108d98d006
-	FieldMessagesEditWidgetDataCacheTime                    FieldID = 0xd8b5040f6908fdf8
-	FieldMessagesEditWidgetDataPublicData                   FieldID = 0x8ce30e2e4a26386e
-	FieldMessagesExportChatInviteExpireDate                 FieldID = 0x1b86cbab871a38ff
-	FieldMessagesExportChatInviteTitle                      FieldID = 0x8a69a53150e72b6a
-	FieldMessagesExportChatInviteUsageLimit                 FieldID = 0x35fe16f373cabbfc
-	FieldMessagesForwardMessagesID                          FieldID = 0xafc6a21cbf5fd260
-	FieldMessagesForwardMessagesRandomID                    FieldID = 0x2cb2ee8a64c7cf12
-	FieldMessagesForwardMessagesScheduleDate                FieldID = 0x545135ad99d52ca0
-	FieldMessagesForwardMessagesScheduleRepeatPeriod        FieldID = 0xe5378f1bda46c70c
-	FieldMessagesForwardMessagesTopMsgID                    FieldID = 0x06306160386647da
-	FieldMessagesForwardMessagesVideoTimestamp              FieldID = 0x9cdaf6e9230a74e0
-	FieldMessagesGetArchivedStickersLimit                   FieldID = 0xc6863f327f36d095
-	FieldMessagesGetAvailableEffectsHash                    FieldID = 0x86f5e19c0e1cabe8
-	FieldMessagesGetAvailableReactionsHash                  FieldID = 0xb389bd3cad0c1c9c
-	FieldMessagesGetBotCallbackAnswerData                   FieldID = 0xd3397b796cb36370
-	FieldMessagesGetBotCallbackAnswerMsgID                  FieldID = 0x38669879969bf12d
-	FieldMessagesGetBotWidgetQueryAnswerData                FieldID = 0xc7b21dbf45e7b422
-	FieldMessagesGetBotWidgetQueryAnswerMsgID               FieldID = 0x4b045f56336ecf87
-	FieldMessagesGetChatInviteImportersLimit                FieldID = 0xc79a14a8fa199aba
-	FieldMessagesGetChatInviteImportersLink                 FieldID = 0xebe90816d8ed02fa
-	FieldMessagesGetChatInviteImportersOffsetDate           FieldID = 0xb1a3ecc75b398131
-	FieldMessagesGetChatInviteImportersQ                    FieldID = 0x8823262518e7fd4c
-	FieldMessagesGetChatsID                                 FieldID = 0x9ab79a487343ea95
-	FieldMessagesGetCommonChatsLimit                        FieldID = 0x28eb6adb75bd9540
-	FieldMessagesGetCustomEmojiDocumentsDocumentID          FieldID = 0x6b2750edcac4b853
-	FieldMessagesGetDhConfigRandomLength                    FieldID = 0xcd0e8ed5a653737a
-	FieldMessagesGetDhConfigVersion                         FieldID = 0xca31c22d036b0ff9
-	FieldMessagesGetDialogsFolderID                         FieldID = 0x81fb6769a519200c
-	FieldMessagesGetDialogsLimit                            FieldID = 0x8ce99c889d453daf
-	FieldMessagesGetDialogsOffsetDate                       FieldID = 0x0e2854ffc06ea0b4
-	FieldMessagesGetDialogsOffsetID                         FieldID = 0x9cf8de79ec63d512
-	FieldMessagesGetDiscussionMessageMsgID                  FieldID = 0x9609f6fc9e66232e
-	FieldMessagesGetDocumentByHashMimeType                  FieldID = 0xaabcce447ce9ca47
-	FieldMessagesGetDocumentByHashSHA256                    FieldID = 0x58c0f63fc8a86608
-	FieldMessagesGetEmojiGroupsHash                         FieldID = 0xe04988254ad0c44a
-	FieldMessagesGetEmojiKeywordsLangCode                   FieldID = 0x783cae8d0342afdb
-	FieldMessagesGetEmojiKeywordsDifferenceFromVersion      FieldID = 0x6bae344f17370afe
-	FieldMessagesGetEmojiKeywordsDifferenceLangCode         FieldID = 0x8afce6c84fb8cbdb
-	FieldMessagesGetEmojiKeywordsLanguagesLangCodes         FieldID = 0x4e908d1f7a7b1847
-	FieldMessagesGetEmojiProfilePhotoGroupsHash             FieldID = 0x0c37e5f90145adbb
-	FieldMessagesGetEmojiStatusGroupsHash                   FieldID = 0x2299dcdd1f187a3d
-	FieldMessagesGetEmojiStickerGroupsHash                  FieldID = 0xb565461b5ae3af17
-	FieldMessagesGetEmojiURLLangCode                        FieldID = 0x804a00901db61003
-	FieldMessagesGetExportedChatInviteLink                  FieldID = 0xc656dabdfc063591
-	FieldMessagesGetExportedChatInvitesLimit                FieldID = 0x6754fa1054d5f6a9
-	FieldMessagesGetExportedChatInvitesOffsetDate           FieldID = 0x6e13464b06eaecdf
-	FieldMessagesGetExportedChatInvitesOffsetLink           FieldID = 0x39408481fba3ec28
-	FieldMessagesGetExtendedMediaID                         FieldID = 0x495248cc4583fdc7
-	FieldMessagesGetFactCheckMsgID                          FieldID = 0xee8002bde2c3a76b
-	FieldMessagesGetForumTopicsLimit                        FieldID = 0xe6987906786f13d2
-	FieldMessagesGetForumTopicsOffsetDate                   FieldID = 0x73a52053aad2daa2
-	FieldMessagesGetForumTopicsOffsetID                     FieldID = 0x8cc0f77a1fea1cd6
-	FieldMessagesGetForumTopicsOffsetTopic                  FieldID = 0x9de882b507c2ed31
-	FieldMessagesGetForumTopicsQ                            FieldID = 0x7b9b49efadd3ae3e
-	FieldMessagesGetForumTopicsByIDTopics                   FieldID = 0xa50128e2c67c567f
-	FieldMessagesGetGameHighScoresID                        FieldID = 0x066cbc63a026412e
-	FieldMessagesGetHistoryAddOffset                        FieldID = 0x352691b2df19f0fc
-	FieldMessagesGetHistoryLimit                            FieldID = 0xa8bf8d7faac6794c
-	FieldMessagesGetHistoryMaxID                            FieldID = 0x3aaec9e395648974
-	FieldMessagesGetHistoryMinID                            FieldID = 0x898d600835fe09c8
-	FieldMessagesGetHistoryOffsetDate                       FieldID = 0xb26b65c40d2eba1c
-	FieldMessagesGetHistoryOffsetID                         FieldID = 0x4281cdbea75728f4
-	FieldMessagesGetInlineBotResultsOffset                  FieldID = 0x10e243103b4b5e9b
-	FieldMessagesGetInlineBotResultsQuery                   FieldID = 0x3358a403a82388fc
-	FieldMessagesGetMessageEditDataID                       FieldID = 0x7d4930dec31d542c
-	FieldMessagesGetMessageReactionsListID                  FieldID = 0xd77ac8ff5709836b
-	FieldMessagesGetMessageReactionsListLimit               FieldID = 0xa6e840a1a96dd483
-	FieldMessagesGetMessageReactionsListOffset              FieldID = 0x6ab318b85736973f
-	FieldMessagesGetMessageReadParticipantsMsgID            FieldID = 0x1d07f797cc5bb850
-	FieldMessagesGetMessagesID                              FieldID = 0xd6afea6c0381a50b
-	FieldMessagesGetMessagesReactionsID                     FieldID = 0xf30cc0e7ae4c6f86
-	FieldMessagesGetMessagesViewsID                         FieldID = 0xabe246af75d2aff5
-	FieldMessagesGetMyStickersLimit                         FieldID = 0x9d2d5b1478a82837
-	FieldMessagesGetOldFeaturedStickersLimit                FieldID = 0xfbbabc3f15526589
-	FieldMessagesGetOldFeaturedStickersOffset               FieldID = 0x8244829094fa6d01
-	FieldMessagesGetOutboxReadDateMsgID                     FieldID = 0x9adfa4e6d443fa63
-	FieldMessagesGetPeerDialogsPeers                        FieldID = 0x97cf8611d2207c3d
-	FieldMessagesGetPersonalChannelHistoryLimit             FieldID = 0xf08d5ffa715f13dc
-	FieldMessagesGetPersonalChannelHistoryMaxID             FieldID = 0xf035aa2a71c8de60
-	FieldMessagesGetPersonalChannelHistoryMinID             FieldID = 0x5d04a5f77f2e16c7
-	FieldMessagesGetPinnedDialogsFolderID                   FieldID = 0x3aa1f10db4c42ce7
-	FieldMessagesGetPollResultsMsgID                        FieldID = 0x9304a5dda0b2c330
-	FieldMessagesGetPollVotesID                             FieldID = 0xed7130e880b253f8
-	FieldMessagesGetPollVotesLimit                          FieldID = 0xc19367cc78999956
-	FieldMessagesGetPollVotesOffset                         FieldID = 0xfa4a9e209abd7111
-	FieldMessagesGetPollVotesOption                         FieldID = 0x2b8f5647c0203492
-	FieldMessagesGetPreparedInlineMessageID                 FieldID = 0xa9db72c84a54372f
-	FieldMessagesGetQuickReplyMessagesID                    FieldID = 0xc42256761841d434
-	FieldMessagesGetQuickReplyMessagesShortcutID            FieldID = 0x6d464576e0b57c5f
-	FieldMessagesGetRecentLocationsLimit                    FieldID = 0xe4da36d3f3f2f0c7
-	FieldMessagesGetRecentReactionsLimit                    FieldID = 0xf6c2da0968437aba
-	FieldMessagesGetRepliesAddOffset                        FieldID = 0x3412cfb2585076da
-	FieldMessagesGetRepliesLimit                            FieldID = 0xe662ae1c6e30b571
-	FieldMessagesGetRepliesMaxID                            FieldID = 0x5a302789dd128c4e
-	FieldMessagesGetRepliesMinID                            FieldID = 0x616881da92f10a8d
-	FieldMessagesGetRepliesMsgID                            FieldID = 0xf093e85cd675a1c1
-	FieldMessagesGetRepliesOffsetDate                       FieldID = 0x61e526451d0f62b7
-	FieldMessagesGetRepliesOffsetID                         FieldID = 0x038b49d82adab614
-	FieldMessagesGetRichMessageID                           FieldID = 0x1c8ee2d6537e3912
-	FieldMessagesGetSavedDialogsLimit                       FieldID = 0x29390f58b80faf98
-	FieldMessagesGetSavedDialogsOffsetDate                  FieldID = 0xf04869f6a07ee8d7
-	FieldMessagesGetSavedDialogsOffsetID                    FieldID = 0x6f035c108d3adcca
-	FieldMessagesGetSavedDialogsByIDIDs                     FieldID = 0x63c82dcb0648b79f
-	FieldMessagesGetSavedHistoryAddOffset                   FieldID = 0x22e50d34400bd1b4
-	FieldMessagesGetSavedHistoryLimit                       FieldID = 0x35b371d7d17261b5
-	FieldMessagesGetSavedHistoryMaxID                       FieldID = 0x893e5e7790ac5d20
-	FieldMessagesGetSavedHistoryMinID                       FieldID = 0x1ff6c9efbb396c54
-	FieldMessagesGetSavedHistoryOffsetDate                  FieldID = 0xf62280570c6c681b
-	FieldMessagesGetSavedHistoryOffsetID                    FieldID = 0xef1cfdc1f1304972
-	FieldMessagesGetScheduledMessagesID                     FieldID = 0xaf4f12f40206bd4e
-	FieldMessagesGetSearchCountersFilters                   FieldID = 0xcab0cc32a604adf6
-	FieldMessagesGetSearchCountersTopMsgID                  FieldID = 0x44b5802c3c05c2e2
-	FieldMessagesGetSearchResultsCalendarOffsetDate         FieldID = 0x30ecba5b4fca0783
-	FieldMessagesGetSearchResultsCalendarOffsetID           FieldID = 0x404eebd4c1ee93c5
-	FieldMessagesGetSearchResultsPositionsLimit             FieldID = 0x1801b352ed30bcf4
-	FieldMessagesGetSearchResultsPositionsOffsetID          FieldID = 0x6933e7427f47594d
-	FieldMessagesGetShareThemeBackdropsHash                 FieldID = 0xc1c3f3ea813b450a
-	FieldMessagesGetSponsoredMessagesMsgID                  FieldID = 0x43ffc7065b04e564
-	FieldMessagesGetStickerSetHash                          FieldID = 0x22293b5ced2ba7eb
-	FieldMessagesGetStickersEmoticon                        FieldID = 0x34780da61d43a51d
-	FieldMessagesGetTopReactionsLimit                       FieldID = 0x284d42e85d586472
-	FieldMessagesGetTranscriptionModelsVersion              FieldID = 0x4ab2270724e2d0b9
-	FieldMessagesGetUnreadMentionsAddOffset                 FieldID = 0x41ffde00ec90050e
-	FieldMessagesGetUnreadMentionsLimit                     FieldID = 0x9dbcff31ec945a72
-	FieldMessagesGetUnreadMentionsMaxID                     FieldID = 0x68a577d053d1aca4
-	FieldMessagesGetUnreadMentionsMinID                     FieldID = 0x21bde48568d95208
-	FieldMessagesGetUnreadMentionsOffsetID                  FieldID = 0x569a1fc07f594272
-	FieldMessagesGetUnreadMentionsTopMsgID                  FieldID = 0xeb14b895a9095a40
-	FieldMessagesGetUnreadPollVotesAddOffset                FieldID = 0x328501cfb5946060
-	FieldMessagesGetUnreadPollVotesLimit                    FieldID = 0xf67c08fcb8c13ed3
-	FieldMessagesGetUnreadPollVotesMaxID                    FieldID = 0x18fa1d9e88edd8a7
-	FieldMessagesGetUnreadPollVotesMinID                    FieldID = 0x0ccac193eedbbdba
-	FieldMessagesGetUnreadPollVotesOffsetID                 FieldID = 0x692c1070b862d68b
-	FieldMessagesGetUnreadPollVotesTopMsgID                 FieldID = 0xd10ddb12834b1e5b
-	FieldMessagesGetUnreadReactionsAddOffset                FieldID = 0x8dcf3efbf0624fc8
-	FieldMessagesGetUnreadReactionsLimit                    FieldID = 0x9cdd374de26e5385
-	FieldMessagesGetUnreadReactionsMaxID                    FieldID = 0xa821635a0cfc71af
-	FieldMessagesGetUnreadReactionsMinID                    FieldID = 0xc93988ddc1b6dd55
-	FieldMessagesGetUnreadReactionsOffsetID                 FieldID = 0x34f82ef350869355
-	FieldMessagesGetUnreadReactionsTopMsgID                 FieldID = 0x4e97004e780c9b85
-	FieldMessagesGetVoipModelsVersion                       FieldID = 0xcbba9b783854c077
-	FieldMessagesGetWebPageHash                             FieldID = 0xacfe25954e67dd56
-	FieldMessagesGetWebPageURL                              FieldID = 0xcdd8b6a66da0fe64
-	FieldMessagesGetWebPagePreviewEntities                  FieldID = 0xd76f5fd57a1031e6
-	FieldMessagesGetWebPagePreviewMessage                   FieldID = 0xd3d17b911b35101c
-	FieldMessagesGetWidgetPublicDataMsgID                   FieldID = 0x075dfda687b1cd99
-	FieldMessagesHideAllChatJoinRequestsLink                FieldID = 0x9be73ec694613296
-	FieldMessagesImportChatInviteHash                       FieldID = 0xdce07a83fa8aa786
-	FieldMessagesInitHistoryImportMediaCount                FieldID = 0x314a787d873ef469
-	FieldMessagesInviteUsersToBotUsers                      FieldID = 0x42e9ee31d1b37e95
-	FieldMessagesRateTranscribedAudioMsgID                  FieldID = 0x6ebbfa3ff06655ab
-	FieldMessagesReadDiscussionMsgID                        FieldID = 0xaf335e04c3c6fa85
-	FieldMessagesReadDiscussionReadMaxID                    FieldID = 0x7789eaf9fb008af5
-	FieldMessagesReadEncryptedHistoryMaxDate                FieldID = 0x0adfa3586bbbabb3
-	FieldMessagesReadFeaturedStickersID                     FieldID = 0x163947735a9e2eae
-	FieldMessagesReadHistoryMaxID                           FieldID = 0x010bce4c26db35c4
-	FieldMessagesReadMentionsTopMsgID                       FieldID = 0x976f89dbb95b958d
-	FieldMessagesReadMessageContentsID                      FieldID = 0x57b8df9ebfae89d5
-	FieldMessagesReadPollVotesTopMsgID                      FieldID = 0xd4acfa87358c2f66
-	FieldMessagesReadReactionsTopMsgID                      FieldID = 0x56613c0605749bac
-	FieldMessagesReadSavedHistoryMaxID                      FieldID = 0xb1d5cfab12ff32b4
-	FieldMessagesReceivedMessagesMaxID                      FieldID = 0xf6a50945c4446be4
-	FieldMessagesReceivedQueueMaxQts                        FieldID = 0x66e06f2d8556bdbc
-	FieldMessagesReorderPinnedDialogsFolderID               FieldID = 0x00e70f7846078b07
-	FieldMessagesReorderPinnedDialogsOrder                  FieldID = 0xe4c338c4c7d89976
-	FieldMessagesReorderPinnedForumTopicsOrder              FieldID = 0x944d6f19e3d95c21
-	FieldMessagesReorderPinnedSavedDialogsOrder             FieldID = 0x2a5c4068742fa581
-	FieldMessagesReorderQuickRepliesOrder                   FieldID = 0xca2533fe0901efec
-	FieldMessagesReorderStickerSetsOrder                    FieldID = 0x29f66eeaafab75d4
-	FieldMessagesReportID                                   FieldID = 0x8591eacb2bd37325
-	FieldMessagesReportMessage                              FieldID = 0x1b21f5a4aa96b474
-	FieldMessagesReportOption                               FieldID = 0x33f204eb25910fd8
-	FieldMessagesReportFeedEventsEvents                     FieldID = 0x79bae6345e3d6968
-	FieldMessagesReportMessagesDeliveryID                   FieldID = 0x0cac5dcb55e974c2
-	FieldMessagesReportMusicListenListenedDuration          FieldID = 0x4c85f729f610ae44
-	FieldMessagesReportReactionID                           FieldID = 0x5449f6735166c171
-	FieldMessagesReportReadMetricsMetrics                   FieldID = 0x0d4882cc1a995301
-	FieldMessagesReportSponsoredMessageOption               FieldID = 0xb1d3c526521d0f98
-	FieldMessagesReportSponsoredMessageRandomID             FieldID = 0x1c5e0ad98e234dc1
-	FieldMessagesRequestAppWebViewPlatform                  FieldID = 0xfff141f0d70b62ac
-	FieldMessagesRequestAppWebViewStartParam                FieldID = 0x2055e5576268e563
-	FieldMessagesRequestChatJoinWebViewPlatform             FieldID = 0x0995831b69199d3a
-	FieldMessagesRequestEncryptionGA                        FieldID = 0x5ba6edd725c38d5e
-	FieldMessagesRequestEncryptionRandomID                  FieldID = 0x0fced8f8ee4268d0
-	FieldMessagesRequestMainWebViewPlatform                 FieldID = 0xbb0c8552d9eaaa5a
-	FieldMessagesRequestMainWebViewStartParam               FieldID = 0xbe9bd8de9a4ff4c4
-	FieldMessagesRequestSimpleWebViewPlatform               FieldID = 0xc9d6d2050c72eab8
-	FieldMessagesRequestSimpleWebViewStartParam             FieldID = 0x6d241b82f8bd3883
-	FieldMessagesRequestSimpleWebViewURL                    FieldID = 0xb53c8c2e9b00c921
-	FieldMessagesRequestURLAuthButtonID                     FieldID = 0x3ef237fce929618c
-	FieldMessagesRequestURLAuthInAppOrigin                  FieldID = 0xb91c3434bd59e6f2
-	FieldMessagesRequestURLAuthMsgID                        FieldID = 0xf526e4fb50f421ac
-	FieldMessagesRequestURLAuthURL                          FieldID = 0x7d0b9d8fc6e1e4c9
-	FieldMessagesRequestWebViewPlatform                     FieldID = 0xc46d3ab57f4fdb89
-	FieldMessagesRequestWebViewStartParam                   FieldID = 0x142fdd65ab868383
-	FieldMessagesRequestWebViewURL                          FieldID = 0xa2072e716eb43702
-	FieldMessagesSaveDraftEntities                          FieldID = 0x1a1a9c9c99f5a37c
-	FieldMessagesSaveDraftMessage                           FieldID = 0x9e9692810bc77aeb
-	FieldMessagesSavePreparedInlineMessagePeerTypes         FieldID = 0x3a15ffeb00abaf8d
-	FieldMessagesSearchAddOffset                            FieldID = 0x4dafc5bb38a25570
-	FieldMessagesSearchLimit                                FieldID = 0x1a55841b689e82e7
-	FieldMessagesSearchMaxDate                              FieldID = 0x98229fc2a85dc8ef
-	FieldMessagesSearchMaxID                                FieldID = 0xd0130347ddce3704
-	FieldMessagesSearchMinDate                              FieldID = 0xf84c60507a5baf96
-	FieldMessagesSearchMinID                                FieldID = 0x76dd0bb145644f91
-	FieldMessagesSearchOffsetID                             FieldID = 0x354378906d2f25e3
-	FieldMessagesSearchQ                                    FieldID = 0x83a18e776703ee32
-	FieldMessagesSearchSavedReaction                        FieldID = 0xc08613f4af46301d
-	FieldMessagesSearchTopMsgID                             FieldID = 0x6e0ec5e6411d355b
-	FieldMessagesSearchCustomEmojiEmoticon                  FieldID = 0xfc1e7f1ab263a96c
-	FieldMessagesSearchEmojiStickerSetsQ                    FieldID = 0x98759733a89dd7fa
-	FieldMessagesSearchGlobalFolderID                       FieldID = 0xa37915f0089f37ec
-	FieldMessagesSearchGlobalLimit                          FieldID = 0x8f3ceae18c3dc9b1
-	FieldMessagesSearchGlobalMaxDate                        FieldID = 0x73916fe7a3c860b2
-	FieldMessagesSearchGlobalMinDate                        FieldID = 0xe37e32841145945e
-	FieldMessagesSearchGlobalOffsetID                       FieldID = 0x23425a0966bd3e4f
-	FieldMessagesSearchGlobalOffsetRate                     FieldID = 0xb80e8cd816eb6e53
-	FieldMessagesSearchGlobalQ                              FieldID = 0x0b9130004ed1de85
-	FieldMessagesSearchSentMediaLimit                       FieldID = 0xbca0f41fd304c21d
-	FieldMessagesSearchSentMediaQ                           FieldID = 0xceeeee11053fd175
-	FieldMessagesSearchStickerSetsQ                         FieldID = 0x94f7f917284594f0
-	FieldMessagesSearchStickersEmoticon                     FieldID = 0x4d53776c9cb22a7a
-	FieldMessagesSearchStickersLangCode                     FieldID = 0x80b45f9c92d406c1
-	FieldMessagesSearchStickersLimit                        FieldID = 0x6d743a5b0b752ddc
-	FieldMessagesSearchStickersOffset                       FieldID = 0xae0124714b045fcc
-	FieldMessagesSearchStickersQ                            FieldID = 0x2f4c7fe14fcb5a1d
-	FieldMessagesSendBotRequestedPeerButtonID               FieldID = 0x70fcc32a0c7b7195
-	FieldMessagesSendBotRequestedPeerMsgID                  FieldID = 0xde5f27e4c57fdc6d
-	FieldMessagesSendBotRequestedPeerRequestedPeers         FieldID = 0xf9aaf4eeea0cc0a3
-	FieldMessagesSendBotRequestedPeerWebappReqID            FieldID = 0x4eec5ee842d6bdf0
-	FieldMessagesSendEncryptedData                          FieldID = 0xd138f13b6e7fdca0
-	FieldMessagesSendEncryptedFileData                      FieldID = 0x7373fb516a9a18d5
-	FieldMessagesSendEncryptedServiceData                   FieldID = 0x5cba262fcbaf880a
-	FieldMessagesSendInlineBotResultID                      FieldID = 0x627c3e0b83fa316f
-	FieldMessagesSendInlineBotResultScheduleDate            FieldID = 0xa9a68fed8c5a5968
-	FieldMessagesSendMediaEntities                          FieldID = 0x0394a2947817e383
-	FieldMessagesSendMediaMessage                           FieldID = 0x02c62c7cc111938d
-	FieldMessagesSendMediaScheduleDate                      FieldID = 0xe0ef5ed31c55d482
-	FieldMessagesSendMediaScheduleRepeatPeriod              FieldID = 0x0e2f3923bebb8df4
-	FieldMessagesSendMessageEntities                        FieldID = 0xa31da82e1f9de4fd
-	FieldMessagesSendMessageMessage                         FieldID = 0x50cfb781b8adefae
-	FieldMessagesSendMessageScheduleDate                    FieldID = 0x38bf36914088a7e7
-	FieldMessagesSendMessageScheduleRepeatPeriod            FieldID = 0xc93b641b0d14fed2
-	FieldMessagesSendMultiMediaMultiMedia                   FieldID = 0x312b016031c957c7
-	FieldMessagesSendMultiMediaScheduleDate                 FieldID = 0xacc11f8dcf2e4a38
-	FieldMessagesSendPaidReactionCount                      FieldID = 0x3dbf7fca6f115920
-	FieldMessagesSendPaidReactionMsgID                      FieldID = 0x4552192deadc92c0
-	FieldMessagesSendQuickReplyMessagesID                   FieldID = 0x1801eba9a6433c01
-	FieldMessagesSendQuickReplyMessagesRandomID             FieldID = 0x73e05fdb3ef9a21d
-	FieldMessagesSendQuickReplyMessagesShortcutID           FieldID = 0xb3764f0bd37d46a5
-	FieldMessagesSendReactionMsgID                          FieldID = 0x9d7b579b09966c13
-	FieldMessagesSendReactionReaction                       FieldID = 0xcc98cdd582dd9cae
-	FieldMessagesSendScheduledMessagesID                    FieldID = 0x60bc95848df8e076
-	FieldMessagesSendVoteMsgID                              FieldID = 0x5ec33466ef58f602
-	FieldMessagesSendVoteOptions                            FieldID = 0x93e862da6c93a59e
-	FieldMessagesSendWebViewDataButtonText                  FieldID = 0xe7626d1aa459e066
-	FieldMessagesSendWebViewDataData                        FieldID = 0x53020c705fdda059
-	FieldMessagesSendWebViewResultMessageBotQueryID         FieldID = 0x02e5dd9008c0b2d4
-	FieldMessagesSetBotCallbackAnswerCacheTime              FieldID = 0x850b8e30069409b9
-	FieldMessagesSetBotCallbackAnswerMessage                FieldID = 0xdfc43c41260dc6ec
-	FieldMessagesSetBotCallbackAnswerURL                    FieldID = 0xb860b56389285201
-	FieldMessagesSetBotPrecheckoutResultsError              FieldID = 0xef847b75166b5f47
-	FieldMessagesSetBotShippingResultsError                 FieldID = 0xa5741be059146e03
-	FieldMessagesSetBotShippingResultsShippingOptions       FieldID = 0x7af9457aecb3b553
-	FieldMessagesSetBotWidgetQueryAnswerResult              FieldID = 0x37663b4178fe5a80
-	FieldMessagesSetChatAvailableReactionsReactionsLimit    FieldID = 0x8f1bf2a79b40c48c
-	FieldMessagesSetChatWallPaperID                         FieldID = 0xe0b5f352474e3403
-	FieldMessagesSetDefaultHistoryTTLPeriod                 FieldID = 0xfcdae22b67acd129
-	FieldMessagesSetGameScoreID                             FieldID = 0xa178a97e8e34168c
-	FieldMessagesSetGameScoreScore                          FieldID = 0xbe7ea91f10030746
-	FieldMessagesSetHistoryTTLPeriod                        FieldID = 0x6e1d7c2875d369e0
-	FieldMessagesSetInlineBotResultsCacheTime               FieldID = 0xf0ac0a86f5fb08ea
-	FieldMessagesSetInlineBotResultsNextOffset              FieldID = 0xc3ed61f8dcf1d90e
-	FieldMessagesSetInlineBotResultsResults                 FieldID = 0xef200390ef98d16c
-	FieldMessagesSetInlineGameScoreScore                    FieldID = 0x40ce7a35a893e7ba
-	FieldMessagesSetTypingTopMsgID                          FieldID = 0x639ef68dabe3f772
-	FieldMessagesStartBotStartParam                         FieldID = 0x4cd17b4471c1cf2f
-	FieldMessagesSummarizeTextID                            FieldID = 0xab0dbab41eab72fa
-	FieldMessagesSummarizeTextToLang                        FieldID = 0x9ab7010f3c064807
-	FieldMessagesSummarizeTextTone                          FieldID = 0x631dd2279d32ddfe
-	FieldMessagesToggleNoForwardsRequestMsgID               FieldID = 0x6d4df586a9574b60
-	FieldMessagesTogglePaidReactionPrivacyMsgID             FieldID = 0x5158263ea9cef947
-	FieldMessagesToggleStickerSetsStickersets               FieldID = 0x36ff7975edb9b4ab
-	FieldMessagesToggleSuggestedPostApprovalMsgID           FieldID = 0x5eb15b713b78ebf9
-	FieldMessagesToggleSuggestedPostApprovalRejectComment   FieldID = 0x75bf47eac4f6fbf8
-	FieldMessagesToggleSuggestedPostApprovalScheduleDate    FieldID = 0x511b89cbf22f42b4
-	FieldMessagesToggleTodoCompletedCompleted               FieldID = 0x7a0a9ecefc5e79fd
-	FieldMessagesToggleTodoCompletedIncompleted             FieldID = 0xb803c621d2619e0b
-	FieldMessagesToggleTodoCompletedMsgID                   FieldID = 0xf2ea2669a073f81c
-	FieldMessagesTranscribeAudioMsgID                       FieldID = 0xac3943eb15fbcdc2
-	FieldMessagesTranslateRichMessageID                     FieldID = 0xbbe90ea8e560503d
-	FieldMessagesTranslateRichMessageText                   FieldID = 0xf804b38c33909f1d
-	FieldMessagesTranslateRichMessageToLang                 FieldID = 0x279c710af1376b97
-	FieldMessagesTranslateRichMessageTone                   FieldID = 0x696d5df32f0c23e9
-	FieldMessagesTranslateTextID                            FieldID = 0x16539218cb22fdb8
-	FieldMessagesTranslateTextText                          FieldID = 0x8d8b1be79fceaa6f
-	FieldMessagesTranslateTextToLang                        FieldID = 0xf20dd2a97ff06e7d
-	FieldMessagesTranslateTextTone                          FieldID = 0xcfd043b11d934b98
-	FieldMessagesUnpinAllMessagesTopMsgID                   FieldID = 0x5e1196d75e5520ac
-	FieldMessagesUpdateDialogFilterID                       FieldID = 0x814c400b82eebccb
-	FieldMessagesUpdateDialogFiltersOrderOrder              FieldID = 0x12fc52a374b6703b
-	FieldMessagesUpdatePinnedForumTopicTopicID              FieldID = 0x6a3f43d49eb3a346
-	FieldMessagesUpdatePinnedMessageID                      FieldID = 0x8bf3c83d3b42e81a
-	FieldMessagesUpdateSavedReactionTagTitle                FieldID = 0xaf4459fda03b5ff7
-	FieldMessagesUploadImportedMediaFileName                FieldID = 0xdeda68e291088cec
-	FieldMessagesUploadMediaBusinessConnectionID            FieldID = 0x700490c081689a0e
-	FieldMessagesViewSponsoredMessageRandomID               FieldID = 0xf9031994ac4772db
-	FieldPaymentsAcceptStarGiftOnchainOfferOfferMsgID       FieldID = 0x2a47dbe62d5cc545
-	FieldPaymentsApplyGiftCodeSlug                          FieldID = 0xcb51fc3c97957ec3
-	FieldPaymentsAssignAppStoreTransactionReceipt           FieldID = 0x702af9acfdc3a504
-	FieldPaymentsBotCancelStarsSubscriptionChargeID         FieldID = 0x078d2687f1e141f8
-	FieldPaymentsBuyStarGiftOnchainSlug                     FieldID = 0x9b002164fa7232fc
-	FieldPaymentsCancelStarGiftOnchainOfferOfferMsgID       FieldID = 0x8df06c6a19447883
-	FieldPaymentsCancelStarGiftOnchainSaleSlug              FieldID = 0xb7f2b535600a1ddd
-	FieldPaymentsChangeStarsSubscriptionSubscriptionID      FieldID = 0x83f745c8bfc263aa
-	FieldPaymentsCheckGiftCodeSlug                          FieldID = 0xd486b6217cf84711
-	FieldPaymentsCraftStarGiftStargift                      FieldID = 0x949c98e891afd53a
-	FieldPaymentsCreateOnrampSessionAddress                 FieldID = 0x920aa91a6ccd5405
-	FieldPaymentsCreateOnrampSessionBaseAmount              FieldID = 0xe57e83388b44890b
-	FieldPaymentsCreateOnrampSessionBaseCurrency            FieldID = 0xbbdfa7600113718f
-	FieldPaymentsCreateOnrampSessionCryptoAmount            FieldID = 0xe01e1fca519e3f89
-	FieldPaymentsCreateOnrampSessionCryptoCurrency          FieldID = 0x612105fa1233d80a
-	FieldPaymentsCreateOnrampSessionFailReturnURL           FieldID = 0x824d5708961304ac
-	FieldPaymentsCreateOnrampSessionMemo                    FieldID = 0x43f1820bbe414853
-	FieldPaymentsCreateOnrampSessionPaymentMethod           FieldID = 0x06302c798a3c4680
-	FieldPaymentsCreateOnrampSessionProvider                FieldID = 0x88e6db4c27277fae
-	FieldPaymentsCreateOnrampSessionSuccessReturnURL        FieldID = 0xd16d2c00ff341e4e
-	FieldPaymentsCreateOnrampSessionTheme                   FieldID = 0xf9df94e494934b51
-	FieldPaymentsCreateStarGiftCollectionStargift           FieldID = 0x0a08c394ac46804e
-	FieldPaymentsCreateStarGiftCollectionTitle              FieldID = 0x3adcf95ae1ab032d
-	FieldPaymentsDeclineStarGiftOnchainOfferOfferMsgID      FieldID = 0x8a738610105cbf80
-	FieldPaymentsDeleteStarGiftCollectionCollectionID       FieldID = 0xd2e712bd260f111a
-	FieldPaymentsDepositStarGiftSlug                        FieldID = 0x4fd54c0b4e318bcf
-	FieldPaymentsDisplayStarGiftSlug                        FieldID = 0x30f04f3b18c196c0
-	FieldPaymentsEditConnectedStarRefBotLink                FieldID = 0x174f0dbfd1f64e0f
-	FieldPaymentsFulfillStarsSubscriptionSubscriptionID     FieldID = 0x81de6e813e5ae275
-	FieldPaymentsGetBankCardDataNumber                      FieldID = 0x8d63da671cb175e1
-	FieldPaymentsGetConnectedStarRefBotsLimit               FieldID = 0xd120d3fa93a91e3b
-	FieldPaymentsGetConnectedStarRefBotsOffsetDate          FieldID = 0x986bb172ea84c230
-	FieldPaymentsGetConnectedStarRefBotsOffsetLink          FieldID = 0x8ffcd50760dce274
-	FieldPaymentsGetCraftStarGiftsLimit                     FieldID = 0x710e73a6d3bb4536
-	FieldPaymentsGetCraftStarGiftsOffset                    FieldID = 0x77f66b39cfb7504b
-	FieldPaymentsGetGiveawayInfoMsgID                       FieldID = 0x3102601ea4bcaa7f
-	FieldPaymentsGetOnrampAvailabilityBaseCurrency          FieldID = 0x5d098bec06f08f2f
-	FieldPaymentsGetOnrampAvailabilityCryptoCurrency        FieldID = 0x6d9cf5ff41f95a39
-	FieldPaymentsGetOnrampAvailabilityProvider              FieldID = 0x0ab4c4c8db21bfb7
-	FieldPaymentsGetOnrampBaseCurrenciesCryptoCurrency      FieldID = 0x902a3b05a9b6e2a0
-	FieldPaymentsGetOnrampBaseCurrenciesProvider            FieldID = 0x4f85d1f68f685942
-	FieldPaymentsGetOnrampLimitsBaseCurrency                FieldID = 0xdefbc81758d626eb
-	FieldPaymentsGetOnrampLimitsCryptoCurrency              FieldID = 0xd76cc9a0f77026c9
-	FieldPaymentsGetOnrampLimitsPaymentMethod               FieldID = 0xedaf8f915cf426ae
-	FieldPaymentsGetOnrampLimitsProvider                    FieldID = 0x4a427980b434a8e6
-	FieldPaymentsGetOnrampProvidersCryptoCurrency           FieldID = 0x78b19a79565e111e
-	FieldPaymentsGetOnrampQuoteBaseAmount                   FieldID = 0x397caf3dcd95fdf1
-	FieldPaymentsGetOnrampQuoteBaseCurrency                 FieldID = 0xe88395b415316446
-	FieldPaymentsGetOnrampQuoteCryptoAmount                 FieldID = 0x4bf16c6c83bd6b42
-	FieldPaymentsGetOnrampQuoteCryptoCurrency               FieldID = 0x66ed683ad7e9f3a6
-	FieldPaymentsGetOnrampQuotePaymentMethod                FieldID = 0x6ec70efb5f522f45
-	FieldPaymentsGetOnrampQuoteProvider                     FieldID = 0x22ff121d990048e4
-	FieldPaymentsGetPaymentReceiptMsgID                     FieldID = 0x34ca9a0d8b5a598e
-	FieldPaymentsGetResaleStarGiftsAttributes               FieldID = 0x8fd3fb7277464798
-	FieldPaymentsGetResaleStarGiftsLimit                    FieldID = 0xc0cdce115dd8772e
-	FieldPaymentsGetResaleStarGiftsOffset                   FieldID = 0x3dd6cf271ddb90a6
-	FieldPaymentsGetResaleStarGiftsMergedAttributes         FieldID = 0x9a982fd83cf2d5c2
-	FieldPaymentsGetResaleStarGiftsMergedGiftIDs            FieldID = 0x19a21701e603cd37
-	FieldPaymentsGetResaleStarGiftsMergedLimit              FieldID = 0xcb11dce72fd0e6f9
-	FieldPaymentsGetResaleStarGiftsMergedOffset             FieldID = 0xfda82bdfbcac2495
-	FieldPaymentsGetResaleStarGiftsMergedQuery              FieldID = 0xae84898bc8113c2f
-	FieldPaymentsGetSavedStarGiftStargift                   FieldID = 0xd894513f86e8a8fc
-	FieldPaymentsGetSavedStarGiftsCollectionID              FieldID = 0x8fbf9665b4b3a3df
-	FieldPaymentsGetSavedStarGiftsLimit                     FieldID = 0xbfad08288377befc
-	FieldPaymentsGetSavedStarGiftsOffset                    FieldID = 0x09d12bd775f06b00
-	FieldPaymentsGetStarGiftAuctionStateVersion             FieldID = 0xcec0a6699a5b0d84
-	FieldPaymentsGetStarGiftWithdrawalURLTmpPassword        FieldID = 0x991b2d43f43c2510
-	FieldPaymentsGetStarGiftsHash                           FieldID = 0x97de7a943bb6a04e
-	FieldPaymentsGetStarsSubscriptionsOffset                FieldID = 0x7f8a6ccd971f293c
-	FieldPaymentsGetStarsTransactionsLimit                  FieldID = 0xe9fbc7dad2b7f701
-	FieldPaymentsGetStarsTransactionsOffset                 FieldID = 0x90fec7a8f9e1a4fc
-	FieldPaymentsGetStarsTransactionsSubscriptionID         FieldID = 0x14b5f9592ae14871
-	FieldPaymentsGetStarsTransactionsByIDID                 FieldID = 0x43f22fcaaa692e08
-	FieldPaymentsGetSuggestedStarRefBotsLimit               FieldID = 0x3666c2b09158189b
-	FieldPaymentsGetSuggestedStarRefBotsOffset              FieldID = 0x3d9091f236a9dc0a
-	FieldPaymentsGetUniqueStarGiftSlug                      FieldID = 0x29e92c0bfc3f7c17
-	FieldPaymentsGetUniqueStarGiftValueInfoSlug             FieldID = 0x5e6f5ab668887808
-	FieldPaymentsRefundStarsChargeChargeID                  FieldID = 0x57a9316efc3d8fa5
-	FieldPaymentsReorderStarGiftCollectionsOrder            FieldID = 0xd1650f072b72b913
-	FieldPaymentsResolveStarGiftOfferOfferMsgID             FieldID = 0x584667a5c146a880
-	FieldPaymentsSendPaymentFormRequestedInfoID             FieldID = 0x55dfa52e8100ebd7
-	FieldPaymentsSendPaymentFormShippingOptionID            FieldID = 0xc6ffdf954236f836
-	FieldPaymentsSendStarGiftOfferDuration                  FieldID = 0xa9bdb988723efd8e
-	FieldPaymentsSendStarGiftOfferSlug                      FieldID = 0x4599ca8142b2bfa1
-	FieldPaymentsSendStarGiftOnchainOfferDuration           FieldID = 0xf394a8e04478326a
-	FieldPaymentsSendStarGiftOnchainOfferSlug               FieldID = 0xf0daa09847265856
-	FieldPaymentsToggleStarGiftsPinnedToTopStargift         FieldID = 0x7c43dfb8f7dcdce5
-	FieldPaymentsUpdateStarGiftCollectionAddStargift        FieldID = 0xf0a30fad0b3bf996
-	FieldPaymentsUpdateStarGiftCollectionCollectionID       FieldID = 0x0f134fac6932ecb2
-	FieldPaymentsUpdateStarGiftCollectionDeleteStargift     FieldID = 0x73166bad73e9535d
-	FieldPaymentsUpdateStarGiftCollectionOrder              FieldID = 0x1049a2b4b68038b1
-	FieldPaymentsUpdateStarGiftCollectionTitle              FieldID = 0xa24ec95960f5de25
-	FieldPaymentsUpdateStarGiftOnchainPriceSlug             FieldID = 0xe21abd58a4918e4f
-	FieldPaymentsWithdrawStarGiftTmpPassword                FieldID = 0xf49c86942829cd31
-	FieldPaymentsWithdrawStarsRevenueToWalletTmpPassword    FieldID = 0x1f36713ca8b25292
-	FieldPhoneAcceptCallGB                                  FieldID = 0xc20129783867cf2b
-	FieldPhoneCheckGroupCallSources                         FieldID = 0xe91b5f677630ff85
-	FieldPhoneConfirmCallGA                                 FieldID = 0x73ed44e0e8040efb
-	FieldPhoneCreateConferenceCallBlock                     FieldID = 0x1baecc0b397831bb
-	FieldPhoneCreateConferenceCallRandomID                  FieldID = 0x9cae6cf3eee48864
-	FieldPhoneCreateGroupCallRandomID                       FieldID = 0x78229a86a319375d
-	FieldPhoneCreateGroupCallScheduleDate                   FieldID = 0xc917d00fade2d68f
-	FieldPhoneCreateGroupCallTitle                          FieldID = 0xef1a3367e3386528
-	FieldPhoneDeclineConferenceCallInviteMsgID              FieldID = 0xd8956ab1686518b1
-	FieldPhoneDeleteConferenceCallParticipantsBlock         FieldID = 0xadf9c27904a0fde9
-	FieldPhoneDeleteConferenceCallParticipantsIDs           FieldID = 0x666594187e2876a5
-	FieldPhoneDeleteGroupCallMessagesMessages               FieldID = 0xdc54a14fa28d9355
-	FieldPhoneDiscardCallDuration                           FieldID = 0x09474574fbac1e9a
-	FieldPhoneEditGroupCallParticipantVolume                FieldID = 0x60a960846419b6c0
-	FieldPhoneEditGroupCallTitleTitle                       FieldID = 0x685ee1f29b8a6834
-	FieldPhoneGetGroupCallLimit                             FieldID = 0xbee4a78090c0cc11
-	FieldPhoneGetGroupCallChainBlocksLimit                  FieldID = 0xd18aa3104878da1d
-	FieldPhoneGetGroupCallChainBlocksOffset                 FieldID = 0x14a4247d28467a37
-	FieldPhoneGetGroupCallChainBlocksSubChainID             FieldID = 0x6424f9592801b314
-	FieldPhoneGetGroupParticipantsIDs                       FieldID = 0x3095b730a793e49b
-	FieldPhoneGetGroupParticipantsLimit                     FieldID = 0x9010b566baa394e1
-	FieldPhoneGetGroupParticipantsOffset                    FieldID = 0xa3ed02899e8816ea
-	FieldPhoneGetGroupParticipantsSources                   FieldID = 0x3c98dbc8777ebfcc
-	FieldPhoneInviteToGroupCallUsers                        FieldID = 0x4bb1189e2eaa3fa9
-	FieldPhoneJoinGroupCallBlock                            FieldID = 0x127da2f650ff123f
-	FieldPhoneJoinGroupCallInviteHash                       FieldID = 0xf7b3751f474338cb
-	FieldPhoneLeaveGroupCallSource                          FieldID = 0xb6c2ba54bba3c7e9
-	FieldPhoneRequestCallGAHash                             FieldID = 0x940e837619e0ae4d
-	FieldPhoneRequestCallRandomID                           FieldID = 0x05faefce550c500a
-	FieldPhoneSendConferenceCallBroadcastBlock              FieldID = 0x148d341003f1f4a0
-	FieldPhoneSendGroupCallEncryptedMessageEncryptedMessage FieldID = 0x036e5bef5def03b8
-	FieldPhoneSendSignalingDataData                         FieldID = 0x43447e248ef35f41
-	FieldPhoneSetCallRatingComment                          FieldID = 0xeb06054c13286bce
-	FieldPhoneSetCallRatingRating                           FieldID = 0x3bf5d44737f19e40
-	FieldPhoneToggleGroupCallRecordTitle                    FieldID = 0xac978c64092f445b
-	FieldPhotosDeletePhotosID                               FieldID = 0xf098a80e21c66a90
-	FieldPhotosGetUserPhotosLimit                           FieldID = 0xfc4e1f1134921887
-	FieldPhotosGetUserPhotosOffset                          FieldID = 0x9b3d0ad429afe9c1
-	FieldPremiumApplyBoostSlots                             FieldID = 0x5e55814c77956db1
-	FieldPremiumGetBoostsListLimit                          FieldID = 0x7e660be93263fe15
-	FieldPremiumGetBoostsListOffset                         FieldID = 0xc2d1266423754d8d
-	FieldSMSJobsFinishJobError                              FieldID = 0x69d6dee170b7c56a
-	FieldSMSJobsFinishJobJobID                              FieldID = 0xdc2a7fcc7b1d63ae
-	FieldSMSJobsGetSMSJobJobID                              FieldID = 0x51dbb60cca90ffd8
-	FieldStatsGetMessagePublicForwardsLimit                 FieldID = 0xc2d6e52b5de6159f
-	FieldStatsGetMessagePublicForwardsMsgID                 FieldID = 0xf1580e896b6770c0
-	FieldStatsGetMessagePublicForwardsOffset                FieldID = 0x194cfca1ce2d8f4b
-	FieldStatsGetMessageStatsMsgID                          FieldID = 0xbf97ceff7b8b881e
-	FieldStatsGetPollStatsMsgID                             FieldID = 0x28811d2fd9b06f0b
-	FieldStatsGetStoryPublicForwardsID                      FieldID = 0xbfb92a247350caa4
-	FieldStatsGetStoryPublicForwardsLimit                   FieldID = 0x28c4b7cc224e771b
-	FieldStatsGetStoryPublicForwardsOffset                  FieldID = 0xe71040123fb78b74
-	FieldStatsGetStoryStatsID                               FieldID = 0xc302ec33e1cb6ab0
-	FieldStatsLoadAsyncGraphToken                           FieldID = 0xd092a8411f14facc
-	FieldStickersChangeStickerEmoji                         FieldID = 0x7c971f5ebb3a1f62
-	FieldStickersChangeStickerKeywords                      FieldID = 0xba4b82f0fde5c307
-	FieldStickersChangeStickerPositionPosition              FieldID = 0xcd7f30177dc737c7
-	FieldStickersCheckShortNameShortName                    FieldID = 0xa64a1ebe50b8a66c
-	FieldStickersCreateStickerSetShortName                  FieldID = 0x6775a8294da6ae15
-	FieldStickersCreateStickerSetSoftware                   FieldID = 0x4cb0210b689bf26e
-	FieldStickersCreateStickerSetStickers                   FieldID = 0x92e455ae87b57ba1
-	FieldStickersCreateStickerSetTitle                      FieldID = 0x5560d56d2ebbcc33
-	FieldStickersRenameStickerSetTitle                      FieldID = 0xd8388e4372126ee6
-	FieldStickersSuggestShortNameTitle                      FieldID = 0xc9056062dfc3b604
-	FieldStoriesCreateAlbumStories                          FieldID = 0xf629aa34a8dbaedf
-	FieldStoriesCreateAlbumTitle                            FieldID = 0xd68e277c6c9f5195
-	FieldStoriesDeleteAlbumAlbumID                          FieldID = 0xcdf7808848c95e23
-	FieldStoriesDeleteStoriesID                             FieldID = 0x004990ce60856657
-	FieldStoriesEditStoryCaption                            FieldID = 0xe49da1825ef4de2b
-	FieldStoriesEditStoryEntities                           FieldID = 0xee20cdfbaaff442f
-	FieldStoriesEditStoryID                                 FieldID = 0xfa9960e2af1292c2
-	FieldStoriesEditStoryMediaAreas                         FieldID = 0xe17d4a14e5ab2bf8
-	FieldStoriesEditStoryPrivacyRules                       FieldID = 0xaf780242d56162a3
-	FieldStoriesExportStoryLinkID                           FieldID = 0xdfb366322b7eccf9
-	FieldStoriesGetAlbumStoriesAlbumID                      FieldID = 0x0c515f9cd7773322
-	FieldStoriesGetAlbumStoriesLimit                        FieldID = 0xf69cc138a959a209
-	FieldStoriesGetAlbumStoriesOffset                       FieldID = 0x368d623da96da060
-	FieldStoriesGetAllStoriesState                          FieldID = 0x384e9e8ab5b73ad0
-	FieldStoriesGetPeerMaxIDsID                             FieldID = 0xd30156876d89860a
-	FieldStoriesGetPinnedStoriesLimit                       FieldID = 0x142877f73a27fbc8
-	FieldStoriesGetPinnedStoriesOffsetID                    FieldID = 0x8bfa37966d8057bf
-	FieldStoriesGetStoriesArchiveLimit                      FieldID = 0xe07982a7699f257d
-	FieldStoriesGetStoriesArchiveOffsetID                   FieldID = 0x03cf498bef61459a
-	FieldStoriesGetStoriesByIDID                            FieldID = 0x641f6cb41125cb10
-	FieldStoriesGetStoriesViewsID                           FieldID = 0x0707ea4f03f8e82e
-	FieldStoriesGetStoryReactionsListID                     FieldID = 0x0e99f223fc243704
-	FieldStoriesGetStoryReactionsListLimit                  FieldID = 0x13aeedfc5bb8db00
-	FieldStoriesGetStoryReactionsListOffset                 FieldID = 0x013f896e7cf2af2f
-	FieldStoriesGetStoryViewsListID                         FieldID = 0xe15b332c0b272ab1
-	FieldStoriesGetStoryViewsListLimit                      FieldID = 0xd15352250ee46174
-	FieldStoriesGetStoryViewsListOffset                     FieldID = 0x11680f9309fd1474
-	FieldStoriesGetStoryViewsListQ                          FieldID = 0x431ecb86a03e73b6
-	FieldStoriesIncrementStoryViewsID                       FieldID = 0x3e2f6c738a912d5c
-	FieldStoriesReadStoriesMaxID                            FieldID = 0x4af74a739c7ad335
-	FieldStoriesReorderAlbumsOrder                          FieldID = 0xbfee98a2d28835da
-	FieldStoriesReportID                                    FieldID = 0xc3ede020be923c11
-	FieldStoriesReportMessage                               FieldID = 0xddf23637656b6aff
-	FieldStoriesReportOption                                FieldID = 0x34cd27ea496462da
-	FieldStoriesSearchPostsHashtag                          FieldID = 0xbd15cdc9dbc0b712
-	FieldStoriesSearchPostsLimit                            FieldID = 0x8cab70e9eb316858
-	FieldStoriesSearchPostsOffset                           FieldID = 0xf48dbc721d434d0b
-	FieldStoriesSendReactionStoryID                         FieldID = 0x68266f2fbec1e801
-	FieldStoriesSendStoryAlbums                             FieldID = 0x415d692180301b03
-	FieldStoriesSendStoryCaption                            FieldID = 0x000578a77dce60e0
-	FieldStoriesSendStoryEntities                           FieldID = 0xeb5eaa8df9bddc05
-	FieldStoriesSendStoryFwdFromStory                       FieldID = 0x1e7e08e83761ba5e
-	FieldStoriesSendStoryMediaAreas                         FieldID = 0xaaaf7fafffaf060c
-	FieldStoriesSendStoryPeriod                             FieldID = 0xc718789f0b1eb2ea
-	FieldStoriesSendStoryPrivacyRules                       FieldID = 0x17734666a583e947
-	FieldStoriesStartLiveCaption                            FieldID = 0x1d94c5625600190f
-	FieldStoriesStartLiveEntities                           FieldID = 0xb6ff500d8e2fbdd4
-	FieldStoriesStartLivePrivacyRules                       FieldID = 0x4750f61063a54ecb
-	FieldStoriesTogglePinnedID                              FieldID = 0xb792cc1a52067534
-	FieldStoriesTogglePinnedToTopID                         FieldID = 0xaf8161597490c35c
-	FieldStoriesUpdateAlbumAddStories                       FieldID = 0x5ddf248bb26ff948
-	FieldStoriesUpdateAlbumAlbumID                          FieldID = 0x9d2138537ba4548f
-	FieldStoriesUpdateAlbumDeleteStories                    FieldID = 0xb87a9050a8de8e58
-	FieldStoriesUpdateAlbumOrder                            FieldID = 0x235bbd8eaa112891
-	FieldStoriesUpdateAlbumTitle                            FieldID = 0xa486ee5d9550fe3c
-	FieldToncenterPerformAPIRequestEndpoint                 FieldID = 0x24f9588f563dc846
-	FieldToncenterPerformAPIRequestPayload                  FieldID = 0x26d51d1e05a55cf2
-	FieldToncenterPerformAPIRequestQuery                    FieldID = 0x8b0d7d01ca9480df
-	FieldUpdatesGetChannelDifferenceLimit                   FieldID = 0x92c196cdd4f29059
-	FieldUpdatesGetChannelDifferencePts                     FieldID = 0x2b85678687f706be
-	FieldUpdatesGetDifferenceDate                           FieldID = 0xcfdac68980e006de
-	FieldUpdatesGetDifferencePts                            FieldID = 0xd753215aee5b69cf
-	FieldUpdatesGetDifferencePtsLimit                       FieldID = 0xda862494f2314458
-	FieldUpdatesGetDifferencePtsTotalLimit                  FieldID = 0x404b6c9d78af4d20
-	FieldUpdatesGetDifferenceQts                            FieldID = 0x24f32ff2c10565bd
-	FieldUpdatesGetDifferenceQtsLimit                       FieldID = 0xb6afcb74743a3fbd
-	FieldUploadGetCDNFileFileToken                          FieldID = 0xaf2300da7b86ac42
-	FieldUploadGetCDNFileLimit                              FieldID = 0xb12f7f518d3677f7
-	FieldUploadGetCDNFileHashesFileToken                    FieldID = 0xf30a4b7e663eabe0
-	FieldUploadGetFileLimit                                 FieldID = 0x1599f5b869ada53b
-	FieldUploadGetWebFileLimit                              FieldID = 0x25bf4a7722f587b8
-	FieldUploadGetWebFileOffset                             FieldID = 0xbea31ad0efc4086d
-	FieldUploadReuploadCDNFileFileToken                     FieldID = 0xd8be231677a7cc4d
-	FieldUploadReuploadCDNFileRequestToken                  FieldID = 0x2e7bc74c84d79331
-	FieldUploadSaveBigFilePartBytes                         FieldID = 0x1955aaf274773661
-	FieldUploadSaveBigFilePartFilePart                      FieldID = 0x62a122e7ea48a29f
-	FieldUploadSaveBigFilePartFileTotalParts                FieldID = 0x34552f779b373760
-	FieldUploadSaveFilePartBytes                            FieldID = 0x4110a8566a7ab3f9
-	FieldUploadSaveFilePartFilePart                         FieldID = 0x91e739a84a15e27d
-	FieldUsersGetRequirementsToContactID                    FieldID = 0x63b5fd62da0a9390
-	FieldUsersGetSavedMusicLimit                            FieldID = 0xf28bf06a95d706ef
-	FieldUsersGetSavedMusicOffset                           FieldID = 0xe0a1dbbf12e2eda1
-	FieldUsersGetSavedMusicByIDDocuments                    FieldID = 0x1e11004fd01de2c4
-	FieldUsersGetUsersID                                    FieldID = 0x6facbb22287aa39f
-	FieldUsersSetSecureValueErrorsErrors                    FieldID = 0xc5b315bcf311f1b5
-	FieldWalletDisableBackupNewPublicKey                    FieldID = 0x74b690877af526d5
-	FieldWalletEnableBackupNewPublicKey                     FieldID = 0x06d14d382694bdaf
-	FieldWalletEnableBackupParts                            FieldID = 0xf49de8e4cd2dd80c
-	FieldWalletFetchEncryptedSecretPhrasePartPublicKey      FieldID = 0x71b276c61e0ce6c3
-	FieldWalletFetchEncryptedSecretPhrasePartToken          FieldID = 0xdafc635db64a4248
-	FieldWalletGetNftsLimit                                 FieldID = 0x4f0b988873ee44ee
-	FieldWalletGetNftsOffset                                FieldID = 0x5561c01276eae32c
-	FieldWalletGetTransactionsLimit                         FieldID = 0xf29b686f591f95ee
-	FieldWalletGetTransactionsOffset                        FieldID = 0xb778c087a0d35fef
-	FieldWalletGetTransactionsByIDsID                       FieldID = 0x6733f0ea3beb3abc
-	FieldWalletGetTransactionsByMsgHashMsgHash              FieldID = 0xafdc4930c3a4e336
-	FieldWalletGetUserAddressesAddresses                    FieldID = 0x9db12f19bb51c48a
-	FieldWalletGetUserAddressesID                           FieldID = 0x95daf5c6a7c424b4
-	FieldWalletSendTransferDataGasless                      FieldID = 0xc4281e6d145db453
-	FieldWalletSendTransferDataNormal                       FieldID = 0xc1ad075438cdc1ee
-	FieldWalletSetCardStickersBgNftAddress                  FieldID = 0x4980f169c9f6c34f
-	FieldWalletSetCardStickersStickers                      FieldID = 0x93072f99292ec03f
-	FieldWalletTonConnectClaimRequestAppRequestID           FieldID = 0x07cb855d555eba8c
-	FieldWalletTonConnectClaimRequestChallengeAnswer        FieldID = 0xa94f7e3912501ef0
-	FieldWalletTonConnectClaimRequestMsgID                  FieldID = 0x35ab040420737772
-	FieldWalletTonConnectCloseSessionBody                   FieldID = 0x3c3f50f37cf8f950
-	FieldWalletTonConnectCreateSessionDappClientID          FieldID = 0xf42988ec4c6f8da7
-	FieldWalletTonConnectCreateSessionManifestURL           FieldID = 0xbc7da5f715cc276d
-	FieldWalletTonConnectGetPendingDappClientID             FieldID = 0x84fa502ad90f3d84
-	FieldWalletTonConnectRegisterKeyClientID                FieldID = 0x378baf07e3fdf08f
-	FieldWalletTonConnectSubmitConnectResultBody            FieldID = 0x083c23319ee42571
-	FieldWalletTonConnectSubmitConnectResultChallengeAnswer FieldID = 0xc911e99478010ef4
-	FieldWalletTonConnectSubmitConnectResultTraceID         FieldID = 0xbbed73a77ae34e5a
-	FieldWalletTonConnectSubmitResponseBody                 FieldID = 0x5774a2fd2dbb0742
-	FieldWalletTonConnectSubmitResponseMsgID                FieldID = 0xf6610346269814bb
-	FieldWalletTonConnectSubmitResponseTraceID              FieldID = 0xf245609f31b5525d
+	FieldAccountAcceptAuthorizationPublicKey                 FieldID = 0xa1e494f5f65dd3c6
+	FieldAccountAcceptAuthorizationScope                     FieldID = 0xa641c67fb94fc184
+	FieldAccountAcceptAuthorizationValueHashes               FieldID = 0x8e47a1597330929e
+	FieldAccountChangePhonePhoneCode                         FieldID = 0x50b9cfad2d932d48
+	FieldAccountChangePhonePhoneCodeHash                     FieldID = 0x2eb0934177f6d4f5
+	FieldAccountChangePhonePhoneNumber                       FieldID = 0xa3e9b460710fb7d2
+	FieldAccountCheckUsernameUsername                        FieldID = 0x2fc9443a98ba59d5
+	FieldAccountConfirmPasswordEmailCode                     FieldID = 0xbd679167d5a24893
+	FieldAccountConfirmPhonePhoneCode                        FieldID = 0xf9e7bd43d2e17674
+	FieldAccountConfirmPhonePhoneCodeHash                    FieldID = 0xbd817ba4ac546028
+	FieldAccountConfirmSimBindPhoneCode                      FieldID = 0x1cecfa618cd865ff
+	FieldAccountConfirmSimBindPhoneCodeHash                  FieldID = 0xaa177ad046f4e25d
+	FieldAccountConfirmSimBindNativeNonce                    FieldID = 0xff5a1e9eaefdec4a
+	FieldAccountConfirmSimBindOutboundToken                  FieldID = 0x6a128e36b6f8c2de
+	FieldAccountCreateThemeSettings                          FieldID = 0xd296a827a6b5292e
+	FieldAccountCreateThemeSlug                              FieldID = 0x3d935e9c93599fc4
+	FieldAccountCreateThemeTitle                             FieldID = 0xc7cfb2edd45ef6ad
+	FieldAccountDeleteAccountReason                          FieldID = 0x837f215748cda859
+	FieldAccountDeleteBusinessChatLinkSlug                   FieldID = 0x82cbbfd98c6d63c7
+	FieldAccountDeletePasskeyID                              FieldID = 0x5b1ffc072f6edd28
+	FieldAccountDeleteSecureValueTypes                       FieldID = 0x73299a921e094dc3
+	FieldAccountEditBusinessChatLinkSlug                     FieldID = 0x89957b1eb8344622
+	FieldAccountGetAuthorizationFormPublicKey                FieldID = 0x640fe2a70bb70d13
+	FieldAccountGetAuthorizationFormScope                    FieldID = 0x7dd0b0f97a983a76
+	FieldAccountGetBotBusinessConnectionConnectionID         FieldID = 0xf3f3dcb8b04d0f6f
+	FieldAccountGetMultiWallPapersWallpapers                 FieldID = 0xd14460179dd411ce
+	FieldAccountGetSecureValueTypes                          FieldID = 0x433d2994fd0ed51c
+	FieldAccountGetThemeFormat                               FieldID = 0x08af962f729564af
+	FieldAccountGetThemesFormat                              FieldID = 0x7917b7ba8fddd76c
+	FieldAccountGetTmpPasswordPeriod                         FieldID = 0x1b2c96b293c8a9ed
+	FieldAccountGetUniqueGiftChatThemesLimit                 FieldID = 0x5accbbe858d41ec6
+	FieldAccountGetUniqueGiftChatThemesOffset                FieldID = 0x943f25bf19f4dc67
+	FieldAccountInstallThemeFormat                           FieldID = 0xc04b3e4db77f85ec
+	FieldAccountInvalidateSignInCodesCodes                   FieldID = 0x338f96d5fbd05858
+	FieldAccountRegisterDeviceOtherUIDs                      FieldID = 0x373bf93bd40e1854
+	FieldAccountRegisterDeviceSecret                         FieldID = 0x905cd8e507a6f3b8
+	FieldAccountRegisterDeviceToken                          FieldID = 0x12ce5d9d853964f5
+	FieldAccountRegisterDeviceTokenType                      FieldID = 0x16c690468d6c45c8
+	FieldAccountReorderUsernamesOrder                        FieldID = 0xddfae040b265bd54
+	FieldAccountReportPeerMessage                            FieldID = 0x17f92aebee5401c8
+	FieldAccountReportProfilePhotoMessage                    FieldID = 0x97de70f568edfebd
+	FieldAccountReportSimBindDiagnosticsEvents               FieldID = 0xed78e5af14eb2500
+	FieldAccountResolveBusinessChatLinkSlug                  FieldID = 0x943580f56bdc3492
+	FieldAccountSendChangePhoneCodePhoneNumber               FieldID = 0x3c9b20443ac324e9
+	FieldAccountSendConfirmPhoneCodeHash                     FieldID = 0x1d270bf83d69d83d
+	FieldAccountSendVerifyEmailCodeEmail                     FieldID = 0xe6617f3ede7e9c12
+	FieldAccountSendVerifyPhoneCodePhoneNumber               FieldID = 0x1beb47abfd638e12
+	FieldAccountSetAuthorizationTTLAuthorizationTTLDays      FieldID = 0xf2e72886deeaffbe
+	FieldAccountSetPrivacyRules                              FieldID = 0xa33af3949ec3a703
+	FieldAccountToggleUsernameUsername                       FieldID = 0xb7e6a9fec7ee49e3
+	FieldAccountToggleWebBrowserSettingsExceptionURL         FieldID = 0xe9cbd023d4a6dd1d
+	FieldAccountUnregisterDeviceOtherUIDs                    FieldID = 0xf56f156d9998983a
+	FieldAccountUnregisterDeviceToken                        FieldID = 0xd5840fdf2e6f4f1f
+	FieldAccountUnregisterDeviceTokenType                    FieldID = 0x8289bc9889205797
+	FieldAccountUpdateBusinessLocationAddress                FieldID = 0xbc67c5f2254c960f
+	FieldAccountUpdateDeviceLockedPeriod                     FieldID = 0x3faa38f6ab7c16fb
+	FieldAccountUpdateProfileAbout                           FieldID = 0x29320a002b8111d7
+	FieldAccountUpdateProfileFirstName                       FieldID = 0xcb61161afe879329
+	FieldAccountUpdateProfileLastName                        FieldID = 0x56456623d7db2855
+	FieldAccountUpdateThemeFormat                            FieldID = 0xbd6a10c00f73f861
+	FieldAccountUpdateThemeSettings                          FieldID = 0x9e6857c85a9d02b3
+	FieldAccountUpdateThemeSlug                              FieldID = 0x44add2ded3725ed0
+	FieldAccountUpdateThemeTitle                             FieldID = 0x3ba745ec4904462b
+	FieldAccountUpdateUsernameUsername                       FieldID = 0x7356a82de2007b37
+	FieldAccountUploadRingtoneFileName                       FieldID = 0x4e5cba52eb8548e5
+	FieldAccountUploadRingtoneMimeType                       FieldID = 0xc02aaed2133f4785
+	FieldAccountUploadThemeFileName                          FieldID = 0x8a185e7defd9c36f
+	FieldAccountUploadThemeMimeType                          FieldID = 0x7fe38b81d6a57987
+	FieldAccountUploadWallPaperMimeType                      FieldID = 0x9f743ef5bd29ef95
+	FieldAccountVerifyPhonePhoneCode                         FieldID = 0x58c2f631c57aa961
+	FieldAccountVerifyPhonePhoneCodeHash                     FieldID = 0xafc67422de67fd55
+	FieldAccountVerifyPhonePhoneNumber                       FieldID = 0x9ab52f072aa637f8
+	FieldAgentConnectKey                                     FieldID = 0x001a7f7f2bc7f437
+	FieldAgentConnectProvider                                FieldID = 0x299bd102c69bc852
+	FieldAgentDisconnectProvider                             FieldID = 0xc8a837d6beeeee8c
+	FieldAgentGetModelsLimit                                 FieldID = 0x2e4be94d7932b574
+	FieldAgentGetModelsOffset                                FieldID = 0xe55d5b5021f578e5
+	FieldAgentGetModelsProvider                              FieldID = 0x23c33150ef3ca846
+	FieldAgentGetModelsQuery                                 FieldID = 0xfdd2b79b72e42be3
+	FieldAgentSetActiveProviderProvider                      FieldID = 0xc0b25024878be757
+	FieldAgentSetEffortEffort                                FieldID = 0xed6e5c3c3089f6b7
+	FieldAgentSetModelModel                                  FieldID = 0xa776eb520d47c346
+	FieldAicomposeCreateTonePrompt                           FieldID = 0x118bc512f023ac0a
+	FieldAicomposeCreateToneTitle                            FieldID = 0x2d9daeaf268b4ef3
+	FieldAicomposeGetToneExampleNum                          FieldID = 0x1de08b79e100eb38
+	FieldAicomposeUpdateTonePrompt                           FieldID = 0x265b8f93ae1a5c65
+	FieldAicomposeUpdateToneTitle                            FieldID = 0x7159be1c58d6b7f9
+	FieldAuthAcceptLoginTokenToken                           FieldID = 0x49c531dc386949ac
+	FieldAuthBindTempAuthKeyEncryptedMessage                 FieldID = 0x4445338572b29faf
+	FieldAuthBindTempAuthKeyExpiresAt                        FieldID = 0x6b27f4a3e1958d93
+	FieldAuthCancelCodePhoneCodeHash                         FieldID = 0x4f94ee211c671100
+	FieldAuthCancelCodePhoneNumber                           FieldID = 0x0957a0ac54484a5d
+	FieldAuthCancelWebTokenAuthorizationWebAuthToken         FieldID = 0x156105df79e05f67
+	FieldAuthCheckPaidAuthPhoneCodeHash                      FieldID = 0xb836256b9f022d00
+	FieldAuthCheckPaidAuthPhoneNumber                        FieldID = 0x9c35d92fdd6d86af
+	FieldAuthCheckRecoveryPasswordCode                       FieldID = 0x06f3c11bada7982e
+	FieldAuthDropTempAuthKeysExceptAuthKeys                  FieldID = 0x58a6e17538e442ec
+	FieldAuthExportAuthorizationDCID                         FieldID = 0xde1c47548dda4b93
+	FieldAuthExportLoginTokenAPIHash                         FieldID = 0x4c2459429f9b94f1
+	FieldAuthExportLoginTokenAPIID                           FieldID = 0x3d4a28760059b714
+	FieldAuthExportLoginTokenExceptIDs                       FieldID = 0x2df3950ada1c8a7b
+	FieldAuthFinishFirebasePnvLoginGoogleToken               FieldID = 0x783abf4487ea36e9
+	FieldAuthFinishPasskeyLoginFromDCID                      FieldID = 0x489eb3fbd53d65c2
+	FieldAuthFirebasePnvSignUpFirstName                      FieldID = 0x4d01ce8d7ede0dce
+	FieldAuthFirebasePnvSignUpLastName                       FieldID = 0x9f77bbbaa48cf41b
+	FieldAuthImportAuthorizationBytes                        FieldID = 0x2c0e789d4458781b
+	FieldAuthImportBotAuthorizationAPIHash                   FieldID = 0xabc038b10a91193e
+	FieldAuthImportBotAuthorizationAPIID                     FieldID = 0xab2dc07ee222eac5
+	FieldAuthImportBotAuthorizationBotAuthToken              FieldID = 0xb2b313a6035232dc
+	FieldAuthImportBotAuthorizationFlags                     FieldID = 0xed7b148cfbf0718d
+	FieldAuthImportLoginTokenToken                           FieldID = 0x9282553cda4e7b4f
+	FieldAuthImportWebTokenAuthorizationAPIHash              FieldID = 0xca9235bb341f4031
+	FieldAuthImportWebTokenAuthorizationAPIID                FieldID = 0x6258b808d53f5a02
+	FieldAuthImportWebTokenAuthorizationWebAuthToken         FieldID = 0x2f27d917317cf5d3
+	FieldAuthInitFirebasePnvLoginAPIHash                     FieldID = 0xacd63eab310273f9
+	FieldAuthInitFirebasePnvLoginAPIID                       FieldID = 0xb4d39a2aade0cef0
+	FieldAuthInitFirebasePnvLoginExceptIDs                   FieldID = 0x278f665878a598a1
+	FieldAuthInitPasskeyLoginAPIHash                         FieldID = 0xb789b45d0cc57c04
+	FieldAuthInitPasskeyLoginAPIID                           FieldID = 0xba868bdd90158f60
+	FieldAuthRecoverPasswordCode                             FieldID = 0xd46f9b99bf0a94e4
+	FieldAuthReportMissingCodeMnc                            FieldID = 0x4baf2623ac6a98b5
+	FieldAuthReportMissingCodePhoneCodeHash                  FieldID = 0xc102b0e25a366c20
+	FieldAuthReportMissingCodePhoneNumber                    FieldID = 0xa7ce41350833e1fb
+	FieldAuthRequestFirebaseSMSIosPushSecret                 FieldID = 0x7002970fafb45d61
+	FieldAuthRequestFirebaseSMSPhoneCodeHash                 FieldID = 0x687a8f83880727de
+	FieldAuthRequestFirebaseSMSPhoneNumber                   FieldID = 0xb72feed79535a881
+	FieldAuthRequestFirebaseSMSPlayIntegrityToken            FieldID = 0x90178b5a0c8948f7
+	FieldAuthRequestFirebaseSMSSafetyNetToken                FieldID = 0x5835af4e2447c49a
+	FieldAuthResendCodePhoneCodeHash                         FieldID = 0x530f57591deb8242
+	FieldAuthResendCodePhoneNumber                           FieldID = 0x9656c29d74223b25
+	FieldAuthResendCodeReason                                FieldID = 0x585d821fdbc635af
+	FieldAuthResetLoginEmailPhoneCodeHash                    FieldID = 0x71c87b3e2f8c509e
+	FieldAuthResetLoginEmailPhoneNumber                      FieldID = 0x24ed9b37a683a0e0
+	FieldAuthSendCodeAPIHash                                 FieldID = 0xd4f63351caf2673b
+	FieldAuthSendCodeAPIID                                   FieldID = 0xb7ed37f503e9517d
+	FieldAuthSendCodePhoneNumber                             FieldID = 0x438cd7f53d28b776
+	FieldAuthSignInPhoneCode                                 FieldID = 0xad3d3104c187f91a
+	FieldAuthSignInPhoneCodeHash                             FieldID = 0xef7baa1e9fa4561a
+	FieldAuthSignInPhoneNumber                               FieldID = 0x4953687e57f7359a
+	FieldAuthSignUpFirstName                                 FieldID = 0x23509d2d0217ef67
+	FieldAuthSignUpLastName                                  FieldID = 0x70806147de739b2b
+	FieldAuthSignUpPhoneCodeHash                             FieldID = 0xb272e82cc80a551b
+	FieldAuthSignUpPhoneNumber                               FieldID = 0xa1d96a2e61222bcf
+	FieldBotsAddPreviewMediaLangCode                         FieldID = 0x4d0889acae0b48da
+	FieldBotsAddUsernameUsername                             FieldID = 0xf23749e6067c013f
+	FieldBotsCheckDownloadFileParamsFileName                 FieldID = 0x1c9053710965fbd7
+	FieldBotsCheckDownloadFileParamsURL                      FieldID = 0x3ec88e2b4a75edac
+	FieldBotsCheckUsernameUsername                           FieldID = 0x487d7b1fd26c74b7
+	FieldBotsCreateBotName                                   FieldID = 0x5d9781bfdd84f849
+	FieldBotsCreateBotUsername                               FieldID = 0xbfdf19a4a8510c22
+	FieldBotsDeletePreviewMediaLangCode                      FieldID = 0x518a7380c42e5787
+	FieldBotsDeletePreviewMediaMedia                         FieldID = 0x27f57f1efa301b72
+	FieldBotsEditAccessSettingsAddUsers                      FieldID = 0xa90b065d9a3c7c3b
+	FieldBotsEditPreviewMediaLangCode                        FieldID = 0xb62b4b87157d97e0
+	FieldBotsEditProfileWidgetChatDataChatData               FieldID = 0xa15a9b86f2c4c84f
+	FieldBotsEditProfileWidgetDataCacheTime                  FieldID = 0xce117c2f5dc37213
+	FieldBotsEditProfileWidgetDataPublicData                 FieldID = 0x18d7f9f7ea43c343
+	FieldBotsGetBotCommandsLangCode                          FieldID = 0x5a42e019c1289d71
+	FieldBotsGetBotInfoLangCode                              FieldID = 0xb215832596bbe08c
+	FieldBotsGetPopularAppBotsLimit                          FieldID = 0x44c1f3d5baad4df4
+	FieldBotsGetPopularAppBotsOffset                         FieldID = 0x62cf2dc24881ebff
+	FieldBotsGetPreviewInfoLangCode                          FieldID = 0x926c97ffa2162a08
+	FieldBotsGetProfileWidgetQueryAnswerData                 FieldID = 0x6b9ea8c5bfcc2a17
+	FieldBotsGetRequestedWebViewButtonWebappReqID            FieldID = 0xefa48339cd722a7b
+	FieldBotsInvokeWebViewCustomMethodCustomMethod           FieldID = 0x589ad1c171d55b2d
+	FieldBotsRemoveUsernameUsername                          FieldID = 0x747fe710bc7411c5
+	FieldBotsReorderPreviewMediasLangCode                    FieldID = 0xf14d4e2bb017d597
+	FieldBotsReorderPreviewMediasOrder                       FieldID = 0xcbe723ff3c90f77b
+	FieldBotsReorderUsernamesOrder                           FieldID = 0x75368e2c0c37d28d
+	FieldBotsResetBotCommandsLangCode                        FieldID = 0xce0ff1ea83b9e973
+	FieldBotsSendCustomRequestCustomMethod                   FieldID = 0x8f836ea0d6018532
+	FieldBotsSetBotCommandsCommands                          FieldID = 0x6391937868ec39ec
+	FieldBotsSetBotCommandsLangCode                          FieldID = 0xe8903e6ba14c2e41
+	FieldBotsSetBotInfoAbout                                 FieldID = 0x2fde3c425d6d29c9
+	FieldBotsSetBotInfoDescription                           FieldID = 0xdb6189dba8b15197
+	FieldBotsSetBotInfoLangCode                              FieldID = 0x0dc25515309835db
+	FieldBotsSetBotInfoName                                  FieldID = 0x04cbe8942051514c
+	FieldBotsSetBotSettingsCallbackMode                      FieldID = 0x4057f79d1c6043e8
+	FieldBotsSetBotSettingsInlineFeedback                    FieldID = 0x8d488c96501f415a
+	FieldBotsSetBotSettingsInlinePlaceholder                 FieldID = 0xdca57dbe9bd9be70
+	FieldBotsToggleUsernameUsername                          FieldID = 0x2a62c70769809513
+	FieldBotsUpdateStarRefProgramCommissionPermille          FieldID = 0xbf27890b85d0ac56
+	FieldBotsUpdateStarRefProgramDurationMonths              FieldID = 0xc04e7a47cc763cab
+	FieldChannelsCheckSearchPostsFloodQuery                  FieldID = 0x098953ceb5155fdb
+	FieldChannelsCheckUsernameUsername                       FieldID = 0xee61e1a879865b16
+	FieldChannelsCreateChannelAbout                          FieldID = 0x7c85f79211ecf2cb
+	FieldChannelsCreateChannelAddress                        FieldID = 0x048435847417d9df
+	FieldChannelsCreateChannelTitle                          FieldID = 0xd9809632f57a9d3c
+	FieldChannelsCreateChannelTTLPeriod                      FieldID = 0x6b0accfae1aa4ea7
+	FieldChannelsDeleteHistoryMaxID                          FieldID = 0xee8bb4a8aa8e0a08
+	FieldChannelsDeleteMessagesID                            FieldID = 0xf305c539876726f9
+	FieldChannelsEditAdminRank                               FieldID = 0x7124a293eb88e7d3
+	FieldChannelsEditLocationAddress                         FieldID = 0x55eac935eb0ed515
+	FieldChannelsEditTitleTitle                              FieldID = 0xc8832b9d42d5bf72
+	FieldChannelsExportMessageLinkID                         FieldID = 0xcd50361842267d23
+	FieldChannelsGetAdminLogAdmins                           FieldID = 0xc3f6922dc797b4ba
+	FieldChannelsGetAdminLogLimit                            FieldID = 0xc44f72f2751e2856
+	FieldChannelsGetAdminLogQ                                FieldID = 0x10bed23b3dc73b10
+	FieldChannelsGetChannelsID                               FieldID = 0xf2c317c32bc12592
+	FieldChannelsGetLeftChannelsOffset                       FieldID = 0x17d0b4cd42a4a078
+	FieldChannelsGetMessageAuthorID                          FieldID = 0x1c06408d8856def3
+	FieldChannelsGetMessagesID                               FieldID = 0x6161a59d242ef41d
+	FieldChannelsGetParticipantsLimit                        FieldID = 0x92b2e94a3a99ebaf
+	FieldChannelsGetParticipantsOffset                       FieldID = 0xd0b64df5c1db19af
+	FieldChannelsInviteToChannelUsers                        FieldID = 0x08ffc9c9998a11ee
+	FieldChannelsReadHistoryMaxID                            FieldID = 0x68221296a4355632
+	FieldChannelsReadMessageContentsID                       FieldID = 0x5c82506205edbd40
+	FieldChannelsReorderUsernamesOrder                       FieldID = 0x9f50c2fd30c1ead3
+	FieldChannelsReportAntiSpamFalsePositiveMsgID            FieldID = 0x359bc746ec7c8a72
+	FieldChannelsReportSpamID                                FieldID = 0x6eb42a2579c91f66
+	FieldChannelsSearchPostsHashtag                          FieldID = 0xf46fbd659679efbb
+	FieldChannelsSearchPostsLimit                            FieldID = 0x64900c9582e7d5d8
+	FieldChannelsSearchPostsOffsetID                         FieldID = 0x436e7b7d7bfea79f
+	FieldChannelsSearchPostsOffsetRate                       FieldID = 0x6e2bddebedce13f4
+	FieldChannelsSearchPostsQuery                            FieldID = 0xd606f0377458216d
+	FieldChannelsSetBoostsToUnblockRestrictionsBoosts        FieldID = 0x79c5c401f8b656fc
+	FieldChannelsToggleSlowModeSeconds                       FieldID = 0x8f8ca5ca48233dd4
+	FieldChannelsToggleUsernameUsername                      FieldID = 0x8d13c300121a56de
+	FieldChannelsUpdateColorColor                            FieldID = 0xf5d46b7048cbeefc
+	FieldChannelsUpdateUsernameUsername                      FieldID = 0x5eca5e16455930d1
+	FieldChatlistsCheckChatlistInviteSlug                    FieldID = 0xbebd20bf9cba58aa
+	FieldChatlistsDeleteExportedInviteSlug                   FieldID = 0x96893fbd0acf0449
+	FieldChatlistsEditExportedInvitePeers                    FieldID = 0xc5e2ade7afea0b6e
+	FieldChatlistsEditExportedInviteSlug                     FieldID = 0x7648d458520d9827
+	FieldChatlistsEditExportedInviteTitle                    FieldID = 0x17c7f2421e1ed38c
+	FieldChatlistsExportChatlistInvitePeers                  FieldID = 0xfbaf81654fe211b7
+	FieldChatlistsExportChatlistInviteTitle                  FieldID = 0x0de99a46c681099a
+	FieldChatlistsJoinChatlistInvitePeers                    FieldID = 0xbcf81006010f81a9
+	FieldChatlistsJoinChatlistInviteSlug                     FieldID = 0x88b9164f084eb9a7
+	FieldChatlistsJoinChatlistUpdatesPeers                   FieldID = 0xba81b18a49254b9a
+	FieldChatlistsLeaveChatlistPeers                         FieldID = 0x02ad39a016f5afea
+	FieldCommunitiesCreateAbout                              FieldID = 0xbc3dcefae29ba85e
+	FieldCommunitiesCreateTitle                              FieldID = 0xcc83d7aeb84c6eef
+	FieldCommunitiesGetPeerLinkRequestsLimit                 FieldID = 0x1c599a7966661063
+	FieldCommunitiesGetPeerLinkRequestsOffset                FieldID = 0x95f013c753a9e7a7
+	FieldContactsAddContactFirstName                         FieldID = 0xe81f2cabcaafa74c
+	FieldContactsAddContactLastName                          FieldID = 0x87c971653a57fa66
+	FieldContactsAddContactPhone                             FieldID = 0x0faf2a5a1099a54f
+	FieldContactsBlockUntilDate                              FieldID = 0x9618dd01b33668e1
+	FieldContactsBlockFromRepliesMsgID                       FieldID = 0x1127960378b1f5b1
+	FieldContactsDeleteByPhonesPhones                        FieldID = 0xad953a68f2c81426
+	FieldContactsDeleteContactsID                            FieldID = 0x858fe01260e1003e
+	FieldContactsEditCloseFriendsID                          FieldID = 0xd5fc61d6cdafda68
+	FieldContactsGetBlockedLimit                             FieldID = 0x2aa9d4d066d2735d
+	FieldContactsGetBlockedOffset                            FieldID = 0x0235cc8d881fe70c
+	FieldContactsGetLocatedSelfExpires                       FieldID = 0xbc325f3bf9362ec6
+	FieldContactsGetSponsoredPeersQ                          FieldID = 0xa4e4d92c25a7d5dd
+	FieldContactsGetTopPeersLimit                            FieldID = 0xb6cfe110d53f8e76
+	FieldContactsGetTopPeersOffset                           FieldID = 0x63b111fda380ff40
+	FieldContactsImportContactTokenToken                     FieldID = 0xa77dc942bb027efa
+	FieldContactsImportContactsContacts                      FieldID = 0x643b96faf4176e10
+	FieldContactsImportNoPaidMessagesTokenToken              FieldID = 0x0524ddc6f5682668
+	FieldContactsResolvePhonePhone                           FieldID = 0x5b5a0fd1f8922df9
+	FieldContactsResolveUsernameReferer                      FieldID = 0x89b74dcbc50f7993
+	FieldContactsResolveUsernameUsername                     FieldID = 0x649ca63f478683ab
+	FieldContactsSearchLimit                                 FieldID = 0x9b136eab45770c97
+	FieldContactsSearchQ                                     FieldID = 0x0f9f220d8ac6e8e7
+	FieldContactsSetBlockedID                                FieldID = 0xf76773a33dd57718
+	FieldContactsSetBlockedLimit                             FieldID = 0x4419f458650e09dc
+	FieldEphemeralDeleteMessageID                            FieldID = 0xeb51069cef207c26
+	FieldEphemeralDeleteWelcomeMessageID                     FieldID = 0x81830eccda8dea64
+	FieldEphemeralEditMessageEntities                        FieldID = 0x1c600299abe039a7
+	FieldEphemeralEditMessageID                              FieldID = 0x99020f5617ad104a
+	FieldEphemeralEditMessageMessage                         FieldID = 0xdcd93ed713caf5fb
+	FieldEphemeralEditMessageTranscriptionTimestamps         FieldID = 0x75b3c1961f59c22f
+	FieldEphemeralGetCallbackAnswerData                      FieldID = 0xe0d44c23429b35b0
+	FieldEphemeralGetCallbackAnswerID                        FieldID = 0xf054bb214e86ba90
+	FieldEphemeralReportMessageID                            FieldID = 0x745cb7daf74a25ce
+	FieldEphemeralReportMessageMessage                       FieldID = 0xe5778dd3d8a90b53
+	FieldEphemeralReportMessageOption                        FieldID = 0x84eb32956568813d
+	FieldEphemeralSendMessageEntities                        FieldID = 0x606c4816513ac3c4
+	FieldEphemeralSendMessageMessage                         FieldID = 0x0005d2cd32f2b810
+	FieldEphemeralSendMessageTranscriptionTimestamps         FieldID = 0x085b948992f6300d
+	FieldFeedDislikePostMsgID                                FieldID = 0xd00feecc059e373f
+	FieldFeedGetFeedAddOffset                                FieldID = 0xfed6838f853748dc
+	FieldFeedGetFeedFilterID                                 FieldID = 0xecac12f8a1a80c01
+	FieldFeedGetFeedLimit                                    FieldID = 0xe23d36792bcccef6
+	FieldFeedGetForYouLimit                                  FieldID = 0x5aa2a2e4478b9398
+	FieldFeedGetForYouQuery                                  FieldID = 0xa7b411af757b969d
+	FieldFeedGetHiddenChannelsLimit                          FieldID = 0x00306b97f6c818bf
+	FieldFeedGetHiddenChannelsOffset                         FieldID = 0x288131f7c4e0beb0
+	FieldFeedGetHiddenChannelsQuery                          FieldID = 0xb782675890cdaf62
+	FieldFeedLikePostMsgID                                   FieldID = 0x6f1e8b5d4297363b
+	FieldFeedReadFeedFilterID                                FieldID = 0x3bc705a0e1ecb43b
+	FieldFeedSetForYouSettingsDoNotTranslateLangs            FieldID = 0x84bdb529b0d101f2
+	FieldFeedSetForYouSettingsTranslateToLang                FieldID = 0xab7f50f014d2bfae
+	FieldFeedSetInterestCategoriesCategoryIDs                FieldID = 0x7e1c94c56207e822
+	FieldFeedTranslatePostsPosts                             FieldID = 0x3e01140a8b5c386c
+	FieldFeedTranslatePostsToLang                            FieldID = 0xc528664e32f73e73
+	FieldFoldersEditPeerFoldersFolderPeers                   FieldID = 0xf1273f3966b14af2
+	FieldFragmentAssignUsernameUsername                      FieldID = 0x91cd4fbae47bafd6
+	FieldHelpDismissSuggestionSuggestion                     FieldID = 0x73c907f88cc53464
+	FieldHelpEditUserInfoEntities                            FieldID = 0x3da7e39c1d7abd73
+	FieldHelpEditUserInfoMessage                             FieldID = 0xcb470b6d0c5e1880
+	FieldHelpGetAppConfigHash                                FieldID = 0xb847578f9a5bb192
+	FieldHelpGetAppUpdateSource                              FieldID = 0xb0b9d7ff6bd81588
+	FieldHelpGetCountriesListHash                            FieldID = 0x18d462c8163b23b3
+	FieldHelpGetCountriesListLangCode                        FieldID = 0x6b9534bf15c1e779
+	FieldHelpGetDeepLinkInfoPath                             FieldID = 0xabf5e890fb3ed3d0
+	FieldHelpGetPassportConfigHash                           FieldID = 0xe195a8981e97bac8
+	FieldHelpGetPeerColorsHash                               FieldID = 0x67228dcbd7e210b5
+	FieldHelpGetPeerProfileColorsHash                        FieldID = 0xddb2f85695055c35
+	FieldHelpGetRecentMeURLsReferer                          FieldID = 0x255f1341a61762c4
+	FieldHelpGetTimezonesListHash                            FieldID = 0x7b21820e33b0a730
+	FieldHelpSaveAppLogEvents                                FieldID = 0x928e243d806e39b3
+	FieldHelpSetBotUpdatesStatusMessage                      FieldID = 0xbd31dff60a442d6d
+	FieldHelpSetBotUpdatesStatusPendingUpdatesCount          FieldID = 0xfdc2488585b52946
+	FieldLangpackGetDifferenceFromVersion                    FieldID = 0x2196de3ef3dd1ed2
+	FieldLangpackGetDifferenceLangCode                       FieldID = 0xd77ac26a5333a046
+	FieldLangpackGetDifferenceLangPack                       FieldID = 0xd091982237449448
+	FieldLangpackGetLangPackLangCode                         FieldID = 0x2164ed9fc4ac5061
+	FieldLangpackGetLangPackLangPack                         FieldID = 0xf0dda1638cadf90f
+	FieldLangpackGetLanguageLangCode                         FieldID = 0xbcacbc42e8bcef90
+	FieldLangpackGetLanguageLangPack                         FieldID = 0x2006bba8a5c9b4a4
+	FieldLangpackGetLanguagesLangPack                        FieldID = 0x5dfc7d81676db7b2
+	FieldLangpackGetStringsKeys                              FieldID = 0x43eb8ce229f508d2
+	FieldLangpackGetStringsLangCode                          FieldID = 0x1300b9b7e8a5c741
+	FieldLangpackGetStringsLangPack                          FieldID = 0x80d5b2342987820b
+	FieldMessagesAcceptEncryptionGB                          FieldID = 0x86bb735ebac07849
+	FieldMessagesAcceptURLAuthButtonID                       FieldID = 0x53f8d715680d3b34
+	FieldMessagesAcceptURLAuthMatchCode                      FieldID = 0xe95d30b370dd9f54
+	FieldMessagesAcceptURLAuthMsgID                          FieldID = 0xd266b06930879a47
+	FieldMessagesAcceptURLAuthURL                            FieldID = 0xcd497f29422734d2
+	FieldMessagesAddChatUserFwdLimit                         FieldID = 0xdc27acdcc5bd419c
+	FieldMessagesAddPollAnswerMsgID                          FieldID = 0xb1ffcf1340d46d8b
+	FieldMessagesAppendTodoListList                          FieldID = 0xc0a6443755978b70
+	FieldMessagesAppendTodoListMsgID                         FieldID = 0xdd1b29f7d90f5b08
+	FieldMessagesCheckChatInviteHash                         FieldID = 0x5053d2dde3614bdf
+	FieldMessagesCheckHistoryImportImportHead                FieldID = 0x7a24891f53ecfcef
+	FieldMessagesCheckQuickReplyShortcutShortcut             FieldID = 0x1c7504910d91f6d9
+	FieldMessagesCheckURLAuthMatchCodeMatchCode              FieldID = 0xb35572b6da7a076c
+	FieldMessagesCheckURLAuthMatchCodeURL                    FieldID = 0xed671858471a9541
+	FieldMessagesClickSponsoredMessageRandomID               FieldID = 0x039f8aa7caa142a6
+	FieldMessagesComposeMessageWithAITranslateToLang         FieldID = 0x376698cefea3f326
+	FieldMessagesComposeRichMessageWithAITranslateToLang     FieldID = 0x2be3b956b9539969
+	FieldMessagesCreateChatTitle                             FieldID = 0x44696bf83e2e3b2d
+	FieldMessagesCreateChatTTLPeriod                         FieldID = 0xa7d2c9e921d6aab1
+	FieldMessagesCreateChatUsers                             FieldID = 0xa13bfde8b8a889db
+	FieldMessagesCreateForumTopicIconColor                   FieldID = 0x7dc9034b207609e2
+	FieldMessagesCreateForumTopicTitle                       FieldID = 0xd62603f1f2a0e53c
+	FieldMessagesDeclineURLAuthURL                           FieldID = 0x3009ca5ae9edd4f1
+	FieldMessagesDeleteExportedChatInviteLink                FieldID = 0x696c6510df21bcaf
+	FieldMessagesDeleteFactCheckMsgID                        FieldID = 0x1f920c11d0a245b7
+	FieldMessagesDeleteHistoryMaxDate                        FieldID = 0x1b45aac4ac19cf62
+	FieldMessagesDeleteHistoryMaxID                          FieldID = 0x27c73d67c8dff5c8
+	FieldMessagesDeleteHistoryMinDate                        FieldID = 0xae887cea6b4a9c4d
+	FieldMessagesDeleteMessagesID                            FieldID = 0x28eac6f962afbc42
+	FieldMessagesDeleteParticipantReactionMsgID              FieldID = 0xbe6608f8aa0eb5f9
+	FieldMessagesDeletePollAnswerMsgID                       FieldID = 0x314d806ce0abb5b0
+	FieldMessagesDeletePollAnswerOption                      FieldID = 0x95b04ae482e3ac63
+	FieldMessagesDeleteQuickReplyMessagesID                  FieldID = 0xda62f757aa2c3f77
+	FieldMessagesDeleteQuickReplyMessagesShortcutID          FieldID = 0x013003c03609fa93
+	FieldMessagesDeleteQuickReplyShortcutShortcutID          FieldID = 0x9e11c3599c4884b2
+	FieldMessagesDeleteSavedHistoryMaxDate                   FieldID = 0x90c9536f350279ca
+	FieldMessagesDeleteSavedHistoryMaxID                     FieldID = 0x5e3607704a0a8d54
+	FieldMessagesDeleteSavedHistoryMinDate                   FieldID = 0x698aac2b1a43d16a
+	FieldMessagesDeleteScheduledMessagesID                   FieldID = 0xb32d159caa6a568f
+	FieldMessagesDeleteTopicHistoryTopMsgID                  FieldID = 0xe275c2c2671972d1
+	FieldMessagesDiscardEncryptionChatID                     FieldID = 0x573804b30ddc5ec2
+	FieldMessagesEditChatAboutAbout                          FieldID = 0x6c8843a49b6001a6
+	FieldMessagesEditChatParticipantRankRank                 FieldID = 0xe9ed5edd3a5375ab
+	FieldMessagesEditChatTitleTitle                          FieldID = 0x3fe9851c5bd23951
+	FieldMessagesEditExportedChatInviteExpireDate            FieldID = 0x899a40d8bbf4df58
+	FieldMessagesEditExportedChatInviteLink                  FieldID = 0x3dc877bf56bfdf07
+	FieldMessagesEditExportedChatInviteTitle                 FieldID = 0xac5f8fa5dca62655
+	FieldMessagesEditExportedChatInviteUsageLimit            FieldID = 0x080081534d987af4
+	FieldMessagesEditFactCheckMsgID                          FieldID = 0x8e90a4ede4a7501e
+	FieldMessagesEditForumTopicTitle                         FieldID = 0x2e2c290671e206aa
+	FieldMessagesEditForumTopicTopicID                       FieldID = 0xa0bce325453d3948
+	FieldMessagesEditInlineBotMessageEntities                FieldID = 0x60fa73ef30e97197
+	FieldMessagesEditInlineBotMessageMessage                 FieldID = 0x65408ca2e9c9588f
+	FieldMessagesEditInlineBotMessageTranscriptionTimestamps FieldID = 0xa65fb58061bcc744
+	FieldMessagesEditInlineBotMessageWidgetDataChatData      FieldID = 0xdd47236b7f331dee
+	FieldMessagesEditInlineBotMessageWidgetDataPublicData    FieldID = 0xaf899b593fc737aa
+	FieldMessagesEditMessageEntities                         FieldID = 0xc1b09d5989395602
+	FieldMessagesEditMessageID                               FieldID = 0x4c9b12d63750de0e
+	FieldMessagesEditMessageMessage                          FieldID = 0x1f153866a6887ea2
+	FieldMessagesEditMessageQuickReplyShortcutID             FieldID = 0x49622b90b0c7621c
+	FieldMessagesEditMessageScheduleDate                     FieldID = 0x0d134e9e8abd7b02
+	FieldMessagesEditMessageScheduleRepeatPeriod             FieldID = 0x19792c14fc22d680
+	FieldMessagesEditMessageTranscriptionTimestamps          FieldID = 0x903d9492c72c098f
+	FieldMessagesEditMessageWidgetDataChatData               FieldID = 0x8c69336608c0528e
+	FieldMessagesEditMessageWidgetDataID                     FieldID = 0xaea0afe81b7a59cb
+	FieldMessagesEditMessageWidgetDataPublicData             FieldID = 0x78f3b5bf947c392a
+	FieldMessagesEditQuickReplyShortcutShortcut              FieldID = 0x8e0952aa8185da30
+	FieldMessagesEditQuickReplyShortcutShortcutID            FieldID = 0xa6adc8108d98d006
+	FieldMessagesEditWidgetDataCacheTime                     FieldID = 0xd8b5040f6908fdf8
+	FieldMessagesEditWidgetDataPublicData                    FieldID = 0x8ce30e2e4a26386e
+	FieldMessagesExportChatInviteExpireDate                  FieldID = 0x1b86cbab871a38ff
+	FieldMessagesExportChatInviteTitle                       FieldID = 0x8a69a53150e72b6a
+	FieldMessagesExportChatInviteUsageLimit                  FieldID = 0x35fe16f373cabbfc
+	FieldMessagesForwardMessagesID                           FieldID = 0xafc6a21cbf5fd260
+	FieldMessagesForwardMessagesRandomID                     FieldID = 0x2cb2ee8a64c7cf12
+	FieldMessagesForwardMessagesScheduleDate                 FieldID = 0x545135ad99d52ca0
+	FieldMessagesForwardMessagesScheduleRepeatPeriod         FieldID = 0xe5378f1bda46c70c
+	FieldMessagesForwardMessagesTopMsgID                     FieldID = 0x06306160386647da
+	FieldMessagesForwardMessagesVideoTimestamp               FieldID = 0x9cdaf6e9230a74e0
+	FieldMessagesGetArchivedStickersLimit                    FieldID = 0xc6863f327f36d095
+	FieldMessagesGetAvailableEffectsHash                     FieldID = 0x86f5e19c0e1cabe8
+	FieldMessagesGetAvailableReactionsHash                   FieldID = 0xb389bd3cad0c1c9c
+	FieldMessagesGetBotCallbackAnswerData                    FieldID = 0xd3397b796cb36370
+	FieldMessagesGetBotCallbackAnswerMsgID                   FieldID = 0x38669879969bf12d
+	FieldMessagesGetBotWidgetQueryAnswerData                 FieldID = 0xc7b21dbf45e7b422
+	FieldMessagesGetBotWidgetQueryAnswerMsgID                FieldID = 0x4b045f56336ecf87
+	FieldMessagesGetChatInviteImportersLimit                 FieldID = 0xc79a14a8fa199aba
+	FieldMessagesGetChatInviteImportersLink                  FieldID = 0xebe90816d8ed02fa
+	FieldMessagesGetChatInviteImportersOffsetDate            FieldID = 0xb1a3ecc75b398131
+	FieldMessagesGetChatInviteImportersQ                     FieldID = 0x8823262518e7fd4c
+	FieldMessagesGetChatsID                                  FieldID = 0x9ab79a487343ea95
+	FieldMessagesGetCommonChatsLimit                         FieldID = 0x28eb6adb75bd9540
+	FieldMessagesGetCustomEmojiDocumentsDocumentID           FieldID = 0x6b2750edcac4b853
+	FieldMessagesGetDhConfigRandomLength                     FieldID = 0xcd0e8ed5a653737a
+	FieldMessagesGetDhConfigVersion                          FieldID = 0xca31c22d036b0ff9
+	FieldMessagesGetDialogsFolderID                          FieldID = 0x81fb6769a519200c
+	FieldMessagesGetDialogsLimit                             FieldID = 0x8ce99c889d453daf
+	FieldMessagesGetDialogsOffsetDate                        FieldID = 0x0e2854ffc06ea0b4
+	FieldMessagesGetDialogsOffsetID                          FieldID = 0x9cf8de79ec63d512
+	FieldMessagesGetDiscussionMessageMsgID                   FieldID = 0x9609f6fc9e66232e
+	FieldMessagesGetDocumentByHashMimeType                   FieldID = 0xaabcce447ce9ca47
+	FieldMessagesGetDocumentByHashSHA256                     FieldID = 0x58c0f63fc8a86608
+	FieldMessagesGetEmojiGroupsHash                          FieldID = 0xe04988254ad0c44a
+	FieldMessagesGetEmojiKeywordsLangCode                    FieldID = 0x783cae8d0342afdb
+	FieldMessagesGetEmojiKeywordsDifferenceFromVersion       FieldID = 0x6bae344f17370afe
+	FieldMessagesGetEmojiKeywordsDifferenceLangCode          FieldID = 0x8afce6c84fb8cbdb
+	FieldMessagesGetEmojiKeywordsLanguagesLangCodes          FieldID = 0x4e908d1f7a7b1847
+	FieldMessagesGetEmojiProfilePhotoGroupsHash              FieldID = 0x0c37e5f90145adbb
+	FieldMessagesGetEmojiStatusGroupsHash                    FieldID = 0x2299dcdd1f187a3d
+	FieldMessagesGetEmojiStickerGroupsHash                   FieldID = 0xb565461b5ae3af17
+	FieldMessagesGetEmojiURLLangCode                         FieldID = 0x804a00901db61003
+	FieldMessagesGetExportedChatInviteLink                   FieldID = 0xc656dabdfc063591
+	FieldMessagesGetExportedChatInvitesLimit                 FieldID = 0x6754fa1054d5f6a9
+	FieldMessagesGetExportedChatInvitesOffsetDate            FieldID = 0x6e13464b06eaecdf
+	FieldMessagesGetExportedChatInvitesOffsetLink            FieldID = 0x39408481fba3ec28
+	FieldMessagesGetExtendedMediaID                          FieldID = 0x495248cc4583fdc7
+	FieldMessagesGetFactCheckMsgID                           FieldID = 0xee8002bde2c3a76b
+	FieldMessagesGetForumTopicsLimit                         FieldID = 0xe6987906786f13d2
+	FieldMessagesGetForumTopicsOffsetDate                    FieldID = 0x73a52053aad2daa2
+	FieldMessagesGetForumTopicsOffsetID                      FieldID = 0x8cc0f77a1fea1cd6
+	FieldMessagesGetForumTopicsOffsetTopic                   FieldID = 0x9de882b507c2ed31
+	FieldMessagesGetForumTopicsQ                             FieldID = 0x7b9b49efadd3ae3e
+	FieldMessagesGetForumTopicsByIDTopics                    FieldID = 0xa50128e2c67c567f
+	FieldMessagesGetGameHighScoresID                         FieldID = 0x066cbc63a026412e
+	FieldMessagesGetHistoryAddOffset                         FieldID = 0x352691b2df19f0fc
+	FieldMessagesGetHistoryLimit                             FieldID = 0xa8bf8d7faac6794c
+	FieldMessagesGetHistoryMaxID                             FieldID = 0x3aaec9e395648974
+	FieldMessagesGetHistoryMinID                             FieldID = 0x898d600835fe09c8
+	FieldMessagesGetHistoryOffsetDate                        FieldID = 0xb26b65c40d2eba1c
+	FieldMessagesGetHistoryOffsetID                          FieldID = 0x4281cdbea75728f4
+	FieldMessagesGetInlineBotResultsOffset                   FieldID = 0x10e243103b4b5e9b
+	FieldMessagesGetInlineBotResultsQuery                    FieldID = 0x3358a403a82388fc
+	FieldMessagesGetMessageEditDataID                        FieldID = 0x7d4930dec31d542c
+	FieldMessagesGetMessageReactionsListID                   FieldID = 0xd77ac8ff5709836b
+	FieldMessagesGetMessageReactionsListLimit                FieldID = 0xa6e840a1a96dd483
+	FieldMessagesGetMessageReactionsListOffset               FieldID = 0x6ab318b85736973f
+	FieldMessagesGetMessageReadParticipantsMsgID             FieldID = 0x1d07f797cc5bb850
+	FieldMessagesGetMessagesID                               FieldID = 0xd6afea6c0381a50b
+	FieldMessagesGetMessagesReactionsID                      FieldID = 0xf30cc0e7ae4c6f86
+	FieldMessagesGetMessagesViewsID                          FieldID = 0xabe246af75d2aff5
+	FieldMessagesGetMyStickersLimit                          FieldID = 0x9d2d5b1478a82837
+	FieldMessagesGetOldFeaturedStickersLimit                 FieldID = 0xfbbabc3f15526589
+	FieldMessagesGetOldFeaturedStickersOffset                FieldID = 0x8244829094fa6d01
+	FieldMessagesGetOutboxReadDateMsgID                      FieldID = 0x9adfa4e6d443fa63
+	FieldMessagesGetPeerDialogsPeers                         FieldID = 0x97cf8611d2207c3d
+	FieldMessagesGetPersonalChannelHistoryLimit              FieldID = 0xf08d5ffa715f13dc
+	FieldMessagesGetPersonalChannelHistoryMaxID              FieldID = 0xf035aa2a71c8de60
+	FieldMessagesGetPersonalChannelHistoryMinID              FieldID = 0x5d04a5f77f2e16c7
+	FieldMessagesGetPinnedDialogsFolderID                    FieldID = 0x3aa1f10db4c42ce7
+	FieldMessagesGetPollResultsMsgID                         FieldID = 0x9304a5dda0b2c330
+	FieldMessagesGetPollVotesID                              FieldID = 0xed7130e880b253f8
+	FieldMessagesGetPollVotesLimit                           FieldID = 0xc19367cc78999956
+	FieldMessagesGetPollVotesOffset                          FieldID = 0xfa4a9e209abd7111
+	FieldMessagesGetPollVotesOption                          FieldID = 0x2b8f5647c0203492
+	FieldMessagesGetPreparedInlineMessageID                  FieldID = 0xa9db72c84a54372f
+	FieldMessagesGetQuickReplyMessagesID                     FieldID = 0xc42256761841d434
+	FieldMessagesGetQuickReplyMessagesShortcutID             FieldID = 0x6d464576e0b57c5f
+	FieldMessagesGetRecentLocationsLimit                     FieldID = 0xe4da36d3f3f2f0c7
+	FieldMessagesGetRecentReactionsLimit                     FieldID = 0xf6c2da0968437aba
+	FieldMessagesGetRepliesAddOffset                         FieldID = 0x3412cfb2585076da
+	FieldMessagesGetRepliesLimit                             FieldID = 0xe662ae1c6e30b571
+	FieldMessagesGetRepliesMaxID                             FieldID = 0x5a302789dd128c4e
+	FieldMessagesGetRepliesMinID                             FieldID = 0x616881da92f10a8d
+	FieldMessagesGetRepliesMsgID                             FieldID = 0xf093e85cd675a1c1
+	FieldMessagesGetRepliesOffsetDate                        FieldID = 0x61e526451d0f62b7
+	FieldMessagesGetRepliesOffsetID                          FieldID = 0x038b49d82adab614
+	FieldMessagesGetRichMessageID                            FieldID = 0x1c8ee2d6537e3912
+	FieldMessagesGetSavedDialogsLimit                        FieldID = 0x29390f58b80faf98
+	FieldMessagesGetSavedDialogsOffsetDate                   FieldID = 0xf04869f6a07ee8d7
+	FieldMessagesGetSavedDialogsOffsetID                     FieldID = 0x6f035c108d3adcca
+	FieldMessagesGetSavedDialogsByIDIDs                      FieldID = 0x63c82dcb0648b79f
+	FieldMessagesGetSavedHistoryAddOffset                    FieldID = 0x22e50d34400bd1b4
+	FieldMessagesGetSavedHistoryLimit                        FieldID = 0x35b371d7d17261b5
+	FieldMessagesGetSavedHistoryMaxID                        FieldID = 0x893e5e7790ac5d20
+	FieldMessagesGetSavedHistoryMinID                        FieldID = 0x1ff6c9efbb396c54
+	FieldMessagesGetSavedHistoryOffsetDate                   FieldID = 0xf62280570c6c681b
+	FieldMessagesGetSavedHistoryOffsetID                     FieldID = 0xef1cfdc1f1304972
+	FieldMessagesGetScheduledMessagesID                      FieldID = 0xaf4f12f40206bd4e
+	FieldMessagesGetSearchCountersFilters                    FieldID = 0xcab0cc32a604adf6
+	FieldMessagesGetSearchCountersTopMsgID                   FieldID = 0x44b5802c3c05c2e2
+	FieldMessagesGetSearchResultsCalendarOffsetDate          FieldID = 0x30ecba5b4fca0783
+	FieldMessagesGetSearchResultsCalendarOffsetID            FieldID = 0x404eebd4c1ee93c5
+	FieldMessagesGetSearchResultsPositionsLimit              FieldID = 0x1801b352ed30bcf4
+	FieldMessagesGetSearchResultsPositionsOffsetID           FieldID = 0x6933e7427f47594d
+	FieldMessagesGetShareThemeBackdropsHash                  FieldID = 0xc1c3f3ea813b450a
+	FieldMessagesGetSponsoredMessagesMsgID                   FieldID = 0x43ffc7065b04e564
+	FieldMessagesGetStickerSetHash                           FieldID = 0x22293b5ced2ba7eb
+	FieldMessagesGetStickersEmoticon                         FieldID = 0x34780da61d43a51d
+	FieldMessagesGetTopReactionsLimit                        FieldID = 0x284d42e85d586472
+	FieldMessagesGetTranscriptionModelsVersion               FieldID = 0x4ab2270724e2d0b9
+	FieldMessagesGetUnreadMentionsAddOffset                  FieldID = 0x41ffde00ec90050e
+	FieldMessagesGetUnreadMentionsLimit                      FieldID = 0x9dbcff31ec945a72
+	FieldMessagesGetUnreadMentionsMaxID                      FieldID = 0x68a577d053d1aca4
+	FieldMessagesGetUnreadMentionsMinID                      FieldID = 0x21bde48568d95208
+	FieldMessagesGetUnreadMentionsOffsetID                   FieldID = 0x569a1fc07f594272
+	FieldMessagesGetUnreadMentionsTopMsgID                   FieldID = 0xeb14b895a9095a40
+	FieldMessagesGetUnreadPollVotesAddOffset                 FieldID = 0x328501cfb5946060
+	FieldMessagesGetUnreadPollVotesLimit                     FieldID = 0xf67c08fcb8c13ed3
+	FieldMessagesGetUnreadPollVotesMaxID                     FieldID = 0x18fa1d9e88edd8a7
+	FieldMessagesGetUnreadPollVotesMinID                     FieldID = 0x0ccac193eedbbdba
+	FieldMessagesGetUnreadPollVotesOffsetID                  FieldID = 0x692c1070b862d68b
+	FieldMessagesGetUnreadPollVotesTopMsgID                  FieldID = 0xd10ddb12834b1e5b
+	FieldMessagesGetUnreadReactionsAddOffset                 FieldID = 0x8dcf3efbf0624fc8
+	FieldMessagesGetUnreadReactionsLimit                     FieldID = 0x9cdd374de26e5385
+	FieldMessagesGetUnreadReactionsMaxID                     FieldID = 0xa821635a0cfc71af
+	FieldMessagesGetUnreadReactionsMinID                     FieldID = 0xc93988ddc1b6dd55
+	FieldMessagesGetUnreadReactionsOffsetID                  FieldID = 0x34f82ef350869355
+	FieldMessagesGetUnreadReactionsTopMsgID                  FieldID = 0x4e97004e780c9b85
+	FieldMessagesGetVoipModelsVersion                        FieldID = 0xcbba9b783854c077
+	FieldMessagesGetWebPageHash                              FieldID = 0xacfe25954e67dd56
+	FieldMessagesGetWebPageURL                               FieldID = 0xcdd8b6a66da0fe64
+	FieldMessagesGetWebPagePreviewEntities                   FieldID = 0xd76f5fd57a1031e6
+	FieldMessagesGetWebPagePreviewMessage                    FieldID = 0xd3d17b911b35101c
+	FieldMessagesGetWidgetPublicDataMsgID                    FieldID = 0x075dfda687b1cd99
+	FieldMessagesHideAllChatJoinRequestsLink                 FieldID = 0x9be73ec694613296
+	FieldMessagesImportChatInviteHash                        FieldID = 0xdce07a83fa8aa786
+	FieldMessagesInitHistoryImportMediaCount                 FieldID = 0x314a787d873ef469
+	FieldMessagesInviteUsersToBotUsers                       FieldID = 0x42e9ee31d1b37e95
+	FieldMessagesRateTranscribedAudioMsgID                   FieldID = 0x6ebbfa3ff06655ab
+	FieldMessagesReadDiscussionMsgID                         FieldID = 0xaf335e04c3c6fa85
+	FieldMessagesReadDiscussionReadMaxID                     FieldID = 0x7789eaf9fb008af5
+	FieldMessagesReadEncryptedHistoryMaxDate                 FieldID = 0x0adfa3586bbbabb3
+	FieldMessagesReadFeaturedStickersID                      FieldID = 0x163947735a9e2eae
+	FieldMessagesReadHistoryMaxID                            FieldID = 0x010bce4c26db35c4
+	FieldMessagesReadMentionsTopMsgID                        FieldID = 0x976f89dbb95b958d
+	FieldMessagesReadMessageContentsID                       FieldID = 0x57b8df9ebfae89d5
+	FieldMessagesReadPollVotesTopMsgID                       FieldID = 0xd4acfa87358c2f66
+	FieldMessagesReadReactionsTopMsgID                       FieldID = 0x56613c0605749bac
+	FieldMessagesReadSavedHistoryMaxID                       FieldID = 0xb1d5cfab12ff32b4
+	FieldMessagesReceivedMessagesMaxID                       FieldID = 0xf6a50945c4446be4
+	FieldMessagesReceivedQueueMaxQts                         FieldID = 0x66e06f2d8556bdbc
+	FieldMessagesReorderPinnedDialogsFolderID                FieldID = 0x00e70f7846078b07
+	FieldMessagesReorderPinnedDialogsOrder                   FieldID = 0xe4c338c4c7d89976
+	FieldMessagesReorderPinnedForumTopicsOrder               FieldID = 0x944d6f19e3d95c21
+	FieldMessagesReorderPinnedSavedDialogsOrder              FieldID = 0x2a5c4068742fa581
+	FieldMessagesReorderQuickRepliesOrder                    FieldID = 0xca2533fe0901efec
+	FieldMessagesReorderStickerSetsOrder                     FieldID = 0x29f66eeaafab75d4
+	FieldMessagesReportID                                    FieldID = 0x8591eacb2bd37325
+	FieldMessagesReportMessage                               FieldID = 0x1b21f5a4aa96b474
+	FieldMessagesReportOption                                FieldID = 0x33f204eb25910fd8
+	FieldMessagesReportFeedEventsEvents                      FieldID = 0x79bae6345e3d6968
+	FieldMessagesReportMessagesDeliveryID                    FieldID = 0x0cac5dcb55e974c2
+	FieldMessagesReportMusicListenListenedDuration           FieldID = 0x4c85f729f610ae44
+	FieldMessagesReportReactionID                            FieldID = 0x5449f6735166c171
+	FieldMessagesReportReadMetricsMetrics                    FieldID = 0x0d4882cc1a995301
+	FieldMessagesReportSponsoredMessageOption                FieldID = 0xb1d3c526521d0f98
+	FieldMessagesReportSponsoredMessageRandomID              FieldID = 0x1c5e0ad98e234dc1
+	FieldMessagesRequestAppWebViewPlatform                   FieldID = 0xfff141f0d70b62ac
+	FieldMessagesRequestAppWebViewStartParam                 FieldID = 0x2055e5576268e563
+	FieldMessagesRequestChatJoinWebViewPlatform              FieldID = 0x0995831b69199d3a
+	FieldMessagesRequestEncryptionGA                         FieldID = 0x5ba6edd725c38d5e
+	FieldMessagesRequestEncryptionRandomID                   FieldID = 0x0fced8f8ee4268d0
+	FieldMessagesRequestMainWebViewPlatform                  FieldID = 0xbb0c8552d9eaaa5a
+	FieldMessagesRequestMainWebViewStartParam                FieldID = 0xbe9bd8de9a4ff4c4
+	FieldMessagesRequestSimpleWebViewPlatform                FieldID = 0xc9d6d2050c72eab8
+	FieldMessagesRequestSimpleWebViewStartParam              FieldID = 0x6d241b82f8bd3883
+	FieldMessagesRequestSimpleWebViewURL                     FieldID = 0xb53c8c2e9b00c921
+	FieldMessagesRequestURLAuthButtonID                      FieldID = 0x3ef237fce929618c
+	FieldMessagesRequestURLAuthInAppOrigin                   FieldID = 0xb91c3434bd59e6f2
+	FieldMessagesRequestURLAuthMsgID                         FieldID = 0xf526e4fb50f421ac
+	FieldMessagesRequestURLAuthURL                           FieldID = 0x7d0b9d8fc6e1e4c9
+	FieldMessagesRequestWebViewPlatform                      FieldID = 0xc46d3ab57f4fdb89
+	FieldMessagesRequestWebViewStartParam                    FieldID = 0x142fdd65ab868383
+	FieldMessagesRequestWebViewURL                           FieldID = 0xa2072e716eb43702
+	FieldMessagesSaveDraftEntities                           FieldID = 0x1a1a9c9c99f5a37c
+	FieldMessagesSaveDraftMessage                            FieldID = 0x9e9692810bc77aeb
+	FieldMessagesSavePreparedInlineMessagePeerTypes          FieldID = 0x3a15ffeb00abaf8d
+	FieldMessagesSearchAddOffset                             FieldID = 0x4dafc5bb38a25570
+	FieldMessagesSearchLimit                                 FieldID = 0x1a55841b689e82e7
+	FieldMessagesSearchMaxDate                               FieldID = 0x98229fc2a85dc8ef
+	FieldMessagesSearchMaxID                                 FieldID = 0xd0130347ddce3704
+	FieldMessagesSearchMinDate                               FieldID = 0xf84c60507a5baf96
+	FieldMessagesSearchMinID                                 FieldID = 0x76dd0bb145644f91
+	FieldMessagesSearchOffsetID                              FieldID = 0x354378906d2f25e3
+	FieldMessagesSearchQ                                     FieldID = 0x83a18e776703ee32
+	FieldMessagesSearchSavedReaction                         FieldID = 0xc08613f4af46301d
+	FieldMessagesSearchTopMsgID                              FieldID = 0x6e0ec5e6411d355b
+	FieldMessagesSearchCustomEmojiEmoticon                   FieldID = 0xfc1e7f1ab263a96c
+	FieldMessagesSearchEmojiStickerSetsQ                     FieldID = 0x98759733a89dd7fa
+	FieldMessagesSearchGlobalFolderID                        FieldID = 0xa37915f0089f37ec
+	FieldMessagesSearchGlobalLimit                           FieldID = 0x8f3ceae18c3dc9b1
+	FieldMessagesSearchGlobalMaxDate                         FieldID = 0x73916fe7a3c860b2
+	FieldMessagesSearchGlobalMinDate                         FieldID = 0xe37e32841145945e
+	FieldMessagesSearchGlobalOffsetID                        FieldID = 0x23425a0966bd3e4f
+	FieldMessagesSearchGlobalOffsetRate                      FieldID = 0xb80e8cd816eb6e53
+	FieldMessagesSearchGlobalQ                               FieldID = 0x0b9130004ed1de85
+	FieldMessagesSearchSentMediaLimit                        FieldID = 0xbca0f41fd304c21d
+	FieldMessagesSearchSentMediaQ                            FieldID = 0xceeeee11053fd175
+	FieldMessagesSearchStickerSetsQ                          FieldID = 0x94f7f917284594f0
+	FieldMessagesSearchStickersEmoticon                      FieldID = 0x4d53776c9cb22a7a
+	FieldMessagesSearchStickersLangCode                      FieldID = 0x80b45f9c92d406c1
+	FieldMessagesSearchStickersLimit                         FieldID = 0x6d743a5b0b752ddc
+	FieldMessagesSearchStickersOffset                        FieldID = 0xae0124714b045fcc
+	FieldMessagesSearchStickersQ                             FieldID = 0x2f4c7fe14fcb5a1d
+	FieldMessagesSendBotRequestedPeerButtonID                FieldID = 0x70fcc32a0c7b7195
+	FieldMessagesSendBotRequestedPeerMsgID                   FieldID = 0xde5f27e4c57fdc6d
+	FieldMessagesSendBotRequestedPeerRequestedPeers          FieldID = 0xf9aaf4eeea0cc0a3
+	FieldMessagesSendBotRequestedPeerWebappReqID             FieldID = 0x4eec5ee842d6bdf0
+	FieldMessagesSendEncryptedData                           FieldID = 0xd138f13b6e7fdca0
+	FieldMessagesSendEncryptedFileData                       FieldID = 0x7373fb516a9a18d5
+	FieldMessagesSendEncryptedServiceData                    FieldID = 0x5cba262fcbaf880a
+	FieldMessagesSendInlineBotResultID                       FieldID = 0x627c3e0b83fa316f
+	FieldMessagesSendInlineBotResultScheduleDate             FieldID = 0xa9a68fed8c5a5968
+	FieldMessagesSendMediaEntities                           FieldID = 0x0394a2947817e383
+	FieldMessagesSendMediaMessage                            FieldID = 0x02c62c7cc111938d
+	FieldMessagesSendMediaScheduleDate                       FieldID = 0xe0ef5ed31c55d482
+	FieldMessagesSendMediaScheduleRepeatPeriod               FieldID = 0x0e2f3923bebb8df4
+	FieldMessagesSendMediaTranscriptionTimestamps            FieldID = 0x347ee4f8995b55ee
+	FieldMessagesSendMessageEntities                         FieldID = 0xa31da82e1f9de4fd
+	FieldMessagesSendMessageMessage                          FieldID = 0x50cfb781b8adefae
+	FieldMessagesSendMessageScheduleDate                     FieldID = 0x38bf36914088a7e7
+	FieldMessagesSendMessageScheduleRepeatPeriod             FieldID = 0xc93b641b0d14fed2
+	FieldMessagesSendMultiMediaMultiMedia                    FieldID = 0x312b016031c957c7
+	FieldMessagesSendMultiMediaScheduleDate                  FieldID = 0xacc11f8dcf2e4a38
+	FieldMessagesSendPaidReactionCount                       FieldID = 0x3dbf7fca6f115920
+	FieldMessagesSendPaidReactionMsgID                       FieldID = 0x4552192deadc92c0
+	FieldMessagesSendQuickReplyMessagesID                    FieldID = 0x1801eba9a6433c01
+	FieldMessagesSendQuickReplyMessagesRandomID              FieldID = 0x73e05fdb3ef9a21d
+	FieldMessagesSendQuickReplyMessagesShortcutID            FieldID = 0xb3764f0bd37d46a5
+	FieldMessagesSendReactionMsgID                           FieldID = 0x9d7b579b09966c13
+	FieldMessagesSendReactionReaction                        FieldID = 0xcc98cdd582dd9cae
+	FieldMessagesSendScheduledMessagesID                     FieldID = 0x60bc95848df8e076
+	FieldMessagesSendVoteMsgID                               FieldID = 0x5ec33466ef58f602
+	FieldMessagesSendVoteOptions                             FieldID = 0x93e862da6c93a59e
+	FieldMessagesSendWebViewDataButtonText                   FieldID = 0xe7626d1aa459e066
+	FieldMessagesSendWebViewDataData                         FieldID = 0x53020c705fdda059
+	FieldMessagesSendWebViewResultMessageBotQueryID          FieldID = 0x02e5dd9008c0b2d4
+	FieldMessagesSetBotCallbackAnswerCacheTime               FieldID = 0x850b8e30069409b9
+	FieldMessagesSetBotCallbackAnswerMessage                 FieldID = 0xdfc43c41260dc6ec
+	FieldMessagesSetBotCallbackAnswerURL                     FieldID = 0xb860b56389285201
+	FieldMessagesSetBotPrecheckoutResultsError               FieldID = 0xef847b75166b5f47
+	FieldMessagesSetBotShippingResultsError                  FieldID = 0xa5741be059146e03
+	FieldMessagesSetBotShippingResultsShippingOptions        FieldID = 0x7af9457aecb3b553
+	FieldMessagesSetBotWidgetQueryAnswerResult               FieldID = 0x37663b4178fe5a80
+	FieldMessagesSetChatAvailableReactionsReactionsLimit     FieldID = 0x8f1bf2a79b40c48c
+	FieldMessagesSetChatWallPaperID                          FieldID = 0xe0b5f352474e3403
+	FieldMessagesSetDefaultHistoryTTLPeriod                  FieldID = 0xfcdae22b67acd129
+	FieldMessagesSetGameScoreID                              FieldID = 0xa178a97e8e34168c
+	FieldMessagesSetGameScoreScore                           FieldID = 0xbe7ea91f10030746
+	FieldMessagesSetHistoryTTLPeriod                         FieldID = 0x6e1d7c2875d369e0
+	FieldMessagesSetInlineBotResultsCacheTime                FieldID = 0xf0ac0a86f5fb08ea
+	FieldMessagesSetInlineBotResultsNextOffset               FieldID = 0xc3ed61f8dcf1d90e
+	FieldMessagesSetInlineBotResultsResults                  FieldID = 0xef200390ef98d16c
+	FieldMessagesSetInlineGameScoreScore                     FieldID = 0x40ce7a35a893e7ba
+	FieldMessagesSetTypingTopMsgID                           FieldID = 0x639ef68dabe3f772
+	FieldMessagesStartBotStartParam                          FieldID = 0x4cd17b4471c1cf2f
+	FieldMessagesSummarizeTextID                             FieldID = 0xab0dbab41eab72fa
+	FieldMessagesSummarizeTextToLang                         FieldID = 0x9ab7010f3c064807
+	FieldMessagesSummarizeTextTone                           FieldID = 0x631dd2279d32ddfe
+	FieldMessagesToggleNoForwardsRequestMsgID                FieldID = 0x6d4df586a9574b60
+	FieldMessagesTogglePaidReactionPrivacyMsgID              FieldID = 0x5158263ea9cef947
+	FieldMessagesToggleStickerSetsStickersets                FieldID = 0x36ff7975edb9b4ab
+	FieldMessagesToggleSuggestedPostApprovalMsgID            FieldID = 0x5eb15b713b78ebf9
+	FieldMessagesToggleSuggestedPostApprovalRejectComment    FieldID = 0x75bf47eac4f6fbf8
+	FieldMessagesToggleSuggestedPostApprovalScheduleDate     FieldID = 0x511b89cbf22f42b4
+	FieldMessagesToggleTodoCompletedCompleted                FieldID = 0x7a0a9ecefc5e79fd
+	FieldMessagesToggleTodoCompletedIncompleted              FieldID = 0xb803c621d2619e0b
+	FieldMessagesToggleTodoCompletedMsgID                    FieldID = 0xf2ea2669a073f81c
+	FieldMessagesTranscribeAudioMsgID                        FieldID = 0xac3943eb15fbcdc2
+	FieldMessagesTranslateRichMessageID                      FieldID = 0xbbe90ea8e560503d
+	FieldMessagesTranslateRichMessageRef                     FieldID = 0x95eaa9ac06b5b674
+	FieldMessagesTranslateRichMessageText                    FieldID = 0xf804b38c33909f1d
+	FieldMessagesTranslateRichMessageToLang                  FieldID = 0x279c710af1376b97
+	FieldMessagesTranslateRichMessageTone                    FieldID = 0x696d5df32f0c23e9
+	FieldMessagesTranslateTextID                             FieldID = 0x16539218cb22fdb8
+	FieldMessagesTranslateTextRef                            FieldID = 0xf9ed1bbc45070b32
+	FieldMessagesTranslateTextText                           FieldID = 0x8d8b1be79fceaa6f
+	FieldMessagesTranslateTextToLang                         FieldID = 0xf20dd2a97ff06e7d
+	FieldMessagesTranslateTextTone                           FieldID = 0xcfd043b11d934b98
+	FieldMessagesUnpinAllMessagesTopMsgID                    FieldID = 0x5e1196d75e5520ac
+	FieldMessagesUpdateDialogFilterID                        FieldID = 0x814c400b82eebccb
+	FieldMessagesUpdateDialogFiltersOrderOrder               FieldID = 0x12fc52a374b6703b
+	FieldMessagesUpdatePinnedForumTopicTopicID               FieldID = 0x6a3f43d49eb3a346
+	FieldMessagesUpdatePinnedMessageID                       FieldID = 0x8bf3c83d3b42e81a
+	FieldMessagesUpdateSavedReactionTagTitle                 FieldID = 0xaf4459fda03b5ff7
+	FieldMessagesUploadImportedMediaFileName                 FieldID = 0xdeda68e291088cec
+	FieldMessagesUploadMediaBusinessConnectionID             FieldID = 0x700490c081689a0e
+	FieldMessagesViewSponsoredMessageRandomID                FieldID = 0xf9031994ac4772db
+	FieldPaymentsAcceptStarGiftOnchainOfferOfferMsgID        FieldID = 0x2a47dbe62d5cc545
+	FieldPaymentsApplyGiftCodeSlug                           FieldID = 0xcb51fc3c97957ec3
+	FieldPaymentsAssignAppStoreTransactionReceipt            FieldID = 0x702af9acfdc3a504
+	FieldPaymentsBotCancelStarsSubscriptionChargeID          FieldID = 0x078d2687f1e141f8
+	FieldPaymentsBuyStarGiftOnchainSlug                      FieldID = 0x9b002164fa7232fc
+	FieldPaymentsCancelStarGiftOnchainOfferOfferMsgID        FieldID = 0x8df06c6a19447883
+	FieldPaymentsCancelStarGiftOnchainSaleSlug               FieldID = 0xb7f2b535600a1ddd
+	FieldPaymentsChangeStarsSubscriptionSubscriptionID       FieldID = 0x83f745c8bfc263aa
+	FieldPaymentsCheckGiftCodeSlug                           FieldID = 0xd486b6217cf84711
+	FieldPaymentsCraftStarGiftStargift                       FieldID = 0x949c98e891afd53a
+	FieldPaymentsCreateOnrampSessionAddress                  FieldID = 0x920aa91a6ccd5405
+	FieldPaymentsCreateOnrampSessionBaseAmount               FieldID = 0xe57e83388b44890b
+	FieldPaymentsCreateOnrampSessionBaseCurrency             FieldID = 0xbbdfa7600113718f
+	FieldPaymentsCreateOnrampSessionCryptoAmount             FieldID = 0xe01e1fca519e3f89
+	FieldPaymentsCreateOnrampSessionCryptoCurrency           FieldID = 0x612105fa1233d80a
+	FieldPaymentsCreateOnrampSessionFailReturnURL            FieldID = 0x824d5708961304ac
+	FieldPaymentsCreateOnrampSessionMemo                     FieldID = 0x43f1820bbe414853
+	FieldPaymentsCreateOnrampSessionPaymentMethod            FieldID = 0x06302c798a3c4680
+	FieldPaymentsCreateOnrampSessionProvider                 FieldID = 0x88e6db4c27277fae
+	FieldPaymentsCreateOnrampSessionSuccessReturnURL         FieldID = 0xd16d2c00ff341e4e
+	FieldPaymentsCreateOnrampSessionTheme                    FieldID = 0xf9df94e494934b51
+	FieldPaymentsCreateStarGiftCollectionStargift            FieldID = 0x0a08c394ac46804e
+	FieldPaymentsCreateStarGiftCollectionTitle               FieldID = 0x3adcf95ae1ab032d
+	FieldPaymentsDeclineStarGiftOnchainOfferOfferMsgID       FieldID = 0x8a738610105cbf80
+	FieldPaymentsDeleteStarGiftCollectionCollectionID        FieldID = 0xd2e712bd260f111a
+	FieldPaymentsDepositStarGiftSlug                         FieldID = 0x4fd54c0b4e318bcf
+	FieldPaymentsDisplayStarGiftSlug                         FieldID = 0x30f04f3b18c196c0
+	FieldPaymentsEditConnectedStarRefBotLink                 FieldID = 0x174f0dbfd1f64e0f
+	FieldPaymentsFulfillStarsSubscriptionSubscriptionID      FieldID = 0x81de6e813e5ae275
+	FieldPaymentsGetBankCardDataNumber                       FieldID = 0x8d63da671cb175e1
+	FieldPaymentsGetConnectedStarRefBotsLimit                FieldID = 0xd120d3fa93a91e3b
+	FieldPaymentsGetConnectedStarRefBotsOffsetDate           FieldID = 0x986bb172ea84c230
+	FieldPaymentsGetConnectedStarRefBotsOffsetLink           FieldID = 0x8ffcd50760dce274
+	FieldPaymentsGetCraftStarGiftsLimit                      FieldID = 0x710e73a6d3bb4536
+	FieldPaymentsGetCraftStarGiftsOffset                     FieldID = 0x77f66b39cfb7504b
+	FieldPaymentsGetGiveawayInfoMsgID                        FieldID = 0x3102601ea4bcaa7f
+	FieldPaymentsGetOnrampAvailabilityBaseCurrency           FieldID = 0x5d098bec06f08f2f
+	FieldPaymentsGetOnrampAvailabilityCryptoCurrency         FieldID = 0x6d9cf5ff41f95a39
+	FieldPaymentsGetOnrampAvailabilityProvider               FieldID = 0x0ab4c4c8db21bfb7
+	FieldPaymentsGetOnrampBaseCurrenciesCryptoCurrency       FieldID = 0x902a3b05a9b6e2a0
+	FieldPaymentsGetOnrampBaseCurrenciesProvider             FieldID = 0x4f85d1f68f685942
+	FieldPaymentsGetOnrampLimitsBaseCurrency                 FieldID = 0xdefbc81758d626eb
+	FieldPaymentsGetOnrampLimitsCryptoCurrency               FieldID = 0xd76cc9a0f77026c9
+	FieldPaymentsGetOnrampLimitsPaymentMethod                FieldID = 0xedaf8f915cf426ae
+	FieldPaymentsGetOnrampLimitsProvider                     FieldID = 0x4a427980b434a8e6
+	FieldPaymentsGetOnrampProvidersCryptoCurrency            FieldID = 0x78b19a79565e111e
+	FieldPaymentsGetOnrampQuoteBaseAmount                    FieldID = 0x397caf3dcd95fdf1
+	FieldPaymentsGetOnrampQuoteBaseCurrency                  FieldID = 0xe88395b415316446
+	FieldPaymentsGetOnrampQuoteCryptoAmount                  FieldID = 0x4bf16c6c83bd6b42
+	FieldPaymentsGetOnrampQuoteCryptoCurrency                FieldID = 0x66ed683ad7e9f3a6
+	FieldPaymentsGetOnrampQuotePaymentMethod                 FieldID = 0x6ec70efb5f522f45
+	FieldPaymentsGetOnrampQuoteProvider                      FieldID = 0x22ff121d990048e4
+	FieldPaymentsGetPaymentReceiptMsgID                      FieldID = 0x34ca9a0d8b5a598e
+	FieldPaymentsGetResaleStarGiftsAttributes                FieldID = 0x8fd3fb7277464798
+	FieldPaymentsGetResaleStarGiftsLimit                     FieldID = 0xc0cdce115dd8772e
+	FieldPaymentsGetResaleStarGiftsOffset                    FieldID = 0x3dd6cf271ddb90a6
+	FieldPaymentsGetResaleStarGiftsMergedAttributes          FieldID = 0x9a982fd83cf2d5c2
+	FieldPaymentsGetResaleStarGiftsMergedGiftIDs             FieldID = 0x19a21701e603cd37
+	FieldPaymentsGetResaleStarGiftsMergedLimit               FieldID = 0xcb11dce72fd0e6f9
+	FieldPaymentsGetResaleStarGiftsMergedOffset              FieldID = 0xfda82bdfbcac2495
+	FieldPaymentsGetResaleStarGiftsMergedQuery               FieldID = 0xae84898bc8113c2f
+	FieldPaymentsGetSavedStarGiftStargift                    FieldID = 0xd894513f86e8a8fc
+	FieldPaymentsGetSavedStarGiftsCollectionID               FieldID = 0x8fbf9665b4b3a3df
+	FieldPaymentsGetSavedStarGiftsLimit                      FieldID = 0xbfad08288377befc
+	FieldPaymentsGetSavedStarGiftsOffset                     FieldID = 0x09d12bd775f06b00
+	FieldPaymentsGetStarGiftAuctionStateVersion              FieldID = 0xcec0a6699a5b0d84
+	FieldPaymentsGetStarGiftWithdrawalURLTmpPassword         FieldID = 0x991b2d43f43c2510
+	FieldPaymentsGetStarGiftsHash                            FieldID = 0x97de7a943bb6a04e
+	FieldPaymentsGetStarsSubscriptionsOffset                 FieldID = 0x7f8a6ccd971f293c
+	FieldPaymentsGetStarsTransactionsLimit                   FieldID = 0xe9fbc7dad2b7f701
+	FieldPaymentsGetStarsTransactionsOffset                  FieldID = 0x90fec7a8f9e1a4fc
+	FieldPaymentsGetStarsTransactionsSubscriptionID          FieldID = 0x14b5f9592ae14871
+	FieldPaymentsGetStarsTransactionsByIDID                  FieldID = 0x43f22fcaaa692e08
+	FieldPaymentsGetSuggestedStarRefBotsLimit                FieldID = 0x3666c2b09158189b
+	FieldPaymentsGetSuggestedStarRefBotsOffset               FieldID = 0x3d9091f236a9dc0a
+	FieldPaymentsGetUniqueStarGiftSlug                       FieldID = 0x29e92c0bfc3f7c17
+	FieldPaymentsGetUniqueStarGiftValueInfoSlug              FieldID = 0x5e6f5ab668887808
+	FieldPaymentsGetUnlistedStarGiftsAttributes              FieldID = 0xe8e98a9aa0cd9f6f
+	FieldPaymentsGetUnlistedStarGiftsGiftIDs                 FieldID = 0x994129be6476a84d
+	FieldPaymentsGetUnlistedStarGiftsGiftNum                 FieldID = 0x7ed55bbeaca822ae
+	FieldPaymentsGetUnlistedStarGiftsLimit                   FieldID = 0x603de1727a4f8eb3
+	FieldPaymentsGetUnlistedStarGiftsOffset                  FieldID = 0x741af2a4f98dc218
+	FieldPaymentsRefundStarsChargeChargeID                   FieldID = 0x57a9316efc3d8fa5
+	FieldPaymentsReorderStarGiftCollectionsOrder             FieldID = 0xd1650f072b72b913
+	FieldPaymentsResolveStarGiftOfferOfferMsgID              FieldID = 0x584667a5c146a880
+	FieldPaymentsSendPaymentFormRequestedInfoID              FieldID = 0x55dfa52e8100ebd7
+	FieldPaymentsSendPaymentFormShippingOptionID             FieldID = 0xc6ffdf954236f836
+	FieldPaymentsSendStarGiftOfferDuration                   FieldID = 0xa9bdb988723efd8e
+	FieldPaymentsSendStarGiftOfferSlug                       FieldID = 0x4599ca8142b2bfa1
+	FieldPaymentsSendStarGiftOnchainOfferDuration            FieldID = 0xf394a8e04478326a
+	FieldPaymentsSendStarGiftOnchainOfferSlug                FieldID = 0xf0daa09847265856
+	FieldPaymentsToggleStarGiftsPinnedToTopStargift          FieldID = 0x7c43dfb8f7dcdce5
+	FieldPaymentsUpdateStarGiftCollectionAddStargift         FieldID = 0xf0a30fad0b3bf996
+	FieldPaymentsUpdateStarGiftCollectionCollectionID        FieldID = 0x0f134fac6932ecb2
+	FieldPaymentsUpdateStarGiftCollectionDeleteStargift      FieldID = 0x73166bad73e9535d
+	FieldPaymentsUpdateStarGiftCollectionOrder               FieldID = 0x1049a2b4b68038b1
+	FieldPaymentsUpdateStarGiftCollectionTitle               FieldID = 0xa24ec95960f5de25
+	FieldPaymentsUpdateStarGiftOnchainPriceSlug              FieldID = 0xe21abd58a4918e4f
+	FieldPaymentsWithdrawStarGiftTmpPassword                 FieldID = 0xf49c86942829cd31
+	FieldPaymentsWithdrawStarsRevenueToWalletTmpPassword     FieldID = 0x1f36713ca8b25292
+	FieldPhoneAcceptCallGB                                   FieldID = 0xc20129783867cf2b
+	FieldPhoneCheckGroupCallSources                          FieldID = 0xe91b5f677630ff85
+	FieldPhoneConfirmCallGA                                  FieldID = 0x73ed44e0e8040efb
+	FieldPhoneCreateConferenceCallBlock                      FieldID = 0x1baecc0b397831bb
+	FieldPhoneCreateConferenceCallRandomID                   FieldID = 0x9cae6cf3eee48864
+	FieldPhoneCreateGroupCallRandomID                        FieldID = 0x78229a86a319375d
+	FieldPhoneCreateGroupCallScheduleDate                    FieldID = 0xc917d00fade2d68f
+	FieldPhoneCreateGroupCallTitle                           FieldID = 0xef1a3367e3386528
+	FieldPhoneDeclineConferenceCallInviteMsgID               FieldID = 0xd8956ab1686518b1
+	FieldPhoneDeleteConferenceCallParticipantsBlock          FieldID = 0xadf9c27904a0fde9
+	FieldPhoneDeleteConferenceCallParticipantsIDs            FieldID = 0x666594187e2876a5
+	FieldPhoneDeleteGroupCallMessagesMessages                FieldID = 0xdc54a14fa28d9355
+	FieldPhoneDiscardCallDuration                            FieldID = 0x09474574fbac1e9a
+	FieldPhoneEditGroupCallParticipantVolume                 FieldID = 0x60a960846419b6c0
+	FieldPhoneEditGroupCallTitleTitle                        FieldID = 0x685ee1f29b8a6834
+	FieldPhoneGetGroupCallLimit                              FieldID = 0xbee4a78090c0cc11
+	FieldPhoneGetGroupCallChainBlocksLimit                   FieldID = 0xd18aa3104878da1d
+	FieldPhoneGetGroupCallChainBlocksOffset                  FieldID = 0x14a4247d28467a37
+	FieldPhoneGetGroupCallChainBlocksSubChainID              FieldID = 0x6424f9592801b314
+	FieldPhoneGetGroupParticipantsIDs                        FieldID = 0x3095b730a793e49b
+	FieldPhoneGetGroupParticipantsLimit                      FieldID = 0x9010b566baa394e1
+	FieldPhoneGetGroupParticipantsOffset                     FieldID = 0xa3ed02899e8816ea
+	FieldPhoneGetGroupParticipantsSources                    FieldID = 0x3c98dbc8777ebfcc
+	FieldPhoneInviteToGroupCallUsers                         FieldID = 0x4bb1189e2eaa3fa9
+	FieldPhoneJoinGroupCallBlock                             FieldID = 0x127da2f650ff123f
+	FieldPhoneJoinGroupCallInviteHash                        FieldID = 0xf7b3751f474338cb
+	FieldPhoneLeaveGroupCallSource                           FieldID = 0xb6c2ba54bba3c7e9
+	FieldPhoneRequestCallGAHash                              FieldID = 0x940e837619e0ae4d
+	FieldPhoneRequestCallRandomID                            FieldID = 0x05faefce550c500a
+	FieldPhoneSendConferenceCallBroadcastBlock               FieldID = 0x148d341003f1f4a0
+	FieldPhoneSendGroupCallEncryptedMessageEncryptedMessage  FieldID = 0x036e5bef5def03b8
+	FieldPhoneSendSignalingDataData                          FieldID = 0x43447e248ef35f41
+	FieldPhoneSetCallRatingComment                           FieldID = 0xeb06054c13286bce
+	FieldPhoneSetCallRatingRating                            FieldID = 0x3bf5d44737f19e40
+	FieldPhoneToggleGroupCallRecordTitle                     FieldID = 0xac978c64092f445b
+	FieldPhotosDeletePhotosID                                FieldID = 0xf098a80e21c66a90
+	FieldPhotosGetUserPhotosLimit                            FieldID = 0xfc4e1f1134921887
+	FieldPhotosGetUserPhotosOffset                           FieldID = 0x9b3d0ad429afe9c1
+	FieldPremiumApplyBoostSlots                              FieldID = 0x5e55814c77956db1
+	FieldPremiumGetBoostsListLimit                           FieldID = 0x7e660be93263fe15
+	FieldPremiumGetBoostsListOffset                          FieldID = 0xc2d1266423754d8d
+	FieldSMSJobsFinishJobError                               FieldID = 0x69d6dee170b7c56a
+	FieldSMSJobsFinishJobJobID                               FieldID = 0xdc2a7fcc7b1d63ae
+	FieldSMSJobsGetSMSJobJobID                               FieldID = 0x51dbb60cca90ffd8
+	FieldStatsGetMessagePublicForwardsLimit                  FieldID = 0xc2d6e52b5de6159f
+	FieldStatsGetMessagePublicForwardsMsgID                  FieldID = 0xf1580e896b6770c0
+	FieldStatsGetMessagePublicForwardsOffset                 FieldID = 0x194cfca1ce2d8f4b
+	FieldStatsGetMessageStatsMsgID                           FieldID = 0xbf97ceff7b8b881e
+	FieldStatsGetPollStatsMsgID                              FieldID = 0x28811d2fd9b06f0b
+	FieldStatsGetStoryPublicForwardsID                       FieldID = 0xbfb92a247350caa4
+	FieldStatsGetStoryPublicForwardsLimit                    FieldID = 0x28c4b7cc224e771b
+	FieldStatsGetStoryPublicForwardsOffset                   FieldID = 0xe71040123fb78b74
+	FieldStatsGetStoryStatsID                                FieldID = 0xc302ec33e1cb6ab0
+	FieldStatsLoadAsyncGraphToken                            FieldID = 0xd092a8411f14facc
+	FieldStickersChangeStickerEmoji                          FieldID = 0x7c971f5ebb3a1f62
+	FieldStickersChangeStickerKeywords                       FieldID = 0xba4b82f0fde5c307
+	FieldStickersChangeStickerPositionPosition               FieldID = 0xcd7f30177dc737c7
+	FieldStickersCheckShortNameShortName                     FieldID = 0xa64a1ebe50b8a66c
+	FieldStickersCreateStickerSetShortName                   FieldID = 0x6775a8294da6ae15
+	FieldStickersCreateStickerSetSoftware                    FieldID = 0x4cb0210b689bf26e
+	FieldStickersCreateStickerSetStickers                    FieldID = 0x92e455ae87b57ba1
+	FieldStickersCreateStickerSetTitle                       FieldID = 0x5560d56d2ebbcc33
+	FieldStickersRenameStickerSetTitle                       FieldID = 0xd8388e4372126ee6
+	FieldStickersSuggestShortNameTitle                       FieldID = 0xc9056062dfc3b604
+	FieldStoriesCreateAlbumStories                           FieldID = 0xf629aa34a8dbaedf
+	FieldStoriesCreateAlbumTitle                             FieldID = 0xd68e277c6c9f5195
+	FieldStoriesDeleteAlbumAlbumID                           FieldID = 0xcdf7808848c95e23
+	FieldStoriesDeleteStoriesID                              FieldID = 0x004990ce60856657
+	FieldStoriesEditStoryCaption                             FieldID = 0xe49da1825ef4de2b
+	FieldStoriesEditStoryEntities                            FieldID = 0xee20cdfbaaff442f
+	FieldStoriesEditStoryID                                  FieldID = 0xfa9960e2af1292c2
+	FieldStoriesEditStoryMediaAreas                          FieldID = 0xe17d4a14e5ab2bf8
+	FieldStoriesEditStoryPrivacyRules                        FieldID = 0xaf780242d56162a3
+	FieldStoriesExportStoryLinkID                            FieldID = 0xdfb366322b7eccf9
+	FieldStoriesGetAlbumStoriesAlbumID                       FieldID = 0x0c515f9cd7773322
+	FieldStoriesGetAlbumStoriesLimit                         FieldID = 0xf69cc138a959a209
+	FieldStoriesGetAlbumStoriesOffset                        FieldID = 0x368d623da96da060
+	FieldStoriesGetAllStoriesState                           FieldID = 0x384e9e8ab5b73ad0
+	FieldStoriesGetPeerMaxIDsID                              FieldID = 0xd30156876d89860a
+	FieldStoriesGetPinnedStoriesLimit                        FieldID = 0x142877f73a27fbc8
+	FieldStoriesGetPinnedStoriesOffsetID                     FieldID = 0x8bfa37966d8057bf
+	FieldStoriesGetStoriesArchiveLimit                       FieldID = 0xe07982a7699f257d
+	FieldStoriesGetStoriesArchiveOffsetID                    FieldID = 0x03cf498bef61459a
+	FieldStoriesGetStoriesByIDID                             FieldID = 0x641f6cb41125cb10
+	FieldStoriesGetStoriesViewsID                            FieldID = 0x0707ea4f03f8e82e
+	FieldStoriesGetStoryReactionsListID                      FieldID = 0x0e99f223fc243704
+	FieldStoriesGetStoryReactionsListLimit                   FieldID = 0x13aeedfc5bb8db00
+	FieldStoriesGetStoryReactionsListOffset                  FieldID = 0x013f896e7cf2af2f
+	FieldStoriesGetStoryViewsListID                          FieldID = 0xe15b332c0b272ab1
+	FieldStoriesGetStoryViewsListLimit                       FieldID = 0xd15352250ee46174
+	FieldStoriesGetStoryViewsListOffset                      FieldID = 0x11680f9309fd1474
+	FieldStoriesGetStoryViewsListQ                           FieldID = 0x431ecb86a03e73b6
+	FieldStoriesIncrementStoryViewsID                        FieldID = 0x3e2f6c738a912d5c
+	FieldStoriesReadStoriesMaxID                             FieldID = 0x4af74a739c7ad335
+	FieldStoriesReorderAlbumsOrder                           FieldID = 0xbfee98a2d28835da
+	FieldStoriesReportID                                     FieldID = 0xc3ede020be923c11
+	FieldStoriesReportMessage                                FieldID = 0xddf23637656b6aff
+	FieldStoriesReportOption                                 FieldID = 0x34cd27ea496462da
+	FieldStoriesSearchPostsHashtag                           FieldID = 0xbd15cdc9dbc0b712
+	FieldStoriesSearchPostsLimit                             FieldID = 0x8cab70e9eb316858
+	FieldStoriesSearchPostsOffset                            FieldID = 0xf48dbc721d434d0b
+	FieldStoriesSendReactionStoryID                          FieldID = 0x68266f2fbec1e801
+	FieldStoriesSendStoryAlbums                              FieldID = 0x415d692180301b03
+	FieldStoriesSendStoryCaption                             FieldID = 0x000578a77dce60e0
+	FieldStoriesSendStoryEntities                            FieldID = 0xeb5eaa8df9bddc05
+	FieldStoriesSendStoryFwdFromStory                        FieldID = 0x1e7e08e83761ba5e
+	FieldStoriesSendStoryMediaAreas                          FieldID = 0xaaaf7fafffaf060c
+	FieldStoriesSendStoryPeriod                              FieldID = 0xc718789f0b1eb2ea
+	FieldStoriesSendStoryPrivacyRules                        FieldID = 0x17734666a583e947
+	FieldStoriesStartLiveCaption                             FieldID = 0x1d94c5625600190f
+	FieldStoriesStartLiveEntities                            FieldID = 0xb6ff500d8e2fbdd4
+	FieldStoriesStartLivePrivacyRules                        FieldID = 0x4750f61063a54ecb
+	FieldStoriesTogglePinnedID                               FieldID = 0xb792cc1a52067534
+	FieldStoriesTogglePinnedToTopID                          FieldID = 0xaf8161597490c35c
+	FieldStoriesUpdateAlbumAddStories                        FieldID = 0x5ddf248bb26ff948
+	FieldStoriesUpdateAlbumAlbumID                           FieldID = 0x9d2138537ba4548f
+	FieldStoriesUpdateAlbumDeleteStories                     FieldID = 0xb87a9050a8de8e58
+	FieldStoriesUpdateAlbumOrder                             FieldID = 0x235bbd8eaa112891
+	FieldStoriesUpdateAlbumTitle                             FieldID = 0xa486ee5d9550fe3c
+	FieldToncenterPerformAPIRequestEndpoint                  FieldID = 0x24f9588f563dc846
+	FieldToncenterPerformAPIRequestPayload                   FieldID = 0x26d51d1e05a55cf2
+	FieldToncenterPerformAPIRequestQuery                     FieldID = 0x8b0d7d01ca9480df
+	FieldUpdatesGetChannelDifferenceLimit                    FieldID = 0x92c196cdd4f29059
+	FieldUpdatesGetChannelDifferencePts                      FieldID = 0x2b85678687f706be
+	FieldUpdatesGetDifferenceDate                            FieldID = 0xcfdac68980e006de
+	FieldUpdatesGetDifferencePts                             FieldID = 0xd753215aee5b69cf
+	FieldUpdatesGetDifferencePtsLimit                        FieldID = 0xda862494f2314458
+	FieldUpdatesGetDifferencePtsTotalLimit                   FieldID = 0x404b6c9d78af4d20
+	FieldUpdatesGetDifferenceQts                             FieldID = 0x24f32ff2c10565bd
+	FieldUpdatesGetDifferenceQtsLimit                        FieldID = 0xb6afcb74743a3fbd
+	FieldUploadGetCDNFileFileToken                           FieldID = 0xaf2300da7b86ac42
+	FieldUploadGetCDNFileLimit                               FieldID = 0xb12f7f518d3677f7
+	FieldUploadGetCDNFileHashesFileToken                     FieldID = 0xf30a4b7e663eabe0
+	FieldUploadGetFileLimit                                  FieldID = 0x1599f5b869ada53b
+	FieldUploadGetWebFileLimit                               FieldID = 0x25bf4a7722f587b8
+	FieldUploadGetWebFileOffset                              FieldID = 0xbea31ad0efc4086d
+	FieldUploadReuploadCDNFileFileToken                      FieldID = 0xd8be231677a7cc4d
+	FieldUploadReuploadCDNFileRequestToken                   FieldID = 0x2e7bc74c84d79331
+	FieldUploadSaveBigFilePartBytes                          FieldID = 0x1955aaf274773661
+	FieldUploadSaveBigFilePartFilePart                       FieldID = 0x62a122e7ea48a29f
+	FieldUploadSaveBigFilePartFileTotalParts                 FieldID = 0x34552f779b373760
+	FieldUploadSaveFilePartBytes                             FieldID = 0x4110a8566a7ab3f9
+	FieldUploadSaveFilePartFilePart                          FieldID = 0x91e739a84a15e27d
+	FieldUsersGetRequirementsToContactID                     FieldID = 0x63b5fd62da0a9390
+	FieldUsersGetSavedMusicLimit                             FieldID = 0xf28bf06a95d706ef
+	FieldUsersGetSavedMusicOffset                            FieldID = 0xe0a1dbbf12e2eda1
+	FieldUsersGetSavedMusicByIDDocuments                     FieldID = 0x1e11004fd01de2c4
+	FieldUsersGetUsersID                                     FieldID = 0x6facbb22287aa39f
+	FieldUsersSetSecureValueErrorsErrors                     FieldID = 0xc5b315bcf311f1b5
+	FieldWalletDisableBackupNewPublicKey                     FieldID = 0x74b690877af526d5
+	FieldWalletEnableBackupNewPublicKey                      FieldID = 0x06d14d382694bdaf
+	FieldWalletEnableBackupParts                             FieldID = 0xf49de8e4cd2dd80c
+	FieldWalletFetchEncryptedSecretPhrasePartPublicKey       FieldID = 0x71b276c61e0ce6c3
+	FieldWalletFetchEncryptedSecretPhrasePartToken           FieldID = 0xdafc635db64a4248
+	FieldWalletGetNftsLimit                                  FieldID = 0x4f0b988873ee44ee
+	FieldWalletGetNftsOffset                                 FieldID = 0x5561c01276eae32c
+	FieldWalletGetTransactionsLimit                          FieldID = 0xf29b686f591f95ee
+	FieldWalletGetTransactionsOffset                         FieldID = 0xb778c087a0d35fef
+	FieldWalletGetTransactionsByIDsID                        FieldID = 0x6733f0ea3beb3abc
+	FieldWalletGetTransactionsByMsgHashMsgHash               FieldID = 0xafdc4930c3a4e336
+	FieldWalletGetUserAddressesAddresses                     FieldID = 0x9db12f19bb51c48a
+	FieldWalletGetUserAddressesID                            FieldID = 0x95daf5c6a7c424b4
+	FieldWalletSendTransferDataGasless                       FieldID = 0xc4281e6d145db453
+	FieldWalletSendTransferDataNormal                        FieldID = 0xc1ad075438cdc1ee
+	FieldWalletSetCardStickersBgNftAddress                   FieldID = 0x4980f169c9f6c34f
+	FieldWalletSetCardStickersStickers                       FieldID = 0x93072f99292ec03f
+	FieldWalletTonConnectClaimRequestAppRequestID            FieldID = 0x07cb855d555eba8c
+	FieldWalletTonConnectClaimRequestChallengeAnswer         FieldID = 0xa94f7e3912501ef0
+	FieldWalletTonConnectClaimRequestMsgID                   FieldID = 0x35ab040420737772
+	FieldWalletTonConnectCloseSessionBody                    FieldID = 0x3c3f50f37cf8f950
+	FieldWalletTonConnectCreateSessionDappClientID           FieldID = 0xf42988ec4c6f8da7
+	FieldWalletTonConnectCreateSessionManifestURL            FieldID = 0xbc7da5f715cc276d
+	FieldWalletTonConnectGetPendingDappClientID              FieldID = 0x84fa502ad90f3d84
+	FieldWalletTonConnectRegisterKeyClientID                 FieldID = 0x378baf07e3fdf08f
+	FieldWalletTonConnectSubmitConnectResultBody             FieldID = 0x083c23319ee42571
+	FieldWalletTonConnectSubmitConnectResultChallengeAnswer  FieldID = 0xc911e99478010ef4
+	FieldWalletTonConnectSubmitConnectResultTraceID          FieldID = 0xbbed73a77ae34e5a
+	FieldWalletTonConnectSubmitResponseBody                  FieldID = 0x5774a2fd2dbb0742
+	FieldWalletTonConnectSubmitResponseMsgID                 FieldID = 0xf6610346269814bb
+	FieldWalletTonConnectSubmitResponseTraceID               FieldID = 0xf245609f31b5525d
 )
 
 // SemanticName reports the TL category and qualified name.
@@ -3856,6 +3939,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "account.sentEmailCode", true
 	case SemanticTypeAccountSimBindChallenge:
 		return "type", "account.simBindChallenge", true
+	case SemanticTypeAccountSimBindNonce:
+		return "type", "account.simBindNonce", true
 	case SemanticTypeAccountSimBindState:
 		return "type", "account.simBindState", true
 	case SemanticTypeAccountTakeout:
@@ -3878,6 +3963,20 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "account.webBrowserSettingsNotModified", true
 	case SemanticTypeAccountDaysTTL:
 		return "type", "accountDaysTTL", true
+	case SemanticTypeAgentModels:
+		return "type", "agent.models", true
+	case SemanticTypeAgentProviderKey:
+		return "type", "agent.providerKey", true
+	case SemanticTypeAgentProviders:
+		return "type", "agent.providers", true
+	case SemanticTypeAgentProvidersNotModified:
+		return "type", "agent.providersNotModified", true
+	case SemanticTypeAgentSettings:
+		return "type", "agent.settings", true
+	case SemanticTypeAgentModel:
+		return "type", "agentModel", true
+	case SemanticTypeAgentProvider:
+		return "type", "agentProvider", true
 	case SemanticTypeAiComposeTone:
 		return "type", "aiComposeTone", true
 	case SemanticTypeAiComposeToneDefault:
@@ -4574,6 +4673,10 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "forumTopicDeleted", true
 	case SemanticTypeFoundStory:
 		return "type", "foundStory", true
+	case SemanticTypeFragmentAssignUsernameResultAssigned:
+		return "type", "fragment.assignUsernameResultAssigned", true
+	case SemanticTypeFragmentAssignUsernameResultWallet:
+		return "type", "fragment.assignUsernameResultWallet", true
 	case SemanticTypeFragmentCollectibleInfo:
 		return "type", "fragment.collectibleInfo", true
 	case SemanticTypeGame:
@@ -5176,8 +5279,14 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "inputSimBindDiagnosticEvent", true
 	case SemanticTypeInputSimBindDiagnosticSubscription:
 		return "type", "inputSimBindDiagnosticSubscription", true
+	case SemanticTypeInputSimEnvironment:
+		return "type", "inputSimEnvironment", true
 	case SemanticTypeInputSimInfo:
 		return "type", "inputSimInfo", true
+	case SemanticTypeInputSimSlot:
+		return "type", "inputSimSlot", true
+	case SemanticTypeInputSimStatus:
+		return "type", "inputSimStatus", true
 	case SemanticTypeInputSingleMedia:
 		return "type", "inputSingleMedia", true
 	case SemanticTypeInputStarGiftAuction:
@@ -6096,6 +6205,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "payments.uniqueStarGift", true
 	case SemanticTypePaymentsUniqueStarGiftValueInfo:
 		return "type", "payments.uniqueStarGiftValueInfo", true
+	case SemanticTypePaymentsUnlistedStarGifts:
+		return "type", "payments.unlistedStarGifts", true
 	case SemanticTypePaymentsValidatedRequestedInfo:
 		return "type", "payments.validatedRequestedInfo", true
 	case SemanticTypePeerBlocked:
@@ -6324,6 +6435,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "recentMeUrlUser", true
 	case SemanticTypeRecentStory:
 		return "type", "recentStory", true
+	case SemanticTypeRect:
+		return "type", "rect", true
 	case SemanticTypeReplyInlineMarkup:
 		return "type", "replyInlineMarkup", true
 	case SemanticTypeReplyKeyboardForceReply:
@@ -6506,6 +6619,24 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "shareThemeGift", true
 	case SemanticTypeShippingOption:
 		return "type", "shippingOption", true
+	case SemanticTypeSimBindPromptBind:
+		return "type", "simBindPromptBind", true
+	case SemanticTypeSimBindPromptPermission:
+		return "type", "simBindPromptPermission", true
+	case SemanticTypeSimBindPromptWarning:
+		return "type", "simBindPromptWarning", true
+	case SemanticTypeSimMatchStatusMatched:
+		return "type", "simMatchStatusMatched", true
+	case SemanticTypeSimMatchStatusNoNumberOnSim:
+		return "type", "simMatchStatusNoNumberOnSim", true
+	case SemanticTypeSimMatchStatusNoPermission:
+		return "type", "simMatchStatusNoPermission", true
+	case SemanticTypeSimMatchStatusNumberMismatch:
+		return "type", "simMatchStatusNumberMismatch", true
+	case SemanticTypeSimMatchStatusSimMissing:
+		return "type", "simMatchStatusSimMissing", true
+	case SemanticTypeSimMatchStatusUnsupported:
+		return "type", "simMatchStatusUnsupported", true
 	case SemanticTypeSMSJob:
 		return "type", "smsJob", true
 	case SemanticTypeSMSJobsEligibleToJoin:
@@ -6848,8 +6979,12 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "topPeerCategoryPhoneCalls", true
 	case SemanticTypeTranscriptionModel:
 		return "type", "transcriptionModel", true
+	case SemanticTypeTranscriptionTimestamp:
+		return "type", "transcriptionTimestamp", true
 	case SemanticTypeTrue:
 		return "type", "true", true
+	case SemanticTypeUpdateAgentSettings:
+		return "type", "updateAgentSettings", true
 	case SemanticTypeUpdateAiComposeTones:
 		return "type", "updateAiComposeTones", true
 	case SemanticTypeUpdateAttachMenuBots:
@@ -6962,6 +7097,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "updateDeleteGroupCallMessages", true
 	case SemanticTypeUpdateDeleteMessages:
 		return "type", "updateDeleteMessages", true
+	case SemanticTypeUpdateDeleteMessagesUpTo:
+		return "type", "updateDeleteMessagesUpTo", true
 	case SemanticTypeUpdateDeleteQuickReply:
 		return "type", "updateDeleteQuickReply", true
 	case SemanticTypeUpdateDeleteQuickReplyMessages:
@@ -7296,6 +7433,30 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "type", "users.users", true
 	case SemanticTypeUsersUsersSlice:
 		return "type", "users.usersSlice", true
+	case SemanticTypeVideoMessageDisplayMetadata:
+		return "type", "videoMessageDisplayMetadata", true
+	case SemanticTypeVideoMessageMappedTrack:
+		return "type", "videoMessageMappedTrack", true
+	case SemanticTypeVideoMessageShapeCircle:
+		return "type", "videoMessageShapeCircle", true
+	case SemanticTypeVideoMessageShapeHeart:
+		return "type", "videoMessageShapeHeart", true
+	case SemanticTypeVideoMessageShapeHexagon:
+		return "type", "videoMessageShapeHexagon", true
+	case SemanticTypeVideoMessageShapeSquircle:
+		return "type", "videoMessageShapeSquircle", true
+	case SemanticTypeVideoMessageTrackEvent:
+		return "type", "videoMessageTrackEvent", true
+	case SemanticTypeVideoMessageTrackEventDataLayout:
+		return "type", "videoMessageTrackEventDataLayout", true
+	case SemanticTypeVideoMessageTrackEventDataPipCorner:
+		return "type", "videoMessageTrackEventDataPipCorner", true
+	case SemanticTypeVideoMessageTrackEventDataPipMove:
+		return "type", "videoMessageTrackEventDataPipMove", true
+	case SemanticTypeVideoMessageTrackEventDataShape:
+		return "type", "videoMessageTrackEventDataShape", true
+	case SemanticTypeVideoMessageTrackEventDataTrackMap:
+		return "type", "videoMessageTrackEventDataTrackMap", true
 	case SemanticTypeVideoSize:
 		return "type", "videoSize", true
 	case SemanticTypeVideoSizeEmojiMarkup:
@@ -7452,6 +7613,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.confirmPhone", true
 	case SemanticMethodAccountConfirmSimBind:
 		return "function", "account.confirmSimBind", true
+	case SemanticMethodAccountConfirmSimBindNative:
+		return "function", "account.confirmSimBindNative", true
 	case SemanticMethodAccountConfirmSimBindOutbound:
 		return "function", "account.confirmSimBindOutbound", true
 	case SemanticMethodAccountCreateBusinessChatLink:
@@ -7586,8 +7749,12 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.reportSimBindDiagnostics", true
 	case SemanticMethodAccountReportSimState:
 		return "function", "account.reportSimState", true
+	case SemanticMethodAccountReportSimStatus:
+		return "function", "account.reportSimStatus", true
 	case SemanticMethodAccountRequestSimBind:
 		return "function", "account.requestSimBind", true
+	case SemanticMethodAccountRequestSimBindNative:
+		return "function", "account.requestSimBindNative", true
 	case SemanticMethodAccountRequestSimBindOutbound:
 		return "function", "account.requestSimBindOutbound", true
 	case SemanticMethodAccountResendPasswordEmail:
@@ -7702,6 +7869,22 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "account.verifyEmail", true
 	case SemanticMethodAccountVerifyPhone:
 		return "function", "account.verifyPhone", true
+	case SemanticMethodAgentConnect:
+		return "function", "agent.connect", true
+	case SemanticMethodAgentDisconnect:
+		return "function", "agent.disconnect", true
+	case SemanticMethodAgentGetModels:
+		return "function", "agent.getModels", true
+	case SemanticMethodAgentGetProviders:
+		return "function", "agent.getProviders", true
+	case SemanticMethodAgentGetSettings:
+		return "function", "agent.getSettings", true
+	case SemanticMethodAgentSetActiveProvider:
+		return "function", "agent.setActiveProvider", true
+	case SemanticMethodAgentSetEffort:
+		return "function", "agent.setEffort", true
+	case SemanticMethodAgentSetModel:
+		return "function", "agent.setModel", true
 	case SemanticMethodAicomposeCreateTone:
 		return "function", "aicompose.createTone", true
 	case SemanticMethodAicomposeDeleteTone:
@@ -8134,6 +8317,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "feed.translatePosts", true
 	case SemanticMethodFoldersEditPeerFolders:
 		return "function", "folders.editPeerFolders", true
+	case SemanticMethodFragmentAssignUsername:
+		return "function", "fragment.assignUsername", true
 	case SemanticMethodFragmentGetCollectibleInfo:
 		return "function", "fragment.getCollectibleInfo", true
 	case SemanticMethodHelpAcceptTermsOfService:
@@ -8900,6 +9085,8 @@ func SemanticName(id SemanticID) (category, qname string, ok bool) {
 		return "function", "payments.getUniqueStarGift", true
 	case SemanticMethodPaymentsGetUniqueStarGiftValueInfo:
 		return "function", "payments.getUniqueStarGiftValueInfo", true
+	case SemanticMethodPaymentsGetUnlistedStarGifts:
+		return "function", "payments.getUnlistedStarGifts", true
 	case SemanticMethodPaymentsLaunchPrepaidGiveaway:
 		return "function", "payments.launchPrepaidGiveaway", true
 	case SemanticMethodPaymentsRefundStarsCharge:
@@ -9337,8 +9524,10 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x811f854f, true
 	case SemanticTypeAccountSimBindChallenge:
 		return 0x7a0a14f5, true
+	case SemanticTypeAccountSimBindNonce:
+		return 0xe051a698, true
 	case SemanticTypeAccountSimBindState:
-		return 0x0ea80490, true
+		return 0x061636c5, true
 	case SemanticTypeAccountTakeout:
 		return 0x4dba4501, true
 	case SemanticTypeAccountThemes:
@@ -9359,6 +9548,20 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xc31c8f4e, true
 	case SemanticTypeAccountDaysTTL:
 		return 0xb8d0afdf, true
+	case SemanticTypeAgentModels:
+		return 0x32d50b38, true
+	case SemanticTypeAgentProviderKey:
+		return 0x784d7e10, true
+	case SemanticTypeAgentProviders:
+		return 0x872297f2, true
+	case SemanticTypeAgentProvidersNotModified:
+		return 0x43f756ad, true
+	case SemanticTypeAgentSettings:
+		return 0x41ff3dd7, true
+	case SemanticTypeAgentModel:
+		return 0xd5d43c2a, true
+	case SemanticTypeAgentProvider:
+		return 0x47327c87, true
 	case SemanticTypeAiComposeTone:
 		return 0xcff63ea9, true
 	case SemanticTypeAiComposeToneDefault:
@@ -9510,7 +9713,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeBotInfo:
 		return 0x4d8a0299, true
 	case SemanticTypeBotInlineMediaResult:
-		return 0x17db940b, true
+		return 0x92c86cf3, true
 	case SemanticTypeBotInlineMessageMediaAuto:
 		return 0x764cf810, true
 	case SemanticTypeBotInlineMessageMediaContact:
@@ -9830,7 +10033,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeChatlistsExportedInvites:
 		return 0x10ab6dc7, true
 	case SemanticTypeCodeSettings:
-		return 0xad253d78, true
+		return 0xf1313709, true
 	case SemanticTypeCommunitiesParticipantJoinedChats:
 		return 0x8d78512a, true
 	case SemanticTypeCommunitiesPeerLinkRequests:
@@ -9930,7 +10133,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeDocumentAttributeSticker:
 		return 0x6319d612, true
 	case SemanticTypeDocumentAttributeVideo:
-		return 0x43c57c48, true
+		return 0x34b22519, true
 	case SemanticTypeDocumentEmpty:
 		return 0x36f8c871, true
 	case SemanticTypeDouble:
@@ -10000,7 +10203,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeEphemeralWelcomeMessagesNotModified:
 		return 0x59ffdb31, true
 	case SemanticTypeEphemeralMessage:
-		return 0xdd27bee9, true
+		return 0xfb9b5858, true
 	case SemanticTypeError:
 		return 0xc4b9f9bb, true
 	case SemanticTypeExportedChatlistInvite:
@@ -10055,8 +10258,12 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x023f109b, true
 	case SemanticTypeFoundStory:
 		return 0xe87acbc0, true
+	case SemanticTypeFragmentAssignUsernameResultAssigned:
+		return 0x5097fa34, true
+	case SemanticTypeFragmentAssignUsernameResultWallet:
+		return 0xf70de2b1, true
 	case SemanticTypeFragmentCollectibleInfo:
-		return 0x6ebdff91, true
+		return 0x6269af9f, true
 	case SemanticTypeGame:
 		return 0xbdf9653b, true
 	case SemanticTypeGeoPoint:
@@ -10232,7 +10439,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeInputBotInlineResult:
 		return 0x88bf9319, true
 	case SemanticTypeInputBotInlineResultDocument:
-		return 0xfff8fdc4, true
+		return 0x61fe255a, true
 	case SemanticTypeInputBotInlineResultGame:
 		return 0x4fa417f2, true
 	case SemanticTypeInputBotInlineResultPhoto:
@@ -10649,8 +10856,14 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xca57b6f6, true
 	case SemanticTypeInputSimBindDiagnosticSubscription:
 		return 0x24ece61c, true
+	case SemanticTypeInputSimEnvironment:
+		return 0x6b3c7f34, true
 	case SemanticTypeInputSimInfo:
 		return 0xaa73cfff, true
+	case SemanticTypeInputSimSlot:
+		return 0x7af0f2ff, true
+	case SemanticTypeInputSimStatus:
+		return 0xbecc02d8, true
 	case SemanticTypeInputSingleMedia:
 		return 0x1cc6e91f, true
 	case SemanticTypeInputStarGiftAuction:
@@ -10820,7 +11033,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMediaAreaWeather:
 		return 0x49a6549c, true
 	case SemanticTypeMessage:
-		return 0x7600b9d3, true
+		return 0xf901a47e, true
 	case SemanticTypeMessageActionBoostApply:
 		return 0xcc02aa6d, true
 	case SemanticTypeMessageActionBotAllowed:
@@ -11276,7 +11489,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeMessagesStickersNotModified:
 		return 0xf1749a22, true
 	case SemanticTypeMessagesTranscribedAudio:
-		return 0xcfb9d957, true
+		return 0x1f38da69, true
 	case SemanticTypeMessagesTranslateResult:
 		return 0x33db32f8, true
 	case SemanticTypeMessagesTranslatedRichMessage:
@@ -11488,7 +11701,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypePaymentsPaymentVerificationNeeded:
 		return 0xd8411139, true
 	case SemanticTypePaymentsResaleStarGifts:
-		return 0x947a12df, true
+		return 0x4f4956e5, true
 	case SemanticTypePaymentsSavedInfo:
 		return 0xfb8fe43c, true
 	case SemanticTypePaymentsSavedStarGifts:
@@ -11541,6 +11754,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x416c56e8, true
 	case SemanticTypePaymentsUniqueStarGiftValueInfo:
 		return 0x512fe446, true
+	case SemanticTypePaymentsUnlistedStarGifts:
+		return 0xff089caa, true
 	case SemanticTypePaymentsValidatedRequestedInfo:
 		return 0xd1451883, true
 	case SemanticTypePeerBlocked:
@@ -11769,6 +11984,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xb92c09e2, true
 	case SemanticTypeRecentStory:
 		return 0x711d692d, true
+	case SemanticTypeRect:
+		return 0x2dc04837, true
 	case SemanticTypeReplyInlineMarkup:
 		return 0xb2b15770, true
 	case SemanticTypeReplyKeyboardForceReply:
@@ -11951,6 +12168,24 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xebece66d, true
 	case SemanticTypeShippingOption:
 		return 0xb6213cdf, true
+	case SemanticTypeSimBindPromptBind:
+		return 0x6c329f87, true
+	case SemanticTypeSimBindPromptPermission:
+		return 0x22e0aff0, true
+	case SemanticTypeSimBindPromptWarning:
+		return 0xdd3bb089, true
+	case SemanticTypeSimMatchStatusMatched:
+		return 0x52a9fe38, true
+	case SemanticTypeSimMatchStatusNoNumberOnSim:
+		return 0x02f20488, true
+	case SemanticTypeSimMatchStatusNoPermission:
+		return 0x0bdca781, true
+	case SemanticTypeSimMatchStatusNumberMismatch:
+		return 0x6441a024, true
+	case SemanticTypeSimMatchStatusSimMissing:
+		return 0x82b28db6, true
+	case SemanticTypeSimMatchStatusUnsupported:
+		return 0x371baa0c, true
 	case SemanticTypeSMSJob:
 		return 0xe6a1eeb8, true
 	case SemanticTypeSMSJobsEligibleToJoin:
@@ -12014,7 +12249,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeStarGiftCollection:
 		return 0x9d6b13b0, true
 	case SemanticTypeStarGiftUnique:
-		return 0x87214192, true
+		return 0xc6f3afb3, true
 	case SemanticTypeStarGiftUpgradePrice:
 		return 0x99ea331d, true
 	case SemanticTypeStarRefProgram:
@@ -12293,8 +12528,12 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x1e76a78c, true
 	case SemanticTypeTranscriptionModel:
 		return 0x00c16f15, true
+	case SemanticTypeTranscriptionTimestamp:
+		return 0x0c1032f2, true
 	case SemanticTypeTrue:
 		return 0x3fedd339, true
+	case SemanticTypeUpdateAgentSettings:
+		return 0xba97db77, true
 	case SemanticTypeUpdateAiComposeTones:
 		return 0x8c0f91fb, true
 	case SemanticTypeUpdateAttachMenuBots:
@@ -12368,7 +12607,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeUpdateChannelReadMessagesContents:
 		return 0x25f324f7, true
 	case SemanticTypeUpdateChannelTooLong:
-		return 0x0f4e4e5a, true
+		return 0x54dec275, true
 	case SemanticTypeUpdateChannelUserTyping:
 		return 0x8c88c923, true
 	case SemanticTypeUpdateChannelViewForumAsMessages:
@@ -12407,6 +12646,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x3e85e92c, true
 	case SemanticTypeUpdateDeleteMessages:
 		return 0xa20db0e5, true
+	case SemanticTypeUpdateDeleteMessagesUpTo:
+		return 0xa1e909fc, true
 	case SemanticTypeUpdateDeleteQuickReply:
 		return 0x53e6f1ec, true
 	case SemanticTypeUpdateDeleteQuickReplyMessages:
@@ -12636,9 +12877,9 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeUpdateTheme:
 		return 0x8216fba3, true
 	case SemanticTypeUpdateTranscribedAudio:
-		return 0x0084cd5a, true
+		return 0xefbae50e, true
 	case SemanticTypeUpdateTranscribedAudioFile:
-		return 0x734c2e7b, true
+		return 0xc989bb31, true
 	case SemanticTypeUpdateUser:
 		return 0x20529438, true
 	case SemanticTypeUpdateUserEmojiStatus:
@@ -12741,6 +12982,30 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x62d706b8, true
 	case SemanticTypeUsersUsersSlice:
 		return 0x315a4974, true
+	case SemanticTypeVideoMessageDisplayMetadata:
+		return 0xd42e08eb, true
+	case SemanticTypeVideoMessageMappedTrack:
+		return 0xc5f46c2a, true
+	case SemanticTypeVideoMessageShapeCircle:
+		return 0xeb155c78, true
+	case SemanticTypeVideoMessageShapeHeart:
+		return 0xdb716a17, true
+	case SemanticTypeVideoMessageShapeHexagon:
+		return 0x3f7eac83, true
+	case SemanticTypeVideoMessageShapeSquircle:
+		return 0xe7d6141a, true
+	case SemanticTypeVideoMessageTrackEvent:
+		return 0xbf7291fb, true
+	case SemanticTypeVideoMessageTrackEventDataLayout:
+		return 0x5617ad8a, true
+	case SemanticTypeVideoMessageTrackEventDataPipCorner:
+		return 0x2423aeb9, true
+	case SemanticTypeVideoMessageTrackEventDataPipMove:
+		return 0xd0f23e7c, true
+	case SemanticTypeVideoMessageTrackEventDataShape:
+		return 0x1792bf72, true
+	case SemanticTypeVideoMessageTrackEventDataTrackMap:
+		return 0xeca706e7, true
 	case SemanticTypeVideoSize:
 		return 0xde33b094, true
 	case SemanticTypeVideoSizeEmojiMarkup:
@@ -12756,7 +13021,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeWallPaperSettings:
 		return 0x372efcd0, true
 	case SemanticTypeWalletCard:
-		return 0x8ed043b1, true
+		return 0x20876ce1, true
 	case SemanticTypeWalletCardSticker:
 		return 0xf3010cba, true
 	case SemanticTypeWalletEncryptedSecretPhrasePart:
@@ -12810,7 +13075,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticTypeWalletStakingActionWithdrawPending:
 		return 0x34e46ca8, true
 	case SemanticTypeWalletStakingInfo:
-		return 0x77f36bf3, true
+		return 0xd90a0d4a, true
 	case SemanticTypeWalletStakingPrepared:
 		return 0x3ea23faf, true
 	case SemanticTypeWalletState:
@@ -12896,7 +13161,9 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodAccountConfirmPhone:
 		return 0x5f2178c3, true
 	case SemanticMethodAccountConfirmSimBind:
-		return 0x6dbb3e3e, true
+		return 0x5a552844, true
+	case SemanticMethodAccountConfirmSimBindNative:
+		return 0x7ae5536d, true
 	case SemanticMethodAccountConfirmSimBindOutbound:
 		return 0xf5e5a683, true
 	case SemanticMethodAccountCreateBusinessChatLink:
@@ -13031,8 +13298,12 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x012573e2, true
 	case SemanticMethodAccountReportSimState:
 		return 0x03e968b8, true
+	case SemanticMethodAccountReportSimStatus:
+		return 0x22875ffe, true
 	case SemanticMethodAccountRequestSimBind:
 		return 0x8fc93f87, true
+	case SemanticMethodAccountRequestSimBindNative:
+		return 0x508ffc04, true
 	case SemanticMethodAccountRequestSimBindOutbound:
 		return 0xe4c9dede, true
 	case SemanticMethodAccountResendPasswordEmail:
@@ -13147,6 +13418,22 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0x032da4cf, true
 	case SemanticMethodAccountVerifyPhone:
 		return 0x4dd3a7f6, true
+	case SemanticMethodAgentConnect:
+		return 0xff2471ec, true
+	case SemanticMethodAgentDisconnect:
+		return 0x9abcf719, true
+	case SemanticMethodAgentGetModels:
+		return 0xe8d52912, true
+	case SemanticMethodAgentGetProviders:
+		return 0xce0e7413, true
+	case SemanticMethodAgentGetSettings:
+		return 0xfb0f9757, true
+	case SemanticMethodAgentSetActiveProvider:
+		return 0xbcb25188, true
+	case SemanticMethodAgentSetEffort:
+		return 0x78f1d2c7, true
+	case SemanticMethodAgentSetModel:
+		return 0x217e5447, true
 	case SemanticMethodAicomposeCreateTone:
 		return 0x4aa83913, true
 	case SemanticMethodAicomposeDeleteTone:
@@ -13296,7 +13583,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodBotsSetBotGroupDefaultAdminRights:
 		return 0x925ec9ea, true
 	case SemanticMethodBotsSetBotInfo:
-		return 0x10cf3123, true
+		return 0xb8dc973e, true
 	case SemanticMethodBotsSetBotMenuButton:
 		return 0x4504d54f, true
 	case SemanticMethodBotsSetBotSettings:
@@ -13476,7 +13763,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodContactsAddContact:
 		return 0xd9ba2e54, true
 	case SemanticMethodContactsBlock:
-		return 0x2e2e8734, true
+		return 0x74cf44fe, true
 	case SemanticMethodContactsBlockFromReplies:
 		return 0x29a8962c, true
 	case SemanticMethodContactsDeleteByPhones:
@@ -13538,7 +13825,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodEphemeralDeleteWelcomeMessage:
 		return 0xe882a9e1, true
 	case SemanticMethodEphemeralEditMessage:
-		return 0xcf9c725b, true
+		return 0x22bae135, true
 	case SemanticMethodEphemeralGetCallbackAnswer:
 		return 0x3fa464c8, true
 	case SemanticMethodEphemeralGetWelcomeMessages:
@@ -13546,7 +13833,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodEphemeralReportMessage:
 		return 0x8704f2bf, true
 	case SemanticMethodEphemeralSendMessage:
-		return 0xba8d5f35, true
+		return 0xf3d2c453, true
 	case SemanticMethodFeedDislikePost:
 		return 0x4d70175c, true
 	case SemanticMethodFeedGetFeed:
@@ -13579,6 +13866,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xe6d7795e, true
 	case SemanticMethodFoldersEditPeerFolders:
 		return 0x6847d0ab, true
+	case SemanticMethodFragmentAssignUsername:
+		return 0x62c97de4, true
 	case SemanticMethodFragmentGetCollectibleInfo:
 		return 0xbe1e85ba, true
 	case SemanticMethodHelpAcceptTermsOfService:
@@ -13756,11 +14045,11 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodMessagesEditForumTopic:
 		return 0xcecc1134, true
 	case SemanticMethodMessagesEditInlineBotMessage:
-		return 0xa423bb51, true
+		return 0x33908b3e, true
 	case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 		return 0x6396ce2b, true
 	case SemanticMethodMessagesEditMessage:
-		return 0xb106e66c, true
+		return 0x56a3cbbd, true
 	case SemanticMethodMessagesEditMessageWidgetData:
 		return 0xf624bc1e, true
 	case SemanticMethodMessagesEditQuickReplyShortcut:
@@ -14100,7 +14389,7 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodMessagesSendInlineBotResult:
 		return 0xc0cf7646, true
 	case SemanticMethodMessagesSendMedia:
-		return 0x0330e77f, true
+		return 0x57af76ca, true
 	case SemanticMethodMessagesSendMessage:
 		return 0xfef48f62, true
 	case SemanticMethodMessagesSendMultiMedia:
@@ -14186,9 +14475,9 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 	case SemanticMethodMessagesTranscribeAudioFile:
 		return 0x072d2ef7, true
 	case SemanticMethodMessagesTranslateRichMessage:
-		return 0x1a542004, true
+		return 0x0fa72139, true
 	case SemanticMethodMessagesTranslateText:
-		return 0xa5eec345, true
+		return 0xf635d2ef, true
 	case SemanticMethodMessagesUninstallStickerSet:
 		return 0xf96e55de, true
 	case SemanticMethodMessagesUnpinAllMessages:
@@ -14345,6 +14634,8 @@ func canonicalWireID(id SemanticID) (uint32, bool) {
 		return 0xa1974d72, true
 	case SemanticMethodPaymentsGetUniqueStarGiftValueInfo:
 		return 0x4365af6b, true
+	case SemanticMethodPaymentsGetUnlistedStarGifts:
+		return 0xfb9efc85, true
 	case SemanticMethodPaymentsLaunchPrepaidGiveaway:
 		return 0x5ff58f20, true
 	case SemanticMethodPaymentsRefundStarsCharge:
@@ -14721,11 +15012,27 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
 		case SemanticTypeAccountWebBrowserSettings:
 			return 0, false
 		case SemanticTypeAccountWebBrowserSettingsNotModified:
+			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
 			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
@@ -14733,6 +15040,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xe0955a3c, true
 		case SemanticTypeBotCommand:
 			return 0xc27ac8c7, true
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageRichMessage:
 			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
@@ -14759,6 +15068,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1c32b11c, true
 		case SemanticTypeChannelFull:
 			return 0xe4e0b29d, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunitiesParticipantJoinedChats:
 			return 0, false
 		case SemanticTypeCommunitiesPeerLinkRequests:
@@ -14781,6 +15092,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDialogPeerCommunity:
 			return 0, false
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x96eaa5eb, true
 		case SemanticTypeDraftMessageEmpty:
@@ -14821,6 +15134,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
 		case SemanticTypeInlineButtonTypeCallback:
@@ -14851,6 +15170,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputButtonTypeRequestPeer:
 			return 0, false
 		case SemanticTypeInputDialogPeerCommunity:
@@ -14907,7 +15228,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputStorePaymentAuthCode:
 			return 0x9bb2636d, true
@@ -15003,6 +15330,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -15061,6 +15390,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x5e068047, true
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -15073,8 +15404,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -15098,6 +15433,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeShareThemeEmojiBackdrop:
 			return 0, false
 		case SemanticTypeShareThemeGift:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
 			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
@@ -15149,6 +15502,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTranscriptionModel:
 			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotChatInviteRequester:
 			return 0x11dfa986, true
 		case SemanticTypeUpdateBotProfileWidget:
@@ -15166,6 +15523,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
+			return 0, false
+		case SemanticTypeUpdateDeleteMessagesUpTo:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
 			return 0, false
@@ -15191,6 +15550,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdateWalletGaslessInfo:
@@ -15220,6 +15581,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -15317,6 +15702,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountDeleteWebBrowserSettingsExceptions:
@@ -15329,13 +15716,33 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
 			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0, false
 		case SemanticMethodAccountUpdateWebBrowserSettings:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -15361,6 +15768,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsRemoveUsername:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodBotsSetCustomVerification:
@@ -15393,6 +15802,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodCommunitiesTogglePeerLinkRequestApproval:
 			return 0, false
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
@@ -15445,6 +15856,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
 		case SemanticMethodMessagesComposeRichMessageWithAI:
@@ -15491,6 +15904,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x54ae308e, true
 		case SemanticMethodMessagesSearchGlobal:
 			return 0x4bc6589a, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSendMessage:
 			return 0x545cd15a, true
 		case SemanticMethodMessagesSetBotGuestChatResult:
@@ -15503,6 +15918,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -15536,6 +15953,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -15612,12 +16031,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
+			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
 			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
 		case SemanticTypeBotCommand:
 			return 0xc27ac8c7, true
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageRichMessage:
 			return 0, false
 		case SemanticTypeBotInlineMessageWidget:
@@ -15644,6 +16081,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1c32b11c, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunitiesParticipantJoinedChats:
 			return 0, false
 		case SemanticTypeCommunitiesPeerLinkRequests:
@@ -15664,6 +16103,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDialogPeerCommunity:
 			return 0, false
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x96eaa5eb, true
 		case SemanticTypeDraftMessageEmpty:
@@ -15704,6 +16145,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
 		case SemanticTypeInlineButtonTypeCallback:
@@ -15734,6 +16181,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputButtonTypeRequestPeer:
 			return 0, false
 		case SemanticTypeInputDialogPeerCommunity:
@@ -15790,7 +16239,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -15874,6 +16329,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -15932,6 +16389,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x5e068047, true
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -15944,8 +16403,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -15969,6 +16432,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeShareThemeEmojiBackdrop:
 			return 0, false
 		case SemanticTypeShareThemeGift:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
 			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
@@ -16018,6 +16499,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTranscriptionModel:
 			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetData:
@@ -16033,6 +16518,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
+			return 0, false
+		case SemanticTypeUpdateDeleteMessagesUpTo:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
 			return 0, false
@@ -16054,6 +16541,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdateWalletGaslessInfo:
@@ -16079,6 +16568,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -16172,6 +16685,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -16180,12 +16695,32 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
 			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountToggleWebBrowserSettingsException:
 			return 0x2d0a0571, true
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
+			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
 		case SemanticMethodAuthCancelWebTokenAuthorization:
@@ -16210,6 +16745,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsRemoveUsername:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodBotsSetCustomVerification:
@@ -16238,6 +16775,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodCommunitiesTogglePeerLinkRequestApproval:
 			return 0, false
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
@@ -16290,6 +16829,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
 		case SemanticMethodMessagesComposeRichMessageWithAI:
@@ -16332,6 +16873,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x54ae308e, true
 		case SemanticMethodMessagesSearchGlobal:
 			return 0x4bc6589a, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSendMessage:
 			return 0x545cd15a, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
@@ -16342,6 +16885,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -16375,6 +16920,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -16451,12 +16998,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
+			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
 			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
 		case SemanticTypeBotCommand:
 			return 0xc27ac8c7, true
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -16481,6 +17046,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x1c32b11c, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunitiesParticipantJoinedChats:
 			return 0, false
 		case SemanticTypeCommunitiesPeerLinkRequests:
@@ -16501,6 +17068,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeDialogPeerCommunity:
 			return 0, false
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
@@ -16541,6 +17110,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
 		case SemanticTypeInlineButtonTypeCallback:
@@ -16569,6 +17144,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputButtonTypeRequestPeer:
 			return 0, false
 		case SemanticTypeInputDialogPeerCommunity:
@@ -16613,7 +17190,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -16657,6 +17240,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardInlineButtonRow:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionChangeCommunity:
@@ -16695,6 +17280,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesTranslatedRichMessage:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicData:
@@ -16727,6 +17314,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -16739,8 +17328,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -16762,6 +17355,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeShareThemeEmojiBackdrop:
 			return 0, false
 		case SemanticTypeShareThemeGift:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
 			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
@@ -16785,6 +17396,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTranscriptionModel:
 			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetData:
@@ -16800,6 +17415,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
 		case SemanticTypeUpdateDeleteEphemeralMessages:
+			return 0, false
+		case SemanticTypeUpdateDeleteMessagesUpTo:
 			return 0, false
 		case SemanticTypeUpdateEditEphemeralMessage:
 			return 0, false
@@ -16821,6 +17438,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdateWalletGaslessInfo:
@@ -16846,6 +17465,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -16939,6 +17582,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -16947,9 +17592,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -16975,6 +17640,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsRemoveUsername:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodBotsSetCustomVerification:
@@ -17003,6 +17670,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodCommunitiesTogglePeerLinkRequestApproval:
 			return 0, false
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
@@ -17053,12 +17722,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
 		case SemanticMethodMessagesComposeRichMessageWithAI:
 			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -17087,6 +17762,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesSearchGlobal:
 			return 0x4bc6589a, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
@@ -17095,6 +17772,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesTranslateRichMessage:
 			return 0, false
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -17128,6 +17807,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -17204,10 +17885,28 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
+			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
 			return 0, false
 		case SemanticTypeAuthFirebasePnvIntent:
 			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -17232,10 +17931,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
 		case SemanticTypeCurrencyRate:
 			return 0, false
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
@@ -17276,6 +17979,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInlineButtonTypeBuy:
 			return 0, false
 		case SemanticTypeInlineButtonTypeCallback:
@@ -17302,6 +18011,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputButtonTypeRequestPeer:
 			return 0, false
 		case SemanticTypeInputFeedEvent:
@@ -17340,7 +18051,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -17384,6 +18101,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardInlineButtonRow:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
@@ -17416,6 +18135,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
@@ -17444,6 +18165,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -17456,8 +18179,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeReplyInlineMarkup:
 			return 0x48a30254, true
 		case SemanticTypeRichButtonStyle:
@@ -17480,6 +18207,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
 		case SemanticTypeTextButton:
@@ -17500,6 +18245,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTranscriptionModel:
 			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetData:
@@ -17512,6 +18261,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateEphemeralBotCallbackQuery:
@@ -17528,6 +18279,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdateWalletGaslessInfo:
@@ -17551,6 +18304,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -17644,6 +18421,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -17652,9 +18431,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -17680,6 +18479,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsRemoveUsername:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodBotsSetCustomVerification:
@@ -17690,6 +18491,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x7f6a1e22, true
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
@@ -17736,10 +18539,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -17764,12 +18573,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -17803,6 +18618,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -17879,8 +18696,26 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -17893,14 +18728,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
 		case SemanticTypeCurrencyRate:
 			return 0, false
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
 			return 0x1b0c841a, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeExportedNoPaidMessagesToken:
 			return 0, false
 		case SemanticTypeFeedFeedMessages:
@@ -17931,12 +18772,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -17965,7 +18814,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -18003,6 +18858,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionChatJoinedViaCommunity:
@@ -18033,6 +18890,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
@@ -18053,6 +18912,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x0e6e47c4, true
 		case SemanticTypePaymentsCurrencyRates:
 			return 0, false
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -18065,8 +18926,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -18078,6 +18943,24 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeShareThemeEmojiBackdrop:
 			return 0, false
 		case SemanticTypeShareThemeGift:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
 			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
@@ -18097,6 +18980,10 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeTranscriptionModel:
 			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetData:
@@ -18109,6 +18996,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateForYouSettings:
@@ -18123,6 +19012,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdateWalletGaslessInfo:
@@ -18146,6 +19037,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -18239,6 +19154,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -18247,9 +19164,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -18271,6 +19208,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsRemoveUsername:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodBotsSetCustomVerification:
@@ -18281,10 +19220,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x7f6a1e22, true
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
 			return 0, false
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -18315,10 +19260,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -18343,12 +19294,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -18382,6 +19339,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -18458,8 +19417,26 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -18468,12 +19445,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
 			return 0x1b0c841a, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeExportedNoPaidMessagesToken:
 			return 0, false
 		case SemanticTypeFeedFeedMessages:
@@ -18504,12 +19487,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -18538,7 +19529,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputTonConnectOauthSession:
 			return 0, false
@@ -18572,6 +19569,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
@@ -18596,12 +19595,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
 			return 0, false
 		case SemanticTypePageBlockBlockquoteBlocks:
 			return 0x0e6e47c4, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -18614,8 +19617,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -18628,9 +19635,31 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
 		case SemanticTypeTranscriptionModel:
+			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
@@ -18644,6 +19673,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateForYouSettings:
@@ -18656,6 +19687,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdatesChannelDifference:
@@ -18671,6 +19704,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -18722,6 +19779,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -18730,9 +19789,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -18744,6 +19823,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsGetProfileWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodChannelsEditChannelNews:
@@ -18752,10 +19833,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x7f6a1e22, true
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
 			return 0, false
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -18786,10 +19873,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
 		case SemanticMethodMessagesAcceptURLAuth:
 			return 0x67a3f0de, true
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -18814,12 +19907,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -18839,6 +19938,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -18861,8 +19962,26 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
@@ -18871,12 +19990,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xd49f34c6, true
 		case SemanticTypeChannelFull:
 			return 0xa04e8d3a, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
 			return 0x1b0c841a, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeExportedNoPaidMessagesToken:
 			return 0, false
 		case SemanticTypeFeedFeedMessages:
@@ -18907,12 +20032,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -18941,7 +20074,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeInputWalletCardSticker:
 			return 0, false
@@ -18973,6 +20112,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
@@ -18997,12 +20138,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
 			return 0, false
 		case SemanticTypePageBlockBlockquoteBlocks:
 			return 0x0e6e47c4, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftDepositPayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
@@ -19015,8 +20160,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
 		case SemanticTypeShareThemeBackdropOption:
 			return 0, false
 		case SemanticTypeShareThemeBackdrops:
@@ -19029,9 +20178,31 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeShareThemeGift:
 			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
 		case SemanticTypeTranscriptionModel:
+			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
@@ -19045,6 +20216,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateForYouSettings:
@@ -19057,6 +20230,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdatesChannelDifference:
@@ -19070,6 +20245,30 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticTypeUserFull:
 			return 0x06cbe645, true
 		case SemanticTypeUserWallet:
+			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
 			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
@@ -19121,6 +20320,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -19129,9 +20330,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -19143,6 +20364,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsGetProfileWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodChannelsEditChannelNews:
@@ -19151,10 +20374,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x7f6a1e22, true
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
 		case SemanticMethodContactsExportNoPaidMessagesToken:
 			return 0, false
 		case SemanticMethodContactsImportNoPaidMessagesToken:
 			return 0, false
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -19185,8 +20414,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -19211,12 +20446,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesSetShareTheme:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -19236,6 +20477,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURL:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -19258,18 +20501,42 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeBotProfileWidget:
 			return 0, false
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
 			return 0x1b0c841a, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeFeedFeedMessages:
 			return 0, false
 		case SemanticTypeFeedFeedMessagesNotModified:
@@ -19298,12 +20565,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidget:
 			return 0, false
 		case SemanticTypeInputBotInlineMessageWidgetID:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -19328,7 +20603,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19358,6 +20639,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
@@ -19378,12 +20661,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypeMessagesWidgetPublicData:
 			return 0, false
 		case SemanticTypeMessagesWidgetPublicDataNotModified:
 			return 0, false
 		case SemanticTypePageBlockBlockquoteBlocks:
 			return 0x0e6e47c4, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainOfferTx:
@@ -19394,11 +20681,37 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
 		case SemanticTypeTranscriptionModel:
+			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
@@ -19412,6 +20725,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateEditForumTopic:
 			return 0, false
 		case SemanticTypeUpdateForYouSettings:
@@ -19424,6 +20739,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
 		case SemanticTypeUpdateTranscribedAudioFile:
 			return 0, false
 		case SemanticTypeUpdatesChannelDifference:
@@ -19438,8 +20755,34 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xb90c2afd, true
 		case SemanticTypeUserWallet:
 			return 0, false
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
 		case SemanticTypeWalletOnchainGiftActionBuy:
 			return 0, false
 		case SemanticTypeWalletOnchainGiftActionChangePrice:
@@ -19478,6 +20821,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -19486,9 +20831,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -19500,6 +20865,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsGetProfileWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodChannelsEditChannelNews:
@@ -19508,6 +20875,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x7f6a1e22, true
 		case SemanticMethodChannelsToggleForum:
 			return 0x3ff75734, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -19538,8 +20911,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
 		case SemanticMethodMessagesEditInlineBotMessageWidgetData:
 			return 0, false
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesEditMessageWidgetData:
 			return 0, false
 		case SemanticMethodMessagesEditWidgetData:
@@ -19562,10 +20941,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
 		case SemanticMethodMessagesSetBotWidgetQueryAnswer:
 			return 0, false
 		case SemanticMethodMessagesTranscribeAudioFile:
 			return 0, false
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -19579,6 +20964,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -19597,16 +20984,40 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotProfileWidget:
 			return 0, false
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
 		case SemanticTypeCommunityFull:
 			return 0xcbb7a507, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
 		case SemanticTypeDraftMessage:
 			return 0x60fe3294, true
 		case SemanticTypeDraftMessageEmpty:
 			return 0x1b0c841a, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeFeedFeedMessages:
 			return 0, false
 		case SemanticTypeFeedFeedMessagesNotModified:
@@ -19635,8 +21046,16 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
 		case SemanticTypeInputAiComposeStyle:
 			return 0, false
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -19657,7 +21076,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19687,6 +21112,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessageActionBotInvite:
 			return 0, false
 		case SemanticTypeMessageActionGramTransfer:
@@ -19703,8 +21130,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0x3371c354, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
 		case SemanticTypePageBlockBlockquoteBlocks:
 			return 0x0e6e47c4, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
 		case SemanticTypePaymentsStarGiftOnchainFixedSalePayload:
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainOfferTx:
@@ -19715,11 +21146,37 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypePaymentsStarGiftOnchainSalePayload:
 			return 0, false
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
 		case SemanticTypePeerSettings:
 			return 0xf47741f7, true
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
 		case SemanticTypeStarGiftUnique:
 			return 0x85f0a9cd, true
 		case SemanticTypeTranscriptionModel:
+			return 0, false
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
@@ -19729,12 +21186,18 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateChannelTooLong:
 			return 0x108d941f, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateForYouSettings:
 			return 0, false
 		case SemanticTypeUpdateReadFeed:
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
 		case SemanticTypeUpdatesChannelDifference:
 			return 0x2064674e, true
 		case SemanticTypeUpdatesChannelDifferenceTooLong:
@@ -19745,8 +21208,34 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0xa8fb1981, true
 		case SemanticTypeUserFull:
 			return 0xb90c2afd, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
 		case SemanticTypeWalletOnchainGiftActionBuy:
 			return 0, false
 		case SemanticTypeWalletOnchainGiftActionChangePrice:
@@ -19779,6 +21268,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -19787,9 +21278,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodAicomposeSetChatStyle:
 			return 0, false
@@ -19801,12 +21312,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsGetProfileWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodChannelsEditChannelNews:
 			return 0, false
 		case SemanticMethodChannelsJoinChannel:
 			return 0x7f6a1e22, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -19837,6 +21356,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesGetForumTopics:
 			return 0x3ba47bff, true
 		case SemanticMethodMessagesGetTranscriptionModels:
@@ -19849,6 +21374,12 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsAcceptStarGiftOnchainOffer:
 			return 0, false
 		case SemanticMethodPaymentsBuyStarGiftOnchain:
@@ -19862,6 +21393,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodPaymentsSendStarGiftOnchainOffer:
 			return 0, false
@@ -19880,10 +21413,34 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
 		case SemanticTypeBotProfileWidget:
 			return 0, false
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeFeedFeedMessages:
 			return 0, false
 		case SemanticTypeFeedFeedMessagesNotModified:
@@ -19912,6 +21469,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedEvent:
 			return 0, false
 		case SemanticTypeInputFeedPost:
@@ -19932,7 +21497,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -19962,13 +21533,51 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x87214192, true
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
 		case SemanticTypeUpdateBotProfileWidget:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetData:
 			return 0, false
 		case SemanticTypeUpdateBotProfileWidgetQuery:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x0f4e4e5a, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
 			return 0, false
 		case SemanticTypeUpdateForYouSettings:
 			return 0, false
@@ -19976,10 +21585,40 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
 		case SemanticTypeUserFull:
 			return 0xb90c2afd, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
 		case SemanticTypeVoipModel:
 			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
 		case SemanticTypeWalletStakingActionDeposit:
 			return 0, false
 		case SemanticTypeWalletStakingActionWithdraw:
@@ -19994,6 +21633,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -20002,9 +21643,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
 			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
 			return 0, false
 		case SemanticMethodBotsEditProfileWidgetChatData:
 			return 0, false
@@ -20014,12 +21675,20 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodBotsGetProfileWidgetQueryAnswer:
 			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
 		case SemanticMethodBotsSetBotSettings:
 			return 0, false
 		case SemanticMethodChannelsEditChannelNews:
 			return 0, false
 		case SemanticMethodChannelsJoinChannel:
 			return 0x7f6a1e22, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedDislikePost:
 			return 0, false
 		case SemanticMethodFeedGetFeed:
@@ -20050,15 +21719,29 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
 		case SemanticMethodMessagesGetVoipModels:
 			return 0, false
 		case SemanticMethodMessagesReportFeedEvents:
 			return 0, false
 		case SemanticMethodMessagesReportNotSpam:
 			return 0, false
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsGetResaleStarGiftsMerged:
 			return 0, false
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodWalletGetStakingInfo:
 			return 0, false
@@ -20071,8 +21754,32 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeFeedFeedMessages:
 			return 0xdcf754b9, true
 		case SemanticTypeFeedFeedMessagesNotModified:
@@ -20085,6 +21792,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedPost:
 			return 0, false
 		case SemanticTypeInputFeedPostText:
@@ -20101,7 +21816,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -20131,12 +21852,80 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
 		case SemanticTypeMessagesSponsoredMessages:
 			return 0xffda656d, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x87214192, true
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x0f4e4e5a, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateForYouSettings:
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
 		case SemanticTypeWalletStakingActionDeposit:
 			return 0, false
 		case SemanticTypeWalletStakingActionWithdraw:
@@ -20151,6 +21940,8 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountConfirmSimBind:
 			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
 		case SemanticMethodAccountGetSimBindState:
@@ -20159,10 +21950,38 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
 			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
+			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedGetFeed:
 			return 0x7e76d7d3, true
 		case SemanticMethodFeedGetHiddenChannels:
@@ -20181,7 +22000,21 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		case SemanticMethodWalletGetStakingInfo:
 			return 0, false
@@ -20194,8 +22027,32 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 		switch semantic {
 		case SemanticTypeAccountSimBindChallenge:
 			return 0, false
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
 		case SemanticTypeAccountSimBindState:
 			return 0, false
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
 		case SemanticTypeFeedFeedMessages:
 			return 0xdcf754b9, true
 		case SemanticTypeFeedFeedMessagesNotModified:
@@ -20208,6 +22065,14 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeFeedSourcesSettings:
 			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
 		case SemanticTypeInputFeedPost:
 			return 0, false
 		case SemanticTypeInputFeedPostText:
@@ -20224,7 +22089,13 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeInputSimBindDiagnosticSubscription:
 			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
 		case SemanticTypeInputSimInfo:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
 			return 0, false
 		case SemanticTypeKeyboardButtonBuy:
 			return 0, false
@@ -20254,11 +22125,83 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticTypeKeyboardButtonWebView:
 			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x87214192, true
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x0f4e4e5a, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
 		case SemanticTypeUpdateForYouSettings:
 			return 0, false
 		case SemanticTypeUpdateSimBindState:
 			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
+		case SemanticTypeWalletStakingInfo:
+			return 0x77f36bf3, true
 		case SemanticMethodAccountConfirmSimBind:
+			return 0, false
+		case SemanticMethodAccountConfirmSimBindNative:
 			return 0, false
 		case SemanticMethodAccountConfirmSimBindOutbound:
 			return 0, false
@@ -20268,10 +22211,38 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodAccountReportSimState:
 			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
 		case SemanticMethodAccountRequestSimBind:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
 			return 0, false
 		case SemanticMethodAccountRequestSimBindOutbound:
 			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
+			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
 		case SemanticMethodFeedGetFeed:
 			return 0x7e76d7d3, true
 		case SemanticMethodFeedGetHiddenChannels:
@@ -20288,7 +22259,413 @@ func WireID(profile Profile, semantic SemanticID) (uint32, bool) {
 			return 0, false
 		case SemanticMethodFeedTranslatePosts:
 			return 0, false
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
 		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
+			return 0, false
+		}
+	case Profile237:
+		switch semantic {
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0x0ea80490, true
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
+		case SemanticTypeInputKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
+			return 0, false
+		case SemanticTypeKeyboardButtonBuy:
+			return 0, false
+		case SemanticTypeKeyboardButtonCallback:
+			return 0, false
+		case SemanticTypeKeyboardButtonCopy:
+			return 0, false
+		case SemanticTypeKeyboardButtonGame:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestGeoLocation:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPhone:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPoll:
+			return 0, false
+		case SemanticTypeKeyboardButtonSimpleWebView:
+			return 0, false
+		case SemanticTypeKeyboardButtonSwitchInline:
+			return 0, false
+		case SemanticTypeKeyboardButtonURL:
+			return 0, false
+		case SemanticTypeKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeKeyboardButtonWebView:
+			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x87214192, true
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x0f4e4e5a, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
+		case SemanticTypeWalletStakingInfo:
+			return 0x77f36bf3, true
+		case SemanticMethodAccountConfirmSimBind:
+			return 0x6dbb3e3e, true
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
+			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
+		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
+			return 0, false
+		}
+	case Profile238:
+		switch semantic {
+		case SemanticTypeAccountSimBindNonce:
+			return 0, false
+		case SemanticTypeAccountSimBindState:
+			return 0x0ea80490, true
+		case SemanticTypeAgentModels:
+			return 0, false
+		case SemanticTypeAgentProviderKey:
+			return 0, false
+		case SemanticTypeAgentProviders:
+			return 0, false
+		case SemanticTypeAgentProvidersNotModified:
+			return 0, false
+		case SemanticTypeAgentSettings:
+			return 0, false
+		case SemanticTypeAgentModel:
+			return 0, false
+		case SemanticTypeAgentProvider:
+			return 0, false
+		case SemanticTypeBotInlineMediaResult:
+			return 0x17db940b, true
+		case SemanticTypeCodeSettings:
+			return 0xad253d78, true
+		case SemanticTypeDocumentAttributeVideo:
+			return 0x43c57c48, true
+		case SemanticTypeEphemeralMessage:
+			return 0xdd27bee9, true
+		case SemanticTypeFragmentAssignUsernameResultAssigned:
+			return 0, false
+		case SemanticTypeFragmentAssignUsernameResultWallet:
+			return 0, false
+		case SemanticTypeFragmentCollectibleInfo:
+			return 0x6ebdff91, true
+		case SemanticTypeInputBotInlineResultDocument:
+			return 0xfff8fdc4, true
+		case SemanticTypeInputKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeInputKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeInputPasskeyCredentialFirebasePNV:
+			return 0, false
+		case SemanticTypeInputSimEnvironment:
+			return 0, false
+		case SemanticTypeInputSimSlot:
+			return 0, false
+		case SemanticTypeInputSimStatus:
+			return 0, false
+		case SemanticTypeKeyboardButtonBuy:
+			return 0, false
+		case SemanticTypeKeyboardButtonCallback:
+			return 0, false
+		case SemanticTypeKeyboardButtonCopy:
+			return 0, false
+		case SemanticTypeKeyboardButtonGame:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestGeoLocation:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPeer:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPhone:
+			return 0, false
+		case SemanticTypeKeyboardButtonRequestPoll:
+			return 0, false
+		case SemanticTypeKeyboardButtonSimpleWebView:
+			return 0, false
+		case SemanticTypeKeyboardButtonSwitchInline:
+			return 0, false
+		case SemanticTypeKeyboardButtonURL:
+			return 0, false
+		case SemanticTypeKeyboardButtonURLAuth:
+			return 0, false
+		case SemanticTypeKeyboardButtonUserProfile:
+			return 0, false
+		case SemanticTypeKeyboardButtonWebView:
+			return 0, false
+		case SemanticTypeMessage:
+			return 0x7600b9d3, true
+		case SemanticTypeMessagesTranscribedAudio:
+			return 0xcfb9d957, true
+		case SemanticTypePaymentsResaleStarGifts:
+			return 0x947a12df, true
+		case SemanticTypePaymentsUnlistedStarGifts:
+			return 0, false
+		case SemanticTypeRect:
+			return 0, false
+		case SemanticTypeSimBindPromptBind:
+			return 0, false
+		case SemanticTypeSimBindPromptPermission:
+			return 0, false
+		case SemanticTypeSimBindPromptWarning:
+			return 0, false
+		case SemanticTypeSimMatchStatusMatched:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoNumberOnSim:
+			return 0, false
+		case SemanticTypeSimMatchStatusNoPermission:
+			return 0, false
+		case SemanticTypeSimMatchStatusNumberMismatch:
+			return 0, false
+		case SemanticTypeSimMatchStatusSimMissing:
+			return 0, false
+		case SemanticTypeSimMatchStatusUnsupported:
+			return 0, false
+		case SemanticTypeStarGiftUnique:
+			return 0x87214192, true
+		case SemanticTypeTranscriptionTimestamp:
+			return 0, false
+		case SemanticTypeUpdateAgentSettings:
+			return 0, false
+		case SemanticTypeUpdateChannelTooLong:
+			return 0x97926e24, true
+		case SemanticTypeUpdateDeleteMessagesUpTo:
+			return 0, false
+		case SemanticTypeUpdateTranscribedAudio:
+			return 0x0084cd5a, true
+		case SemanticTypeUpdateTranscribedAudioFile:
+			return 0x734c2e7b, true
+		case SemanticTypeVideoMessageDisplayMetadata:
+			return 0, false
+		case SemanticTypeVideoMessageMappedTrack:
+			return 0, false
+		case SemanticTypeVideoMessageShapeCircle:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHeart:
+			return 0, false
+		case SemanticTypeVideoMessageShapeHexagon:
+			return 0, false
+		case SemanticTypeVideoMessageShapeSquircle:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEvent:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataLayout:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipCorner:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataPipMove:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataShape:
+			return 0, false
+		case SemanticTypeVideoMessageTrackEventDataTrackMap:
+			return 0, false
+		case SemanticTypeWalletCard:
+			return 0x8ed043b1, true
+		case SemanticMethodAccountConfirmSimBind:
+			return 0x6dbb3e3e, true
+		case SemanticMethodAccountConfirmSimBindNative:
+			return 0, false
+		case SemanticMethodAccountReportSimStatus:
+			return 0, false
+		case SemanticMethodAccountRequestSimBindNative:
+			return 0, false
+		case SemanticMethodAgentConnect:
+			return 0, false
+		case SemanticMethodAgentDisconnect:
+			return 0, false
+		case SemanticMethodAgentGetModels:
+			return 0, false
+		case SemanticMethodAgentGetProviders:
+			return 0, false
+		case SemanticMethodAgentGetSettings:
+			return 0, false
+		case SemanticMethodAgentSetActiveProvider:
+			return 0, false
+		case SemanticMethodAgentSetEffort:
+			return 0, false
+		case SemanticMethodAgentSetModel:
+			return 0, false
+		case SemanticMethodBotsSetBotInfo:
+			return 0x10cf3123, true
+		case SemanticMethodContactsBlock:
+			return 0x2e2e8734, true
+		case SemanticMethodEphemeralEditMessage:
+			return 0xcf9c725b, true
+		case SemanticMethodEphemeralSendMessage:
+			return 0xba8d5f35, true
+		case SemanticMethodFragmentAssignUsername:
+			return 0, false
+		case SemanticMethodMessagesEditInlineBotMessage:
+			return 0xa423bb51, true
+		case SemanticMethodMessagesEditMessage:
+			return 0xb106e66c, true
+		case SemanticMethodMessagesSendMedia:
+			return 0x0330e77f, true
+		case SemanticMethodMessagesTranslateRichMessage:
+			return 0x1a542004, true
+		case SemanticMethodMessagesTranslateText:
+			return 0xa5eec345, true
+		case SemanticMethodPaymentsGetStarGiftWithdrawalURLLegacy:
+			return 0, false
+		case SemanticMethodPaymentsGetUnlistedStarGifts:
 			return 0, false
 		}
 	case ProfileCanonical:
@@ -20348,6 +22725,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannelAdminLogEventActionToggleForum, true
 	case 0x02e16c98:
 		return SemanticTypeInputStarGiftAuction, true
+	case 0x02f20488:
+		return SemanticTypeSimMatchStatusNoNumberOnSim, true
 	case 0x02ff29d3:
 		return SemanticTypeTextBotCommand, true
 	case 0x031224c3:
@@ -20422,6 +22801,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesReceivedMessages, true
 	case 0x05f58d0f:
 		return SemanticMethodContactsSearch, true
+	case 0x061636c5:
+		return SemanticTypeAccountSimBindState, true
 	case 0x062cc1bc:
 		return SemanticTypeWalletTransactionPeerAddress, true
 	case 0x062dd747:
@@ -20548,8 +22929,12 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateStickerSetsOrder, true
 	case 0x0bd915c0:
 		return SemanticTypeStarsTopupOption, true
+	case 0x0bdca781:
+		return SemanticTypeSimMatchStatusNoPermission, true
 	case 0x0be77b4a:
 		return SemanticMethodPremiumGetMyBoosts, true
+	case 0x0c1032f2:
+		return SemanticTypeTranscriptionTimestamp, true
 	case 0x0c5181ac:
 		return SemanticTypeExportedChatlistInvite, true
 	case 0x0c94511c:
@@ -20620,6 +23005,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesGetInlineGameHighScores, true
 	case 0x0f91b065:
 		return SemanticMethodPaymentsExportInvoice, true
+	case 0x0fa72139:
+		return SemanticMethodMessagesTranslateRichMessage, true
 	case 0x1013fd9e:
 		return SemanticMethodContactsDeleteByPhones, true
 	case 0x104fc872:
@@ -20782,6 +23169,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeSendMessageGeoLocationAction, true
 	case 0x1782cbb1:
 		return SemanticMethodAicomposeSaveTone, true
+	case 0x1792bf72:
+		return SemanticTypeVideoMessageTrackEventDataShape, true
 	case 0x17aeb75a:
 		return SemanticMethodBotsAddPreviewMedia, true
 	case 0x17b7a20b:
@@ -20984,6 +23373,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateNewMessage, true
 	case 0x1f307eb7:
 		return SemanticTypeAccountSavedRingtoneConverted, true
+	case 0x1f38da69:
+		return SemanticTypeMessagesTranscribedAudio, true
 	case 0x1f4a0e87:
 		return SemanticMethodPaymentsCreateStarGiftCollection, true
 	case 0x1fa01357:
@@ -21014,6 +23405,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputStarsTransaction, true
 	case 0x2085c238:
 		return SemanticTypeInputSavedStarGiftSlug, true
+	case 0x20876ce1:
+		return SemanticTypeWalletCard, true
 	case 0x208de40b:
 		return SemanticMethodMessagesGetVoipModels, true
 	case 0x208e68c9:
@@ -21032,6 +23425,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodBotsGetAccessSettings, true
 	case 0x21461b5d:
 		return SemanticTypePrivacyValueAllowBots, true
+	case 0x217e5447:
+		return SemanticMethodAgentSetModel, true
 	case 0x219c34e6:
 		return SemanticMethodPhoneToggleGroupCallStartSubscription, true
 	case 0x21a548f3:
@@ -21064,10 +23459,16 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputMediaAreaChannelPost, true
 	case 0x227d824b:
 		return SemanticMethodPaymentsGetSavedInfo, true
+	case 0x22875ffe:
+		return SemanticMethodAccountReportSimStatus, true
+	case 0x22bae135:
+		return SemanticMethodEphemeralEditMessage, true
 	case 0x22c44bc8:
 		return SemanticTypeDraftMessageEmpty, true
 	case 0x22ddd30c:
 		return SemanticMethodMessagesGetReplies, true
+	case 0x22e0aff0:
+		return SemanticTypeSimBindPromptPermission, true
 	case 0x23209745:
 		return SemanticTypeChannelAdminLogEventActionStartGroupCall, true
 	case 0x2331b22d:
@@ -21082,6 +23483,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAuthSentCodeSuccess, true
 	case 0x23e91ba3:
 		return SemanticTypeBotPreviewMedia, true
+	case 0x2423aeb9:
+		return SemanticTypeVideoMessageTrackEventDataPipCorner, true
 	case 0x2433dc92:
 		return SemanticMethodPaymentsGetStarsRevenueWithdrawalURL, true
 	case 0x243e1c66:
@@ -21240,6 +23643,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAuthImportWebTokenAuthorization, true
 	case 0x2dbf3432:
 		return SemanticTypePhoneGroupCallStreamRtmpURL, true
+	case 0x2dc04837:
+		return SemanticTypeRect, true
 	case 0x2dc173c8:
 		return SemanticTypeInputEncryptedFileBigUploaded, true
 	case 0x2dca16b8:
@@ -21354,6 +23759,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageEntitySpoiler, true
 	case 0x32d439a4:
 		return SemanticMethodMessagesSendEncryptedService, true
+	case 0x32d50b38:
+		return SemanticTypeAgentModels, true
 	case 0x32da9e9c:
 		return SemanticTypeInputStickerSetItem, true
 	case 0x3334b0f0:
@@ -21366,6 +23773,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputBotInlineMessageMediaAuto, true
 	case 0x338bcf1c:
 		return SemanticMethodWalletTonConnectRegisterKey, true
+	case 0x33908b3e:
+		return SemanticMethodMessagesEditInlineBotMessage, true
 	case 0x339bef6c:
 		return SemanticTypeRequestPeerTypeBroadcast, true
 	case 0x33b8e5eb:
@@ -21392,6 +23801,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeSecureValueErrorTranslationFiles, true
 	case 0x34a2f297:
 		return SemanticTypeUsersSavedMusic, true
+	case 0x34b22519:
+		return SemanticTypeDocumentAttributeVideo, true
 	case 0x34c3bb53:
 		return SemanticTypeChannelParticipantAdmin, true
 	case 0x34e46ca8:
@@ -21464,6 +23875,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAuthRecoverPassword, true
 	case 0x37148dbb:
 		return SemanticMethodPaymentsGetPaymentForm, true
+	case 0x371baa0c:
+		return SemanticTypeSimMatchStatusUnsupported, true
 	case 0x37257e99:
 		return SemanticTypeInputPeerPhotoFileLocation, true
 	case 0x372efcd0:
@@ -21644,6 +24057,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesReportReaction, true
 	case 0x3f6d7b68:
 		return SemanticTypeJSONNull, true
+	case 0x3f7eac83:
+		return SemanticTypeVideoMessageShapeHexagon, true
 	case 0x3fa33fcf:
 		return SemanticTypeInlineButtonTypeUserProfile, true
 	case 0x3fa464c8:
@@ -21714,6 +24129,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChat, true
 	case 0x41df43fc:
 		return SemanticTypeSavedStarGift, true
+	case 0x41ff3dd7:
+		return SemanticTypeAgentSettings, true
 	case 0x4203998f:
 		return SemanticTypeMessagesTranslatedRichMessage, true
 	case 0x4203c5ef:
@@ -21754,6 +24171,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeDefaultHistoryTTL, true
 	case 0x43c57c48:
 		return SemanticTypeDocumentAttributeVideo, true
+	case 0x43f756ad:
+		return SemanticTypeAgentProvidersNotModified, true
 	case 0x43fe19f3:
 		return SemanticMethodMessagesCheckHistoryImport, true
 	case 0x4423e6c5:
@@ -21812,6 +24231,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeRecentMeURLUnknown, true
 	case 0x472455aa:
 		return SemanticMethodMessagesGetPaidReactionPrivacy, true
+	case 0x47327c87:
+		return SemanticTypeAgentProvider, true
 	case 0x4792929b:
 		return SemanticTypeMessageActionScreenshotTaken, true
 	case 0x47a971e0:
@@ -21974,6 +24395,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePageBlockPullquote, true
 	case 0x4f47a016:
 		return SemanticMethodMessagesSetDefaultReaction, true
+	case 0x4f4956e5:
+		return SemanticTypePaymentsResaleStarGifts, true
 	case 0x4f58a237:
 		return SemanticTypeButtonTypeRequestPeer, true
 	case 0x4f96cb18:
@@ -22010,6 +24433,10 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeFeedPosition, true
 	case 0x5060a3f4:
 		return SemanticTypeMessageActionSetChatWallPaper, true
+	case 0x508ffc04:
+		return SemanticMethodAccountRequestSimBindNative, true
+	case 0x5097fa34:
+		return SemanticTypeFragmentAssignUsernameResultAssigned, true
 	case 0x50a04e45:
 		return SemanticTypeAccountPrivacyRules, true
 	case 0x50a38e0e:
@@ -22054,6 +24481,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeStorageFileMp3, true
 	case 0x52928bca:
 		return SemanticTypeChatReactionsAll, true
+	case 0x52a9fe38:
+		return SemanticTypeSimMatchStatusMatched, true
 	case 0x52d8ccd9:
 		return SemanticTypeMessageMediaDocument, true
 	case 0x5334759c:
@@ -22096,6 +24525,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeWebPageAttributeTheme, true
 	case 0x54c01850:
 		return SemanticTypeUpdateChatDefaultBannedRights, true
+	case 0x54dec275:
+		return SemanticTypeUpdateChannelTooLong, true
 	case 0x54e70c31:
 		return SemanticTypeWalletTransactionPeerChannel, true
 	case 0x55188a2e:
@@ -22116,6 +24547,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateLangPack, true
 	case 0x560f8935:
 		return SemanticTypeMessagesSentEncryptedMessage, true
+	case 0x5617ad8a:
+		return SemanticTypeVideoMessageTrackEventDataLayout, true
 	case 0x564edaeb:
 		return SemanticTypeStoriesAlbumsNotModified, true
 	case 0x564fe691:
@@ -22134,6 +24567,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPhoneStartScheduledGroupCall, true
 	case 0x56987bd5:
 		return SemanticMethodMessagesDeleteRevokedExportedChatInvites, true
+	case 0x56a3cbbd:
+		return SemanticMethodMessagesEditMessage, true
 	case 0x56d6a247:
 		return SemanticTypeChannelAdminLogEventActionToggleGroupCallSetting, true
 	case 0x56da0b3f:
@@ -22170,6 +24605,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannelAdminLogEventActionChangePeerColor, true
 	case 0x57adc690:
 		return SemanticTypePhoneCallDiscardReasonHangup, true
+	case 0x57af76ca:
+		return SemanticMethodMessagesSendMedia, true
 	case 0x57bbd166:
 		return SemanticMethodStoriesActivateStealthMode, true
 	case 0x57de635e:
@@ -22228,6 +24665,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputPrivacyValueAllowBots, true
 	case 0x5a50fca4:
 		return SemanticTypeChannelAdminLogEventActionExportedInviteDelete, true
+	case 0x5a552844:
+		return SemanticMethodAccountConfirmSimBind, true
 	case 0x5a592a6c:
 		return SemanticTypeHelpConfigSimple, true
 	case 0x5a686d7c:
@@ -22358,10 +24797,14 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodHelpGetAppConfig, true
 	case 0x61f0d4c7:
 		return SemanticTypeEncryptedChat, true
+	case 0x61fe255a:
+		return SemanticTypeInputBotInlineResultDocument, true
 	case 0x621d5fa0:
 		return SemanticMethodStatsLoadAsyncGraph, true
 	case 0x623a8fa0:
 		return SemanticTypeURLAuthResultAccepted, true
+	case 0x6269af9f:
+		return SemanticTypeFragmentCollectibleInfo, true
 	case 0x628c9224:
 		return SemanticTypeMissingInvitee, true
 	case 0x628cbc6f:
@@ -22372,6 +24815,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputTonConnectOauthSession, true
 	case 0x62ba04d9:
 		return SemanticTypeUpdateNewChannelMessage, true
+	case 0x62c97de4:
+		return SemanticMethodFragmentAssignUsername, true
 	case 0x62d706b8:
 		return SemanticTypeUsersUsers, true
 	case 0x62dc8b48:
@@ -22404,6 +24849,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeSecureFileEmpty, true
 	case 0x64407ea7:
 		return SemanticTypeMonoForumDialog, true
+	case 0x6441a024:
+		return SemanticTypeSimMatchStatusNumberMismatch, true
 	case 0x644f15c0:
 		return SemanticMethodAuthInitFirebasePnvLogin, true
 	case 0x64600527:
@@ -22560,6 +25007,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePrivacyValueAllowChatParticipants, true
 	case 0x6b39f4ec:
 		return SemanticTypePaymentsStarGiftAuctionState, true
+	case 0x6b3c7f34:
+		return SemanticTypeInputSimEnvironment, true
 	case 0x6b7da746:
 		return SemanticMethodPremiumApplyBoost, true
 	case 0x6ba2cbec:
@@ -22572,6 +25021,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePaymentsStarsRevenueStats, true
 	case 0x6c24f3dd:
 		return SemanticTypeTopPeerCategoryBotsGuestChat, true
+	case 0x6c329f87:
+		return SemanticTypeSimBindPromptBind, true
 	case 0x6c37c15c:
 		return SemanticTypeDocumentAttributeImageSize, true
 	case 0x6c3f19b9:
@@ -22754,6 +25205,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPaymentsConvertStarGift, true
 	case 0x74cda504:
 		return SemanticTypeMessagePeerVoteInputOption, true
+	case 0x74cf44fe:
+		return SemanticMethodContactsBlock, true
 	case 0x74d8be99:
 		return SemanticTypeUpdateSavedRingtones, true
 	case 0x74fae13a:
@@ -22848,6 +25301,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAuthFirebasePnvSignUp, true
 	case 0x78499170:
 		return SemanticMethodStoriesGetPeerMaxIDs, true
+	case 0x784d7e10:
+		return SemanticTypeAgentProviderKey, true
 	case 0x78515775:
 		return SemanticMethodAccountUpdateProfile, true
 	case 0x788464e1:
@@ -22856,6 +25311,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodUsersGetSavedMusic, true
 	case 0x78d4dec1:
 		return SemanticTypeUpdateShort, true
+	case 0x78f1d2c7:
+		return SemanticMethodAgentSetEffort, true
 	case 0x78fbf3a8:
 		return SemanticTypeStarGiftAttributeRarityEpic, true
 	case 0x7903e3d9:
@@ -22904,6 +25361,10 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeChannel, true
 	case 0x7adc669d:
 		return SemanticMethodContactsGetContactIDs, true
+	case 0x7ae5536d:
+		return SemanticMethodAccountConfirmSimBindNative, true
+	case 0x7af0f2ff:
+		return SemanticTypeInputSimSlot, true
 	case 0x7b197dc8:
 		return SemanticTypeUserStatusRecently, true
 	case 0x7b393160:
@@ -23048,6 +25509,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageEntityItalic, true
 	case 0x829d99da:
 		return SemanticTypeSecureRequiredType, true
+	case 0x82b28db6:
+		return SemanticTypeSimMatchStatusSimMissing, true
 	case 0x82c9e290:
 		return SemanticTypeMessagesFoundStickers, true
 	case 0x82d1f706:
@@ -23150,6 +25613,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateGeoLiveViewed, true
 	case 0x87214192:
 		return SemanticTypeStarGiftUnique, true
+	case 0x872297f2:
+		return SemanticTypeAgentProviders, true
 	case 0x8763d3e1:
 		return SemanticTypeChatParticipantsForbidden, true
 	case 0x87704394:
@@ -23390,6 +25855,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageActionGameScore, true
 	case 0x92b4494c:
 		return SemanticMethodMessagesSearchEmojiStickerSets, true
+	case 0x92c86cf3:
+		return SemanticTypeBotInlineMediaResult, true
 	case 0x92ceddd4:
 		return SemanticMethodMessagesCreateChat, true
 	case 0x92f6e797:
@@ -23498,6 +25965,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodChannelsToggleViewForumAsMessages, true
 	case 0x974392f2:
 		return SemanticMethodPhoneToggleGroupCallSettings, true
+	case 0x97926e24:
+		return SemanticTypeUpdateChannelTooLong, true
 	case 0x97e8bebe:
 		return SemanticTypeNotificationSoundDefault, true
 	case 0x9801d2f7:
@@ -23588,6 +26057,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessagesSponsoredMessages, true
 	case 0x9ab0feaf:
 		return SemanticTypeChannelsChannelParticipants, true
+	case 0x9abcf719:
+		return SemanticMethodAgentDisconnect, true
 	case 0x9adf82fe:
 		return SemanticMethodAccountUpdateWebBrowserSettings, true
 	case 0x9ae228e2:
@@ -23754,6 +26225,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodPaymentsGetUniqueStarGift, true
 	case 0xa1b70815:
 		return SemanticMethodBotsGetBotRecommendations, true
+	case 0xa1e909fc:
+		return SemanticTypeUpdateDeleteMessagesUpTo, true
 	case 0xa20db0e5:
 		return SemanticTypeUpdateDeleteMessages, true
 	case 0xa2185cab:
@@ -24300,6 +26773,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputNotifyPeer, true
 	case 0xb8d0afdf:
 		return SemanticTypeAccountDaysTTL, true
+	case 0xb8dc973e:
+		return SemanticMethodBotsSetBotInfo, true
 	case 0xb8ea86a9:
 		return SemanticTypeInputPeerColorCollectible, true
 	case 0xb8f106e3:
@@ -24348,6 +26823,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePollResults, true
 	case 0xba8d5f35:
 		return SemanticMethodEphemeralSendMessage, true
+	case 0xba97db77:
+		return SemanticTypeUpdateAgentSettings, true
 	case 0xba9ee679:
 		return SemanticMethodMessagesRequestChatJoinWebView, true
 	case 0xbaa17834:
@@ -24396,6 +26873,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePrivacyKeyStatusTimestamp, true
 	case 0xbc799737:
 		return SemanticTypeBoolFalse, true
+	case 0xbcb25188:
+		return SemanticMethodAgentSetActiveProvider, true
 	case 0xbcc4af10:
 		return SemanticTypeKeyboardButtonCopy, true
 	case 0xbcf22685:
@@ -24468,6 +26947,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeFeedForYouFeed, true
 	case 0xbec268ef:
 		return SemanticTypeUpdateNotifySettings, true
+	case 0xbecc02d8:
+		return SemanticTypeInputSimStatus, true
 	case 0xbedc9822:
 		return SemanticTypeStatsGraphError, true
 	case 0xbf0693d4:
@@ -24476,6 +26957,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodBotsGetRequestedWebViewButton, true
 	case 0xbf4dea82:
 		return SemanticTypePageBlockTable, true
+	case 0xbf7291fb:
+		return SemanticTypeVideoMessageTrackEvent, true
 	case 0xbf7d6572:
 		return SemanticTypeMessageActionNoForwardsToggle, true
 	case 0xbf899aa0:
@@ -24638,6 +27121,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputInvoiceMessage, true
 	case 0xc5ba3d86:
 		return SemanticMethodAccountReportPeer, true
+	case 0xc5f46c2a:
+		return SemanticTypeVideoMessageMappedTrack, true
 	case 0xc624b16e:
 		return SemanticTypeMessageActionPaymentSent, true
 	case 0xc661ad08:
@@ -24654,6 +27139,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessageEntityDiffReplace, true
 	case 0xc6dc0c66:
 		return SemanticTypeMessagesFeaturedStickersNotModified, true
+	case 0xc6f3afb3:
+		return SemanticTypeStarGiftUnique, true
 	case 0xc704147d:
 		return SemanticMethodBotsRemoveUsername, true
 	case 0xc727bb3b:
@@ -24692,6 +27179,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeUpdateGroupCallEncryptedMessage, true
 	case 0xc982eaba:
 		return SemanticTypeCDNPublicKey, true
+	case 0xc989bb31:
+		return SemanticTypeUpdateTranscribedAudioFile, true
 	case 0xc99b1950:
 		return SemanticTypeBotAppSettings, true
 	case 0xc9a47b0b:
@@ -24804,6 +27293,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodChatlistsGetExportedInvites, true
 	case 0xce0d37b0:
 		return SemanticTypePageBlockAnchor, true
+	case 0xce0e7413:
+		return SemanticMethodAgentGetProviders, true
 	case 0xceaa3ea1:
 		return SemanticTypeMessageMediaGiveawayResults, true
 	case 0xcecc1134:
@@ -24842,6 +27333,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesGetMyStickers, true
 	case 0xd0e482b2:
 		return SemanticTypePhoneGroupCallStreamChannels, true
+	case 0xd0f23e7c:
+		return SemanticTypeVideoMessageTrackEventDataPipMove, true
 	case 0xd1219bdd:
 		return SemanticTypeInputPrivacyKeyAddedByPhone, true
 	case 0xd1451883:
@@ -24902,6 +27395,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesToggleTodoCompleted, true
 	case 0xd3f924eb:
 		return SemanticTypeMessagesStickerSetNotModified, true
+	case 0xd42e08eb:
+		return SemanticTypeVideoMessageDisplayMetadata, true
 	case 0xd433ad73:
 		return SemanticTypeIPPort, true
 	case 0xd45ab096:
@@ -24928,6 +27423,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodMessagesGetEmojiURL, true
 	case 0xd5b3b9f9:
 		return SemanticTypeEmojiKeyword, true
+	case 0xd5d43c2a:
+		return SemanticTypeAgentModel, true
 	case 0xd5e58274:
 		return SemanticTypePaymentsCheckCanSendGiftResultFail, true
 	case 0xd5f0ad91:
@@ -24996,6 +27493,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputGroupCall, true
 	case 0xd8c72eec:
 		return SemanticMethodWalletReplaceWallet, true
+	case 0xd90a0d4a:
+		return SemanticTypeWalletStakingInfo, true
 	case 0xd90d8dfe:
 		return SemanticTypeAttachMenuBot, true
 	case 0xd912a59c:
@@ -25048,6 +27547,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePaymentsStarGiftActiveAuctionsNotModified, true
 	case 0xdb64fd34:
 		return SemanticTypeAccountTmpPassword, true
+	case 0xdb716a17:
+		return SemanticTypeVideoMessageShapeHeart, true
 	case 0xdb7e1747:
 		return SemanticMethodAccountResetNotifySettings, true
 	case 0xdb909ec2:
@@ -25100,6 +27601,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodInvokeWithBusinessConnection, true
 	case 0xdd39316a:
 		return SemanticMethodAicomposeDeleteTone, true
+	case 0xdd3bb089:
+		return SemanticTypeSimBindPromptWarning, true
 	case 0xdd6a8f48:
 		return SemanticTypeSendMessageGamePlayAction, true
 	case 0xddb5ab75:
@@ -25154,6 +27657,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessagesBotResults, true
 	case 0xe04b5ceb:
 		return SemanticTypeChannelParticipantsMentions, true
+	case 0xe051a698:
+		return SemanticTypeAccountSimBindNonce, true
 	case 0xe062db83:
 		return SemanticTypeInputMessagesFilterContacts, true
 	case 0xe06645fa:
@@ -25336,6 +27841,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodBotsSetJoinChatResults, true
 	case 0xe785a43f:
 		return SemanticMethodChannelsGetSendAs, true
+	case 0xe7d6141a:
+		return SemanticTypeVideoMessageShapeSquircle, true
 	case 0xe7e82e12:
 		return SemanticTypePendingSuggestion, true
 	case 0xe7ff068a:
@@ -25366,6 +27873,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeBotsBotInfo, true
 	case 0xe8c61aa8:
 		return SemanticTypeUpdateBotProfileWidgetData, true
+	case 0xe8d52912:
+		return SemanticMethodAgentGetModels, true
 	case 0xe8fd8014:
 		return SemanticTypePeerBlocked, true
 	case 0xe90ebb59:
@@ -25422,6 +27931,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessagesReactions, true
 	case 0xeb032884:
 		return SemanticTypeContactsSponsoredPeers, true
+	case 0xeb155c78:
+		return SemanticTypeVideoMessageShapeCircle, true
 	case 0xeb2b4cf6:
 		return SemanticMethodAccountGetGlobalPrivacySettings, true
 	case 0xeb49081d:
@@ -25454,6 +27965,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountRegisterDevice, true
 	case 0xeca4f8d4:
 		return SemanticTypeInlineButtonTypeURL, true
+	case 0xeca706e7:
+		return SemanticTypeVideoMessageTrackEventDataTrackMap, true
 	case 0xecb62fa0:
 		return SemanticTypeFeedInterestCategories, true
 	case 0xece2a0e6:
@@ -25530,6 +28043,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeMessagesAffectedFoundMessages, true
 	case 0xefb2b617:
 		return SemanticTypeGroupCall, true
+	case 0xefbae50e:
+		return SemanticTypeUpdateTranscribedAudio, true
 	case 0xefd48c89:
 		return SemanticMethodMessagesGetDialogFilters, true
 	case 0xefd9a6a2:
@@ -25564,6 +28079,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePageBlockSubheader, true
 	case 0xf12e57c9:
 		return SemanticMethodChannelsEditPhoto, true
+	case 0xf1313709:
+		return SemanticTypeCodeSettings, true
 	case 0xf132e3ef:
 		return SemanticMethodBotsAllowSendMessage, true
 	case 0xf13bbcd7:
@@ -25622,6 +28139,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeInputMediaStakeDice, true
 	case 0xf3ae2eed:
 		return SemanticTypeHelpUserInfoEmpty, true
+	case 0xf3d2c453:
+		return SemanticMethodEphemeralSendMessage, true
 	case 0xf3e0da33:
 		return SemanticTypeInputChatlistDialogFilter, true
 	case 0xf3ed4c73:
@@ -25688,6 +28207,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountConfirmSimBindOutbound, true
 	case 0xf624bc1e:
 		return SemanticMethodMessagesEditMessageWidgetData, true
+	case 0xf635d2ef:
+		return SemanticMethodMessagesTranslateText, true
 	case 0xf64daf43:
 		return SemanticMethodMessagesRequestEncryption, true
 	case 0xf64f54f7:
@@ -25698,6 +28219,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePrivacyValueDisallowBots, true
 	case 0xf6e26854:
 		return SemanticMethodPaymentsApplyGiftCode, true
+	case 0xf70de2b1:
+		return SemanticTypeFragmentAssignUsernameResultWallet, true
 	case 0xf72e0ed9:
 		return SemanticTypeBotVerification, true
 	case 0xf731a9f4:
@@ -25748,6 +28271,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeAccountPasskeys, true
 	case 0xf8ec284b:
 		return SemanticTypePeerSelfLocated, true
+	case 0xf901a47e:
+		return SemanticTypeMessage, true
 	case 0xf92424d2:
 		return SemanticTypeChannelAdminLogEventActionParticipantMute, true
 	case 0xf932b52d:
@@ -25802,6 +28327,8 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypePhoneCallDiscardReasonBusy, true
 	case 0xfaff629d:
 		return SemanticTypeMessagesMyStickers, true
+	case 0xfb0f9757:
+		return SemanticMethodAgentGetSettings, true
 	case 0xfb197a65:
 		return SemanticTypePhoto, true
 	case 0xfb4c496c:
@@ -25814,8 +28341,12 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticTypeTopPeerCategoryPeers, true
 	case 0xfb8fe43c:
 		return SemanticTypePaymentsSavedInfo, true
+	case 0xfb9b5858:
+		return SemanticTypeEphemeralMessage, true
 	case 0xfb9c547a:
 		return SemanticTypeUpdateEmojiGameInfo, true
+	case 0xfb9efc85:
+		return SemanticMethodPaymentsGetUnlistedStarGifts, true
 	case 0xfbba9ede:
 		return SemanticMethodPaymentsAcceptStarGiftOnchainOffer, true
 	case 0xfbd2c296:
@@ -25898,6 +28429,10 @@ func semanticByWireID(id uint32) (SemanticID, bool) {
 		return SemanticMethodAccountInstallWallPaper, true
 	case 0xfef48f62:
 		return SemanticMethodMessagesSendMessage, true
+	case 0xff089caa:
+		return SemanticTypePaymentsUnlistedStarGifts, true
+	case 0xff2471ec:
+		return SemanticMethodAgentConnect, true
 	case 0xff3b33b4:
 		return SemanticTypeWidgetQueryTypeSentTransaction, true
 	case 0xff544e65:

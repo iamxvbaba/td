@@ -14,12 +14,6 @@ import (
 // historical profile keeps its own wire and drops the new members; decoding the
 // historical FeedMessages variants supplies the empty settings.
 
-func TestLayer237CanonicalProfile(t *testing.T) {
-	if tg.Layer != 237 || ProfileCanonical != Profile237 {
-		t.Fatalf("canonical Layer = tg:%d profile:%d, want 237", tg.Layer, ProfileCanonical)
-	}
-}
-
 func layer237Authorization(simBindPrimary bool) *tg.Authorization {
 	value := &tg.Authorization{
 		Hash:          1,

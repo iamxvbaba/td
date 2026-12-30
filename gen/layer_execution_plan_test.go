@@ -243,10 +243,11 @@ func TestLayerExecutionPlanRealSchemaIsSparse(t *testing.T) {
 	if len(model.BodyPlans)*4 >= len(model.Routes) {
 		t.Fatalf("sparse body-plan ratio regressed: plans=%d routes=%d", len(model.BodyPlans), len(model.Routes))
 	}
-	// Layer 237 adds the SIM-bind and feed-settings definitions plus one exact
-	// profile, leaving 2732/1332/1284 deduplicated plans. Byte/line caps remain
-	// unchanged in the source gate.
-	if len(model.BodyPlans) > 2740 || len(model.PreflightPlans) > 1380 || len(model.ResultPlans) > 1300 {
+	// Layers 238-239 add the agent, SIM-status, transcription and video-message
+	// display definitions plus two exact profiles, leaving 3267/1402/1434
+	// deduplicated plans. Byte/line caps are updated separately in the source
+	// gate for the sparse sidecar growth.
+	if len(model.BodyPlans) > 3275 || len(model.PreflightPlans) > 1410 || len(model.ResultPlans) > 1440 {
 		t.Fatalf("sparse plan budget regressed: body=%d preflight=%d result=%d", len(model.BodyPlans), len(model.PreflightPlans), len(model.ResultPlans))
 	}
 }
@@ -276,7 +277,7 @@ func TestLayerScanModelRealSchemaStaysCompact(t *testing.T) {
 	if wires < 2000 {
 		t.Fatalf("scanner wire universe is incomplete: %d", wires)
 	}
-	if len(model.Bodies) > 1510 {
+	if len(model.Bodies) > 1560 {
 		t.Fatalf("scanner body deduplication regressed: %d", len(model.Bodies))
 	}
 }
@@ -304,10 +305,11 @@ func TestLayerSparseCodecModelRealSchemaStaysCompact(t *testing.T) {
 	}
 	t.Logf("sparse typed codec wires=%d families=%d classes=%d result_plans=%d",
 		wires, len(model.FamilyDeclarations), len(model.ClassDeclarations), len(model.SparseResultPlans))
-	// Layer 234 measured 1581 wires; Layers 235-236 stay within the same
-	// bounded surface after the bot-profile widget and read-feed updates.
-	// Keep the independent source-byte/line and execution-plan ratio gates.
-	if wires > 1650 || len(model.FamilyDeclarations) > 4000 || len(model.ClassDeclarations) > 1000 || len(model.SparseResultPlans) > 350 {
+	// Layers 238-239 add the agent, SIM-status, transcription and video-message
+	// display constructors, measuring 1718 wires / 3127 families / 526 classes /
+	// 355 result plans. Keep the independent source-byte/line and
+	// execution-plan ratio gates.
+	if wires > 1730 || len(model.FamilyDeclarations) > 3200 || len(model.ClassDeclarations) > 550 || len(model.SparseResultPlans) > 360 {
 		t.Fatalf("sparse typed codec budget regressed: wires=%d families=%d classes=%d result_plans=%d",
 			wires, len(model.FamilyDeclarations), len(model.ClassDeclarations), len(model.SparseResultPlans))
 	}
@@ -333,8 +335,10 @@ func TestLayerWrapperModelRealSchemaStaysCompact(t *testing.T) {
 	t.Logf("sparse wrappers bodies=%d unprofiled_invariants=%d known_rpc_ids=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
 	// Layer 236 measured 11 bodies; the joinChannel wire retag at Layer 235
 	// removed one unprofiled invariant (397). Layer 237 retags the
-	// feed.FeedMessages variants and drops two more (395).
-	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 395 || len(model.KnownRPCWireIDs) < 800 {
+	// feed.FeedMessages variants and drops two more (395). Layers 238-239
+	// retag the transcription surface and add the agent/SIM RPCs, leaving 342
+	// invariants with 960 known RPC wire IDs.
+	if len(model.Bodies) != 11 || len(model.UnprofiledInvariants) != 342 || len(model.KnownRPCWireIDs) < 800 {
 		t.Fatalf("sparse wrapper/invariant surface drifted: bodies=%d invariants=%d known=%d", len(model.Bodies), len(model.UnprofiledInvariants), len(model.KnownRPCWireIDs))
 	}
 	vectorGuard := false

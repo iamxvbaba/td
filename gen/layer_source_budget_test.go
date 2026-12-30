@@ -35,8 +35,8 @@ func TestGeneratedLayerSourceBudget(t *testing.T) {
 		size += int64(len(data))
 		lines += int64(bytes.Count(data, []byte{'\n'}))
 	}
-	const maxBytes = 16 << 20
-	const maxLines = 400_000
+	const maxBytes = 17 << 20
+	const maxLines = 430_000
 	if size > maxBytes || lines > maxLines {
 		t.Fatalf("sparse exact-profile source is too large: %.2f MiB/%d lines; budget %.2f MiB/%d lines",
 			float64(size)/(1<<20), lines, float64(maxBytes)/(1<<20), maxLines)

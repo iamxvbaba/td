@@ -166,6 +166,45 @@ Adding a schema-identical next profile therefore only extends generated profile
 metadata and switch cases. A genuinely changed schema stops at generation time
 until its semantic policy and typed hook are supplied.
 
+### Layer 239 review record
+
+Canonical Layer 239 comes from official Telegram Desktop
+`dev@4dbe8a81846d304ed7880e3114caff559e1379ab`; exact profiles 225-238 remain
+available, with Layer 238 imported first from
+`dev@84ce107900b1dd969e2a3173ffbd464b85e4c154`. The [Layer 239 review](LAYER239_REVIEW.md)
+locks provenance, 28 changed definitions (25 retagged IDs and three same-ID
+optional flag additions), and the 52 new agent, native SIM-status,
+transcription, video-message display, fragment username and unlisted-gift
+definitions, including `updateAgentSettings` and `updateDeleteMessagesUpTo`.
+`fragment.collectibleInfo` is retagged to `#6269af9f` with required `chats` and
+`users`; historical 225-238 decodes default those vectors to empty, while the
+new optional flags drop by the generic default. The two new updates drop for
+225-238; `updateTranscribedAudioFile` keeps `#734c2e7b` for 233-238 while
+dropping its optional `timestamps`, and drops for 225-232 where it did not
+exist (the encoder rejects the unrepresentable update). The 381-entry policy audits to 361 retained keys and 20 stale keys.
+The 76 added keys are 56 genuinely new obligations (28 `fragment.collectibleInfo`
+required-field defaults and 28 update-projection drops for
+`updateDeleteMessagesUpTo`/`updateAgentSettings`) plus 20 re-keyed keys (10
+Layer 228 ephemeral field-projection rejects, 2 Layer 228 ephemeral required
+peer adapters, and 8 `updateTranscribedAudioFile` update-projection drops),
+yielding 437 entries.
+The [Layer 238 review](LAYER238_REVIEW.md) records its two optional-field retags
+(`updateChannelTooLong`, `walletStakingInfo`), which add no policy obligations
+of their own. No existing update's `pts`/`pts_count` changes and the MTProto
+transport schema is unchanged.
+
+### Layer 238 review record
+
+Layer 238 comes from official Telegram Desktop
+`dev@84ce107900b1dd969e2a3173ffbd464b85e4c154` and is retained as an exact
+profile under canonical Layer 239. The [Layer 238 review](LAYER238_REVIEW.md)
+locks provenance and the two retagged constructors:
+`updateChannelTooLong` becomes `#97926e24` with optional `last_message`, and
+`walletStakingInfo` becomes `#d90a0d4a` with optional `daily_profit`,
+`monthly_profit` and `earned_total`. It adds no definitions and no update
+constructors; the new fields drop for 225-237 by the generic optional-field
+default.
+
 ### Layer 237 review record
 
 Canonical Layer 237 comes from official Telegram Desktop
